@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { eventsForIndicator } from '../../src/content/events'
 import { stateFiscalSnapshot } from '../../src/content/stateFiscal'
 import { completedIdmiDimensions, idmiDimensions, isIdmiProfilePackage, type IdmiProfile } from '../../src/lib/idmi'
-import { annualPurchasingPower, chartPoints, compound, csvCell, linearAnnualEstimate, number } from '../../src/lib/format'
+import { annualPurchasingPower, chartPoints, compound, csvCell, growthSummary, linearAnnualEstimate, number } from '../../src/lib/format'
 import { governmentStatistics } from '../../src/lib/governments'
 
 describe('IDMI 2023: profiles, variants and missing evidence', () => {
@@ -43,6 +43,13 @@ describe('statistical presentation and exports', () => {
     expect(compound([-101])).toBeNull()
     expect(number(null)).toBe('—')
     expect(number(0)).toBe('0,00')
+  })
+  it('summarizes the latest complete real-growth window', () => {
+    const summary = growthSummary(Array.from({ length: 21 }, (_, index) => ({ period: String(2005 + index), value: 2, status:'published' })), 20)
+    expect(summary).toMatchObject({ from:'2006', to:'2025', years:20 })
+    expect(summary?.annualized).toBeCloseTo(2)
+    expect(summary?.cumulative).toBeCloseTo(48.5947, 3)
+    expect(growthSummary([{ period:'2025', value:2, status:'published' }], 20)).toBeNull()
   })
   it('turns a complete inflation year into the loss of nominal purchasing power', () => {
     const months = Array.from({ length: 12 }, (_, index) => ({ period: `1991-${String(index + 1).padStart(2, '0')}`, value: 1, status: 'published' }))

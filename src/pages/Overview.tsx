@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ArrowUpRight, ArrowRight, CalendarDays, Globe2, ShieldCheck } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Sparkline } from '@/components/Sparkline'
 import { SeriesPanel } from '@/components/SeriesPanel'
-import { number, period } from '@/lib/format'
+import { growthSummary, number, period } from '@/lib/format'
+import { useDataset } from '@/lib/data'
 import { localizedCountry, localizedIndicator, useTranslation } from '@/lib/i18n'
 import { events } from '@/content/events'
 import type { Manifest } from '@/lib/types'
@@ -17,9 +18,17 @@ export function Overview({ manifest, dark }: { manifest: Manifest; dark: boolean
   const ids = ['gdp-quarter', 'ipca', 'selic', 'unemployment', 'usd', 'debt-gross']
   const entry = manifest.indicators.find(e => e.definition.id === metric)!
   const comparator = manifest.indicators.find(e => e.definition.id === 'gdp-growth')!
+  const { data: growthData } = useDataset('gdp-growth', manifest.generatedAt)
+  const longRun = useMemo(() => growthSummary(growthData?.series.find(series => series.country === 'BRA')?.observations ?? [], 20), [growthData])
   const international = ['BRA', 'USA', 'CHL', 'ARG', 'MEX', 'CHN'].map(id => ({ country: manifest.countries.find(c => c.id === id)!, summary: comparator.summaries[id] }))
   return <>
     <div className="page-intro"><div><div className="eyebrow"><span className="live-dot" /> {t('overview.eyebrow')}</div><h1>{t('overview.title')}</h1><p>{t('overview.description')}</p></div><a className="button-link" href="#compare"><Globe2 size={16} /> {t('overview.compare')} <ArrowUpRight size={15} /></a></div>
+    {longRun && <section className="long-run-growth" aria-labelledby="long-run-growth-title">
+      <div className="long-run-number"><strong>{number(longRun.annualized, 1)}%</strong><span>{t('overview.longRun.perYear')}</span></div>
+      <div className="long-run-copy"><div className="eyebrow">{t('overview.longRun.eyebrow', { years: longRun.years, from: longRun.from, to: longRun.to })}</div><h2 id="long-run-growth-title">{t('overview.longRun.title')}</h2><p>{t('overview.longRun.description')}</p></div>
+      <dl><div><dt>{t('overview.longRun.cumulative')}</dt><dd>{number(longRun.cumulative, 1)}%</dd></div><div><dt>{t('overview.longRun.measure')}</dt><dd>{t('overview.longRun.compound')}</dd></div></dl>
+      <a href={`#indicator/gdp-growth?from=${longRun.from}&to=${longRun.to}`}>{t('overview.longRun.open')} <ArrowRight size={15}/></a>
+    </section>}
     <div className="kpi-grid">{ids.map(id => {
       const e = manifest.indicators.find(item => item.definition.id === id)!
       const s = e.summaries.BRA

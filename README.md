@@ -8,7 +8,7 @@ O intervalo de consulta é 1988–2026, respeitando a cobertura de cada fonte. N
 
 ## Recursos
 
-- Panorama com PIB, IPCA, Selic, desemprego, dólar PTAX e dívida bruta.
+- Panorama com PIB, IPCA, Selic, desemprego, dólar PTAX e dívida bruta, incluindo uma síntese móvel dos 20 últimos anos completos do crescimento real brasileiro, calculada da própria série anual.
 - Catálogo por área, pesquisa, comparações entre 12 países e filtros compartilháveis por URL.
 - Gráficos Apache ECharts com leitura rápida do último dado, eixos ampliados e eventos históricos aplicáveis em cartões ligados à linha do tempo. Tabela acessível, exportações CSV/JSON/PNG e temas claro/escuro.
 - Interface, nomes editoriais e descrições dos indicadores em português, inglês, espanhol, alemão, francês, russo, chinês simplificado, japonês, coreano e polonês. A preferência fica apenas no navegador; nomes oficiais de instituições, documentos, URLs e trechos de evidência preservam o idioma publicado.

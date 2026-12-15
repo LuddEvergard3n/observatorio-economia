@@ -62,6 +62,16 @@ export function compound(rates: (number | null)[]): number | null {
   return (rates.reduce<number>((factor, rate) => factor * (1 + rate! / 100), 1) - 1) * 100
 }
 
+/** Summarize the latest complete annual growth window without adding yearly rates. */
+export function growthSummary(points: Observation[], years: number): { from: string; to: string; years: number; annualized: number; cumulative: number } | null {
+  const selected = points.filter(point => /^\d{4}$/.test(point.period) && point.value != null && Number.isFinite(point.value) && point.value >= -100)
+    .sort((a, b) => Number(a.period) - Number(b.period)).slice(-years)
+  if (years < 1 || selected.length !== years) return null
+  const cumulative = compound(selected.map(point => point.value))
+  if (cumulative == null) return null
+  return { from: selected[0].period, to: selected.at(-1)!.period, years, cumulative, annualized: (Math.pow(1 + cumulative / 100, 1 / years) - 1) * 100 }
+}
+
 /** Convert monthly inflation into the annual change in what the same nominal amount can buy. */
 export function annualPurchasingPower(points: Observation[], from = 1991): Observation[] {
   const byYear = new Map<number, (number | null)[]>()
