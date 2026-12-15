@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { ExternalLink, Info, Landmark, ReceiptText, Scale, WalletCards } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { SeriesPanel } from '@/components/SeriesPanel'
-import { federalTaxChanges, subnationalTaxAuthorizations, taxAdministrationSummaries, type TaxChangeKind, type TaxChangeStatus } from '@/content/taxes'
+import { federalTaxChanges, subnationalTaxAuthorizations, taxAdministrationSummaries, taxExposureHighlights, type TaxChangeKind, type TaxChangeStatus } from '@/content/taxes'
 import { useDataset } from '@/lib/data'
 import { annualPurchasingPower, linearAnnualEstimate, number } from '@/lib/format'
 import { localizedIndicator, useTranslation } from '@/lib/i18n'
@@ -39,6 +39,13 @@ export function TaxesPage({ manifest, dark }: { manifest: Manifest; dark: boolea
   return <>
     <div className="page-intro"><div><div className="eyebrow">{t('taxes.eyebrow')}</div><h1>{t('taxes.title')}</h1><p>{t('taxes.description')}</p></div></div>
     <div className="notice"><Scale size={18}/><p><strong>{t('taxes.scopeTitle')}</strong> {t('taxes.scope')}</p></div>
+    <section className="panel tax-exposure" aria-labelledby="tax-exposure-title">
+      <div className="panel-heading"><div><div className="eyebrow">INCIDÊNCIA SETORIAL</div><h2 id="tax-exposure-title">O que a classificação agregada esconde</h2><p>Uma reforma pode substituir tributos no total e, ainda assim, criar carga nova para produtos ou regimes específicos.</p></div><Info size={21}/></div>
+      <div className="tax-exposure-grid">{taxExposureHighlights.map(item => <article key={item.id}>
+        <h3>{item.title}</h3><dl><div><dt>Antes</dt><dd>{item.before}</dd></div><div><dt>Depois</dt><dd>{item.after}</dd></div></dl>
+        <p>{item.caution}</p><a className="text-link" href={item.url} target="_blank" rel="noreferrer">{item.sourceLabel} <ExternalLink size={12}/></a>
+      </article>)}</div>
+    </section>
     <section className="panel state-fiscal-panel">
       <div className="panel-heading"><div><div className="eyebrow">{t('taxes.statesEyebrow')}</div><h2>{t('taxes.statesTitle')}</h2><p>{t('taxes.statesDescription')}</p></div><Landmark size={21}/></div>
       <Suspense fallback={<div className="chart-loading">{t('series.preparing')}</div>}><StateFiscalChart dark={dark}/></Suspense>

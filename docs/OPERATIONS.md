@@ -30,7 +30,7 @@ O teste de retenção executa o coletor com uma fonte inválida local e confirma
 
 Falhas de validação (`InvalidDataException`, incluindo respostas HTML inesperadas) são tratadas por indicador, assim como falhas de transporte. Esse tipo não herda de `IOException`; ambos precisam constar explicitamente no tratamento. O teste de retenção cobre as duas classes de falha: configuração inválida e entrada indisponível para cálculo.
 
-O CI fixa `ubuntu-24.04` e usa o Edge já presente na [imagem oficial](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md). Isso evita instalar pacotes do sistema a cada publicação. A versão do navegador acompanha as atualizações da imagem hospedada.
+O CI fixa `ubuntu-24.04` e Node 24. As actions de cache, artefato e Pages usam gerações compatíveis com o runtime atual. Como `upload-pages-artifact@v4` ainda encapsula `upload-artifact@v4`, o workflow reproduz o empacotamento oficial em `artifact.tar` e o envia com `upload-artifact@v7`; `deploy-pages@v5` consome o mesmo formato. O teste de navegador instala Chromium apenas em pushes e execuções manuais.
 
 Em telas pequenas, a navegação fechada fica oculta também para foco e tecnologias assistivas, não apenas deslocada para fora da tela. Escape fecha o menu; os controles possuem rótulos acessíveis e há link para pular ao conteúdo.
 

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { eventsForIndicator } from '../../src/content/events'
 import { stateFiscalSnapshot } from '../../src/content/stateFiscal'
-import { federalTaxChanges, subnationalTaxAuthorizations, summarizeTaxChanges } from '../../src/content/taxes'
+import { federalTaxChanges, subnationalTaxAuthorizations, summarizeTaxChanges, taxExposureHighlights } from '../../src/content/taxes'
 import { completedIdmiDimensions, idmiDimensions, isIdmiProfilePackage, type IdmiProfile } from '../../src/lib/idmi'
 import { annualPurchasingPower, chartPoints, compound, csvCell, growthSummary, linearAnnualEstimate, number } from '../../src/lib/format'
 import { governmentStatistics } from '../../src/lib/governments'
@@ -120,5 +120,8 @@ describe('federal tax change inventory', () => {
     expect(federalTaxChanges.find(change => change.id === 'iof-2025')).toMatchObject({ status:'partly-overturned', effect:'higher' })
     expect(federalTaxChanges.find(change => change.id === 'reform-law-2025')).toMatchObject({ effect:'mixed', rate:expect.stringContaining('10,4% + IBS de 0,1%') })
     expect(federalTaxChanges.find(change => change.id === 'reform-law-2025')?.impact).toContain('antes com PIS/Cofins federal zero')
+    expect(taxExposureHighlights.find(item => item.id === 'mineral-water-2027')).toMatchObject({ after:expect.stringContaining('10,4% + IBS de 0,1%') })
+    expect(federalTaxChanges.find(change => change.id === 'benefits-2025')?.rate).toContain('10% da alíquota-padrão')
+    expect(federalTaxChanges.find(change => change.id === 'benefits-2025')?.rate).toContain('20%')
   })
 })
