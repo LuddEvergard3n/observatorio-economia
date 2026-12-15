@@ -81,7 +81,7 @@ A rota `#taxes` também compara renda domiciliar real média e mediana com o end
 
 ### Tributos e poder de compra
 
-A rota `#taxes` mantém um inventário auditado de mudanças tributárias federais materiais desde 1988. Entram criações, extinções, substituições e alterações relevantes de alíquota, base ou benefício; cada ficha registra proposição, autor formal, presidente em exercício, autoridade que aprovou ou promulgou, vigência, situação jurídica, incidência e efeito esperado no bolso. Os filtros permitem comparar governos, tipos de mudança e estado da norma.
+A rota `#taxes` mantém um inventário auditado de 49 mudanças tributárias federais materiais desde 1988. Entram criações, extinções, substituições e alterações relevantes de alíquota, base ou benefício; cada ficha registra proposição, autor formal, presidente em exercício, autoridade que aprovou ou promulgou, vigência, situação jurídica, incidência e efeito esperado no bolso. Os filtros permitem comparar governos, tipos de mudança e estado da norma. A edição atual documenta 11 marcos nos governos Lula I–II e 20 no Lula III, incluindo aumentos, reduções e substituições.
 
 As contagens por governo são descritivas, não um placar: uma redução temporária, uma substituição neutra e uma criação permanente não têm o mesmo peso. Autorizações constitucionais para cobranças estaduais, distritais ou municipais ficam em anexo e fora dos totais federais. O inventário não tenta reproduzir cada decreto setorial, ato infralegal ou ajuste técnico de tabela.
 

@@ -96,6 +96,7 @@ describe('historical chart context', () => {
 describe('federal tax change inventory', () => {
   it('keeps local authorizations outside federal totals and records institutional responsibility', () => {
     expect(federalTaxChanges[0]).toMatchObject({ year:1988, name:'CSLL', administration:'Sarney' })
+    expect(new Set(federalTaxChanges.map(change => change.id)).size).toBe(federalTaxChanges.length)
     expect(federalTaxChanges.every(change => change.url.startsWith('https://'))).toBe(true)
     expect(federalTaxChanges.every(change => change.proposer && change.authority && change.incidence && change.impact)).toBe(true)
     expect(subnationalTaxAuthorizations).toHaveLength(1)
@@ -109,5 +110,13 @@ describe('federal tax change inventory', () => {
       federalTaxChanges.find(change => change.id === 'cofins-noncumulative-2003')!,
     ])[0]
     expect(summary).toMatchObject({ administration:'Lula I–II', changes:3, higher:1, lower:1, replacements:1 })
+  })
+
+  it('separates executive approval from congressional override in the Lula inventory', () => {
+    expect(federalTaxChanges.filter(change => change.administration === 'Lula I–II')).toHaveLength(11)
+    expect(federalTaxChanges.filter(change => change.administration === 'Lula III')).toHaveLength(20)
+    expect(federalTaxChanges.find(change => change.id === 'payroll-extension-2023')?.authority).toContain('veto derrubado')
+    expect(federalTaxChanges.find(change => change.id === 'small-imports-2024')?.authority).toContain('sem veto ao dispositivo')
+    expect(federalTaxChanges.find(change => change.id === 'iof-2025')).toMatchObject({ status:'partly-overturned', effect:'higher' })
   })
 })
