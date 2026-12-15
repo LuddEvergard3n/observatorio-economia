@@ -118,5 +118,7 @@ describe('federal tax change inventory', () => {
     expect(federalTaxChanges.find(change => change.id === 'payroll-extension-2023')?.authority).toContain('veto derrubado')
     expect(federalTaxChanges.find(change => change.id === 'small-imports-2024')?.authority).toContain('sem veto ao dispositivo')
     expect(federalTaxChanges.find(change => change.id === 'iof-2025')).toMatchObject({ status:'partly-overturned', effect:'higher' })
+    expect(federalTaxChanges.find(change => change.id === 'reform-law-2025')).toMatchObject({ effect:'mixed', rate:expect.stringContaining('10,4% + IBS de 0,1%') })
+    expect(federalTaxChanges.find(change => change.id === 'reform-law-2025')?.impact).toContain('antes com PIS/Cofins federal zero')
   })
 })

@@ -75,6 +75,7 @@ test('loads real snapshots, charts, methodology and CSV without provider request
   await expect(page.locator('.tax-card')).toHaveCount(20)
   await expect(page.getByRole('heading', { name:'Imposto de Importação sobre remessas de até US$ 50' })).toBeVisible()
   await expect(page.getByText(/sancionada pelo presidente sem veto ao dispositivo/i)).toBeVisible()
+  await expect(page.getByText(/Água mineral natural, antes com PIS\/Cofins federal zero/)).toBeVisible()
   await expect(page.getByRole('heading', { name:'Autorizações constitucionais para cobrança local' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'O que entra em casa e quanto já está comprometido' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Renda domiciliar per capita · mediana real' })).toBeVisible()
