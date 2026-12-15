@@ -45,11 +45,13 @@ A linha do tempo registra resultados negativos e positivos sem transformar coinc
 
 O comparador `#governments` atribui cada ano ao presidente em exercício em 31 de dezembro, para que anos de transição não sejam contados duas vezes. A tabela mostra quantos anos têm dados. Médias, valores inicial/final e crescimento composto são descrições da janela; cenário internacional, Congresso, Banco Central, governos subnacionais, defasagens e políticas herdadas impedem inferência causal direta.
 
-Para tributação, a classificação distingue: criação de incidência, aumento de alíquota, ampliação de base, prorrogação, substituição de tributos e desoneração. O inventário é uma seleção auditada e não exaustiva das principais medidas federais desde 1991; não pretende listar cada ajuste setorial, decreto de alíquota, decisão judicial ou norma infralegal. A EC 132/2023 e a LC 214/2025 são mostradas como reforma com substituição gradual de tributos, e não como três cobranças adicionais isoladas.
+Para tributação, a classificação distingue criação, substituição, aumento, redução, ampliação de base, restrição de benefício, extinção e transição. O recorte cobre mudanças federais materiais desde 1988: criação ou fim de tributo, substituição de regime e alteração com efeito amplo ou fiscalmente relevante em alíquota, base ou benefício. Não pretende listar cada ajuste técnico setorial, atualização de tabela, ato infralegal ou decisão individual. A EC 132/2023 e a LC 214/2025 são mostradas como substituição gradual, não como três cobranças adicionais isoladas.
 
-### Inventário tributário desde 1991
+### Inventário tributário desde 1988
 
-A página `#taxes` usa atos do Planalto, fichas de tramitação da Câmara, Receita Federal, Tesouro Nacional e Ipea. “Autor” significa o autor formal da proposição. Emenda constitucional é promulgada pelo Congresso e, portanto, o presidente mostrado é contexto de governo, não autoridade sancionadora.
+A página `#taxes` usa atos do Planalto, fichas de tramitação da Câmara e do Senado e publicações oficiais da Receita, Tesouro e Ministério da Fazenda. “Autor” significa o autor formal da proposição. A ficha separa essa autoria da autoridade que sancionou, promulgou, editou ou rejeitou a medida. Emenda constitucional é promulgada pelo Congresso; o presidente mostrado é contexto de governo, não autoridade sancionadora. O fim da CPMF, por exemplo, aparece no governo Lula II, mas é atribuído à rejeição da prorrogação pelo Senado, contrária à proposta do Executivo.
+
+Os totais por governo contam marcos documentados no inventário, não “impostos criados” nem impacto financeiro equivalente. Medidas mistas contam como substituição para impedir que a reforma do consumo ou regimes de crédito sejam somados automaticamente como aumento. A Cosip/CIP permanece em anexo: a EC 39/2002 autorizou uma contribuição municipal ou distrital e não criou tributo federal uniforme.
 
 O “custo observado” só exibe arrecadação quando a fonte publica um valor compatível. Quando um tributo é municipal, não tem série isolada ou ainda está em transição, a ausência é declarada em vez de estimar um custo por cidadão. Os marcos de carga tributária de 1991 e 2024/2025 pertencem a edições metodológicas diferentes e não formam, sozinhos, uma série homogênea.
 

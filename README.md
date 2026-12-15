@@ -81,7 +81,9 @@ A rota `#taxes` também compara renda domiciliar real média e mediana com o end
 
 ### Tributos e poder de compra
 
-A rota `#taxes` mantém uma seleção auditada, não exaustiva, das principais criações federais, novas incidências, autorizações e substituições identificadas desde 1991. A ficha distingue criação, substituição, aumento e transição; registra a proposição formal, o presidente em exercício e a norma aprovada. Tributos estaduais e municipais não são apresentados como lista nacional completa porque dependem de milhares de leis locais.
+A rota `#taxes` mantém um inventário auditado de mudanças tributárias federais materiais desde 1988. Entram criações, extinções, substituições e alterações relevantes de alíquota, base ou benefício; cada ficha registra proposição, autor formal, presidente em exercício, autoridade que aprovou ou promulgou, vigência, situação jurídica, incidência e efeito esperado no bolso. Os filtros permitem comparar governos, tipos de mudança e estado da norma.
+
+As contagens por governo são descritivas, não um placar: uma redução temporária, uma substituição neutra e uma criação permanente não têm o mesmo peso. Autorizações constitucionais para cobranças estaduais, distritais ou municipais ficam em anexo e fora dos totais federais. O inventário não tenta reproduzir cada decreto setorial, ato infralegal ou ajuste técnico de tabela.
 
 O peso agregado usa carga tributária como proporção do PIB, com a edição metodológica indicada. O gráfico de poder de compra deriva a perda anual do IPCA mensal pela fórmula `1 / produto(1 + taxa mensal) - 1`; anos incompletos permanecem sem valor. Ele mede inflação e fica separado das séries de renda familiar e endividamento.
 

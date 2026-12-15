@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { eventsForIndicator } from '../../src/content/events'
 import { stateFiscalSnapshot } from '../../src/content/stateFiscal'
+import { federalTaxChanges, subnationalTaxAuthorizations, summarizeTaxChanges } from '../../src/content/taxes'
 import { completedIdmiDimensions, idmiDimensions, isIdmiProfilePackage, type IdmiProfile } from '../../src/lib/idmi'
 import { annualPurchasingPower, chartPoints, compound, csvCell, growthSummary, linearAnnualEstimate, number } from '../../src/lib/format'
 import { governmentStatistics } from '../../src/lib/governments'
@@ -89,5 +90,24 @@ describe('historical chart context', () => {
     expect(ipcaEvents).not.toContain('ppp2021')
     expect(eventsForIndicator('electricity-dec', 'infrastructure').map(event => event.id)).not.toEqual(expect.arrayContaining(['sinisa2024', 'sanitation-law']))
     expect(eventsForIndicator('sewage-network', 'infrastructure').map(event => event.id)).toEqual(expect.arrayContaining(['sinisa2024', 'sanitation-law']))
+  })
+})
+
+describe('federal tax change inventory', () => {
+  it('keeps local authorizations outside federal totals and records institutional responsibility', () => {
+    expect(federalTaxChanges[0]).toMatchObject({ year:1988, name:'CSLL', administration:'Sarney' })
+    expect(federalTaxChanges.every(change => change.url.startsWith('https://'))).toBe(true)
+    expect(federalTaxChanges.every(change => change.proposer && change.authority && change.incidence && change.impact)).toBe(true)
+    expect(subnationalTaxAuthorizations).toHaveLength(1)
+    expect(subnationalTaxAuthorizations[0]).toMatchObject({ name:'Cosip/CIP', kind:'authorization' })
+  })
+
+  it('summarizes unlike actions separately instead of producing a government score', () => {
+    const summary = summarizeTaxChanges([
+      federalTaxChanges.find(change => change.id === 'imports-2004')!,
+      federalTaxChanges.find(change => change.id === 'cpmf-end-2007')!,
+      federalTaxChanges.find(change => change.id === 'cofins-noncumulative-2003')!,
+    ])[0]
+    expect(summary).toMatchObject({ administration:'Lula I–II', changes:3, higher:1, lower:1, replacements:1 })
   })
 })

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { ExternalLink, Info, Landmark, ReceiptText, Scale, WalletCards } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { SeriesPanel } from '@/components/SeriesPanel'
-import { taxChanges } from '@/content/taxes'
+import { federalTaxChanges, subnationalTaxAuthorizations, taxAdministrationSummaries, type TaxChangeKind, type TaxChangeStatus } from '@/content/taxes'
 import { useDataset } from '@/lib/data'
 import { annualPurchasingPower, linearAnnualEstimate, number } from '@/lib/format'
 import { localizedIndicator, useTranslation } from '@/lib/i18n'
@@ -18,6 +18,9 @@ const definition: Indicator = { id: 'purchasing-power-year', name: 'Variação a
 export function TaxesPage({ manifest, dark }: { manifest: Manifest; dark: boolean }) {
   const { locale, t } = useTranslation()
   const [now, setNow] = useState(() => new Date())
+  const [administration, setAdministration] = useState('all')
+  const [kind, setKind] = useState<'all' | TaxChangeKind>('all')
+  const [status, setStatus] = useState<'all' | TaxChangeStatus>('all')
   const householdEntries = ['household-income-mean', 'household-income-median', 'household-debt'].flatMap(id => manifest.indicators.filter(entry => entry.definition.id === id))
   const [householdId, setHouseholdId] = useState(householdEntries[0]?.definition.id ?? '')
   const householdEntry = householdEntries.find(entry => entry.definition.id === householdId) ?? householdEntries[0]
@@ -28,6 +31,11 @@ export function TaxesPage({ manifest, dark }: { manifest: Manifest; dark: boolea
   const purchasingPower = useMemo<Dataset | null>(() => data ? { schemaVersion: 1, id: definition.id, retrievedAt: data.retrievedAt, sourceNote: definition.notes, provenance: data.provenance, series: [{ country: 'BRA', observations: annualPurchasingPower(data.series.find(series => series.country === 'BRA')?.observations ?? []) }] } : null, [data])
   const earlyYears = purchasingPower?.series[0].observations.filter(point => Number(point.period) < 1995) ?? []
   const latestYear = Math.min(2026, Number(purchasingPower?.series[0].observations.at(-1)?.period ?? 2026))
+  const filteredTaxChanges = useMemo(() => federalTaxChanges.filter(change =>
+    (administration === 'all' || change.administration === administration) &&
+    (kind === 'all' || change.kind === kind) &&
+    (status === 'all' || change.status === status)
+  ), [administration, kind, status])
   return <>
     <div className="page-intro"><div><div className="eyebrow">{t('taxes.eyebrow')}</div><h1>{t('taxes.title')}</h1><p>{t('taxes.description')}</p></div></div>
     <div className="notice"><Scale size={18}/><p><strong>{t('taxes.scopeTitle')}</strong> {t('taxes.scope')}</p></div>
@@ -64,16 +72,26 @@ export function TaxesPage({ manifest, dark }: { manifest: Manifest; dark: boolea
     </section>}
 
     <div className="section-title tax-ledger-title"><span>{t('taxes.ledgerEyebrow')}</span><h2>{t('taxes.ledgerTitle')}</h2><p>{t('taxes.ledgerDescription')}</p></div>
-    <div className="tax-ledger">{taxChanges.map(item => {
-      const translated = locale !== 'pt-BR'
-      const proposer = !translated ? item.proposer : item.year === 2002 ? 'Álvaro Dias; Juquinha' : item.year === 2023 ? `Baleia Rossi; ${t('taxes.executive')}` : t('taxes.executive')
-      const rates: Record<number, string> = { 1991:'2% · 1991', 1993:'0.25%', 1996:'0.20% → 0.38%', 2000:'10%', 2001:t('taxes.variableRate'), 2002:t('taxes.localLaw'), 2003:t('taxes.constitutionalThreshold'), 2004:'1.65% + 7.6% · 2004', 2023:'2026–2033', 2024:t('taxes.upTo15') }
-      const costs: Record<string, string> = { 'Sem total isolado':t('taxes.noSeparateTotal'), 'Repasse indireto':t('taxes.indirect'), 'Varia por município':t('taxes.variesLocally'), 'Sem total nacional isolado':t('taxes.noSeparateTotal'), 'Embutido na importação':t('taxes.inImports'), 'Ainda não observado integralmente':t('taxes.notFullyObserved'), 'Não recai diretamente sobre famílias':t('taxes.notDirectHousehold') }
-      return <article className="panel tax-card" key={`${item.year}-${item.name}`}>
-      <div className="tax-card-head"><span className="tax-year">{item.year}</span><div><h3>{item.name}</h3><Badge variant="outline">{t(`taxes.kind.${item.kind}`)}</Badge></div><ReceiptText size={18}/></div>
-      <dl><div><dt>{t('taxes.proposal')}</dt><dd>{item.proposal}</dd></div><div><dt>{t('taxes.proposer')}</dt><dd>{proposer}</dd></div><div><dt>{t('taxes.president')}</dt><dd>{item.president}</dd></div><div><dt>{t('taxes.law')}</dt><dd>{item.law}</dd></div><div><dt>{t('taxes.rate')}</dt><dd>{translated ? rates[item.year] : item.rate}</dd></div></dl>
-      <div className="tax-impact"><Landmark size={15}/><div><span>{t('taxes.observedCost')}</span><strong>{translated ? costs[item.observedCost] ?? item.observedCost : item.observedCost}</strong><small>{translated ? t('taxes.costCaution') : item.costReference}</small></div></div>
-      <a className="text-link" href={item.url} target="_blank" rel="noreferrer">{t('series.primarySource')} <ExternalLink size={12}/></a>
-    </article>})}</div>
+    <section className="tax-government-grid" aria-label={t('taxes.governmentSummary')}>
+      {taxAdministrationSummaries.map(summary => <button key={summary.administration} className={administration === summary.administration ? 'selected' : ''} aria-pressed={administration === summary.administration} onClick={() => setAdministration(current => current === summary.administration ? 'all' : summary.administration)}>
+        <span>{summary.administration}</span><strong>{summary.changes}</strong><small>{summary.higher} {t('taxes.higher')} · {summary.lower} {t('taxes.lower')} · {summary.replacements} {t('taxes.replacements')}</small>
+      </button>)}
+    </section>
+    <div className="panel tax-ledger-filters">
+      <label><span>{t('taxes.government')}</span><select value={administration} onChange={event => setAdministration(event.target.value)}><option value="all">{t('taxes.all')}</option>{taxAdministrationSummaries.map(summary => <option key={summary.administration} value={summary.administration}>{summary.administration}</option>)}</select></label>
+      <label><span>{t('taxes.action')}</span><select value={kind} onChange={event => setKind(event.target.value as 'all' | TaxChangeKind)}><option value="all">{t('taxes.all')}</option>{(['creation','replacement','increase','decrease','base-expansion','base-restriction','extinction','transition'] as TaxChangeKind[]).map(value => <option key={value} value={value}>{t(`taxes.kind.${value}`)}</option>)}</select></label>
+      <label><span>{t('taxes.legalStatus')}</span><select value={status} onChange={event => setStatus(event.target.value as 'all' | TaxChangeStatus)}><option value="all">{t('taxes.all')}</option>{(['active','ended','transition','temporary','partly-overturned'] as TaxChangeStatus[]).map(value => <option key={value} value={value}>{t(`taxes.status.${value}`)}</option>)}</select></label>
+      <div className="tax-result-count" aria-live="polite"><strong>{filteredTaxChanges.length}</strong><span>{t('taxes.results')}</span></div>
+    </div>
+    <div className="tax-ledger">{filteredTaxChanges.map(item => <article className="panel tax-card" key={item.id}>
+      <div className="tax-card-head"><span className="tax-year">{item.year}</span><div><h3>{item.name}</h3><div className="tax-badges"><Badge variant="outline">{t(`taxes.kind.${item.kind}`)}</Badge><Badge variant="outline">{t(`taxes.status.${item.status}`)}</Badge></div></div><ReceiptText size={18}/></div>
+      <dl><div><dt>{t('taxes.effective')}</dt><dd>{item.effective}</dd></div><div><dt>{t('taxes.proposal')}</dt><dd>{item.proposal}</dd></div><div><dt>{t('taxes.proposer')}</dt><dd>{item.proposer}</dd></div><div><dt>{t('taxes.president')}</dt><dd>{item.president} · {item.administration}</dd></div><div><dt>{t('taxes.authority')}</dt><dd>{item.authority}</dd></div><div><dt>{t('taxes.law')}</dt><dd>{item.law}</dd></div><div><dt>{t('taxes.rate')}</dt><dd>{item.rate}</dd></div><div><dt>{t('taxes.incidence')}</dt><dd>{item.incidence}</dd></div></dl>
+      <div className={`tax-impact effect-${item.effect}`}><Landmark size={15}/><div><span>{t('taxes.pocketImpact')}</span><strong>{t(`taxes.effect.${item.effect}`)}</strong><small>{item.impact}</small></div></div>
+      <a className="text-link" href={item.url} target="_blank" rel="noreferrer">{item.sourceLabel} <ExternalLink size={12}/></a>
+    </article>)}</div>
+    <section className="panel local-tax-appendix">
+      <div><div className="eyebrow">{t('taxes.localAppendixEyebrow')}</div><h2>{t('taxes.localAppendixTitle')}</h2><p>{t('taxes.localAppendixDescription')}</p></div>
+      {subnationalTaxAuthorizations.map(item => <article key={item.id}><span>{item.year}</span><div><strong>{item.name}</strong><p>{item.impact}</p><a className="text-link" href={item.url} target="_blank" rel="noreferrer">{item.sourceLabel} <ExternalLink size={12}/></a></div></article>)}
+    </section>
   </>
 }
