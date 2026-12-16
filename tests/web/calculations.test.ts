@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { eventsForIndicator } from '../../src/content/events'
+import { forecastRecords } from '../../src/content/forecasts'
 import { stateFiscalSnapshot } from '../../src/content/stateFiscal'
 import { federalTaxChanges, subnationalTaxAuthorizations, summarizeTaxChanges, taxExposureHighlights } from '../../src/content/taxes'
 import { completedIdmiDimensions, idmiDimensions, isIdmiProfilePackage, type IdmiProfile } from '../../src/lib/idmi'
@@ -123,5 +124,14 @@ describe('federal tax change inventory', () => {
     expect(taxExposureHighlights.find(item => item.id === 'mineral-water-2027')).toMatchObject({ after:expect.stringContaining('10,4% + IBS de 0,1%') })
     expect(federalTaxChanges.find(change => change.id === 'benefits-2025')?.rate).toContain('10% da alíquota-padrão')
     expect(federalTaxChanges.find(change => change.id === 'benefits-2025')?.rate).toContain('20%')
+  })
+})
+
+describe('forecast archive', () => {
+  it('keeps future claims pending and scores only numerical evidence', () => {
+    expect(forecastRecords).toHaveLength(4)
+    expect(forecastRecords.find(record => record.id === 'sachsida-2013-adjustment')).toMatchObject({ issued:'2013-05-04', status:'direction-consistent' })
+    expect(forecastRecords.find(record => record.id === 'focus-2014-gdp-2015')?.metrics[0]).toMatchObject({ forecast:'+0,5% aproximadamente', observed:'−3,5%', error:'−4,0 p.p.' })
+    expect(forecastRecords.find(record => record.id === 'sachsida-2026-recession')).toMatchObject({ status:'pending', resultSources:[] })
   })
 })

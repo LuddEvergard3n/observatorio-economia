@@ -69,6 +69,12 @@ O comparador por UF usa 2023, último exercício completo comum na edição cons
 
 A razão “transferido ÷ arrecadado” não é balanço de quanto cada população pagou e recebeu. A arrecadação é atribuída ao local do recolhimento e pode se concentrar na sede da empresa; a série do Tesouro cobre governos estaduais, não municípios, benefícios sociais, salários federais, compras, obras ou demais gastos diretos da União. Valores acima de 100% indicam apenas que as transferências deste recorte superaram a arrecadação federal registrada na UF naquele ano.
 
+## Previsões contra resultados
+
+O arquivo de previsões é editorial e versionado no código. Cada ficha preserva a data, o horizonte, o texto ou os números, a qualidade da evidência, a fonte da previsão e a fonte do resultado. O erro em pontos percentuais só é calculado para conceitos comparáveis. Direção correta sem magnitude não recebe erro numérico; previsão condicional sem limiar permanece não pontuável.
+
+O registro de 4 de maio de 2013 atribuído a Adolfo Sachsida é sustentado por retrospectiva publicada em 2015, pois o vídeo original não foi localizado. A ficha não afirma ter revisto o conteúdo integral. Para 2015, o resultado usa PIB revisado de −3,5% e IPCA de 10,67% do IBGE. Para 2016, PIB e IPCA vêm do IBGE, resultado primário do Banco Central e desemprego médio da PNAD Contínua. O alerta de dezembro de 2026 permanece pendente e não define numericamente “depressão”.
+
 ## Pendências explícitas
 
 - `roads-paved`: código histórico WDI não disponível na API consultada; requer edição arquivada e verificação dos universos nacionais.

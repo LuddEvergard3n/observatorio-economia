@@ -93,6 +93,10 @@ O arrecadômetro usa a estimativa preliminar da STN de R$ 4,127 trilhões para a
 
 O comparador estadual congela 2023, último ano completo comum às bases selecionadas. A arrecadação federal por UF vem da Receita Federal; as transferências obrigatórias e discricionárias, em regime de caixa, vêm do Tesouro Nacional e cobrem governos estaduais. A proporção entre ambas é uma leitura descritiva, não um saldo fiscal: municípios, benefícios, folha federal, obras e outros gastos diretos ficam fora.
 
+### Previsões contra resultados
+
+A rota `#forecasts` congela declarações públicas antes de compará-las com resultados oficiais. A primeira edição distingue previsão numérica, alerta qualitativo, condição e evidência secundária; não atribui uma nota geral ao autor. O arquivo começa com quatro casos: o alerta de Adolfo Sachsida sobre 2015, a mediana Focus no fim de 2014, uma previsão numérica de Sachsida para 2016 e o alerta condicional para 2027–2028. Previsões futuras permanecem pendentes e o projeto não gera projeções próprias.
+
 Leia [fontes e cobertura](docs/DATA-SOURCES.md), [mudanças metodológicas e contexto político](docs/METHODOLOGY-CHANGES.md), [metodologia IDMI](docs/IDMI.md) e [operação](docs/OPERATIONS.md).
 
 O catálogo inclui integrações pendentes, identificadas no painel. Isso não equivale a cobertura completa de todas as métricas desde 1988. O resultado primário internacional usa o Fiscal Monitor do FMI e distingue a projeção do ano corrente; alguns componentes de infraestrutura ainda precisam de integração ou validação adicional. Dados Fraser não são redistribuídos nesta versão.

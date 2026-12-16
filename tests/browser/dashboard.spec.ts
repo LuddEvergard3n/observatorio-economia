@@ -55,6 +55,11 @@ test('loads real snapshots, charts, methodology and CSV without provider request
   await expect(page.getByText('EC 40', { exact: false }).first()).toBeVisible()
   await expect(page.getByText('Dívida/PIB · 82,9% observado no BCB e 97,8% projetado pelo FMI', { exact: true })).toBeVisible()
   await expect(page.getByText('Criação do PIS/Pasep-Importação e da Cofins-Importação', { exact: true })).toBeVisible()
+  await page.goto('/#forecasts')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Previsões contra resultados')
+  await expect(page.getByText('4 mai. 2013 · alvo 2015', { exact: true })).toBeVisible()
+  await expect(page.getByText('−4,0 p.p.', { exact: true })).toBeVisible()
+  await expect(page.getByText('Aguardando divulgação', { exact: true }).first()).toBeVisible()
   await page.goto('/#taxes')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tributos federais criados, alterados ou extintos por governo desde 1988')
   await expect(page.getByText('25,24%', { exact: true })).toBeVisible()
@@ -105,7 +110,7 @@ test('mobile pages fit the viewport and dark theme persists', async ({ page }) =
   await expect(page.locator('.sidebar')).toBeHidden()
   await page.reload()
   await expect(page.locator('html')).toHaveClass(/dark/)
-  for (const route of ['overview', 'compare', 'governments', 'trade', 'quality', 'idmi', 'sources', 'history', 'taxes', 'labor']) {
+  for (const route of ['overview', 'compare', 'governments', 'trade', 'quality', 'idmi', 'sources', 'history', 'forecasts', 'taxes', 'labor']) {
     await page.goto('/#' + route)
     await expect(page.locator('h1')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), route).toBe(true)
