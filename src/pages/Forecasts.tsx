@@ -22,7 +22,7 @@ export function ForecastsPage() {
       <blockquote>{record.statement}</blockquote>
       <p className="forecast-evidence"><strong>Qualidade da evidência.</strong> {record.evidence}</p>
       <div className="forecast-table-wrap"><table><thead><tr><th>Indicador</th><th>Previsão</th><th>Resultado observado</th><th>Diferença</th></tr></thead><tbody>{record.metrics.map(metric => <tr key={metric.indicator}><th>{metric.indicator}</th><td>{metric.forecast}</td><td>{metric.observed}</td><td>{metric.error ?? '—'}</td></tr>)}</tbody></table></div>
-      <div className="forecast-assessment"><strong>Leitura do Observatório</strong><p>{record.assessment}</p></div>
+      <div className="forecast-assessment"><strong>Leitura do Cairu</strong><p>{record.assessment}</p></div>
       <footer><a className="text-link" href={record.forecastUrl} target="_blank" rel="noreferrer">{record.forecastSource} <ExternalLink size={12}/></a>{record.resultSources.map(source => <a className="text-link" href={source.url} target="_blank" rel="noreferrer" key={source.url}>{source.label} <ExternalLink size={12}/></a>)}</footer>
     </article>)}</div>
   </>

@@ -1,6 +1,8 @@
-# Observatório da Economia Brasileira
+# Cairu — Observatório Brasileiro de Economia
 
 Painel público da economia brasileira e de 11 países de comparação: Estados Unidos, Chile, Argentina, Paraguai, Uruguai, México, Colômbia, Peru, China, Índia e África do Sul.
+
+O nome homenageia José da Silva Lisboa, o Visconde de Cairu. O endereço técnico do projeto foi preservado para não quebrar links publicados.
 
 **Site:** https://luddevergard3n.github.io/observatorio-economia/
 

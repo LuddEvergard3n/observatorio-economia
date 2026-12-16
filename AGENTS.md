@@ -1,6 +1,6 @@
 # Project instructions
 
-- Project: Observatório da Economia Brasileira, static economic dashboard and auditable data collector.
+- Project: Cairu — Observatório Brasileiro de Economia, static economic dashboard and auditable data collector.
 - Languages: TypeScript/React for the website, C# on .NET 10 for collection. Do not introduce Python or runtime services.
 - Scope: `src/` presentation and pure calculations; `collector/` source I/O; `catalog/` definitions; `public/data/` published snapshots; `tests/` validation; `docs/` methodology and operations.
 - Build: `npm run build`. Run: `npm run dev`. Verify: `npm run validate` and `npm run test:e2e`. Collect: `npm run collect`.

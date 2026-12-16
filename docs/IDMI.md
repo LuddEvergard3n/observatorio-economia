@@ -4,7 +4,7 @@ Esta seção integra a edição congelada **IDMI9 2023 experimental** desenvolvi
 
 O relatório executivo e metodológico de referência é publicado junto ao site em [`public/docs/IDMI-2023-Relatorio-Executivo-e-Metodologico.pdf`](../public/docs/IDMI-2023-Relatorio-Executivo-e-Metodologico.pdf). É um documento de 122 páginas, datado de 29 de outubro de 2026, que descreve a execução candidata de 2023; não transforma perfis parciais em ranking.
 
-## O que o Observatório publica
+## O que o Cairu publica
 
 - Perfis de 2023 para as 12 economias do painel, nas variantes **ouro de mercado** e **onça de referência PPC**.
 - Nove dimensões indexadas: capacidade material, poder de compra, saúde (HALE), educação (PISA/PIAAC), segurança letal, espaço habitacional, eletricidade e acesso ferroviário, trabalho e produtividade e serviços administrativos não tributários.
@@ -12,7 +12,7 @@ O relatório executivo e metodológico de referência é publicado junto ao site
 - Cobertura por dimensão e os componentes faltantes de cada perfil.
 - Limites matemáticos inferior e superior apenas como diagnóstico de lacunas.
 
-O pacote vem de uma execução de 2023 com 217 economias e duas variantes monetárias. O painel restringe a consulta aos 12 países já cobertos pelo Observatório. O arquivo publicado é `public/data/idmi-2023-profiles.json`; ele é uma fotografia versionada, não uma saída da coleta horária.
+O pacote vem de uma execução de 2023 com 217 economias e duas variantes monetárias. O painel restringe a consulta aos 12 países já cobertos pelo Cairu. O arquivo publicado é `public/data/idmi-2023-profiles.json`; ele é uma fotografia versionada, não uma saída da coleta horária.
 
 ## Regra de publicação
 
@@ -43,4 +43,4 @@ Poder de compra não usa PIB médio nem renda mediana isolada. A definição exi
 
 As principais lacunas para notas completas são cesta domiciliar e microdados harmonizados, medidas educacionais harmonizadas, superlotação comparável, acesso ferroviário, experiência tributária e serviços administrativos comparáveis. A edição não imputa essas medidas nem usa proxies para preencher componentes obrigatórios.
 
-As fontes, os anos efetivos, hashes e estados de cada observação pertencem ao projeto metodológico de origem. O Observatório preserva a autoria, a versão e a limitação da execução; não apresenta endosso de Banco Mundial, OIT, OMS, OCDE, ONU ou qualquer outra fonte.
+As fontes, os anos efetivos, hashes e estados de cada observação pertencem ao projeto metodológico de origem. O Cairu preserva a autoria, a versão e a limitação da execução; não apresenta endosso de Banco Mundial, OIT, OMS, OCDE, ONU ou qualquer outra fonte.
