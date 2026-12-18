@@ -3,7 +3,7 @@ import { ExternalLink, Info, Landmark, ReceiptText, Scale, WalletCards } from 'l
 import { Badge } from '@/components/ui/badge'
 import { SeriesPanel } from '@/components/SeriesPanel'
 import { CitizenWallet } from '@/components/CitizenWallet'
-import { federalTaxChanges, subnationalTaxAuthorizations, taxAdministrationSummaries, taxExposureHighlights, type TaxChangeKind, type TaxChangeStatus } from '@/content/taxes'
+import { federalTaxChanges, subnationalTaxAuthorizations, taxAdministrationSummaries, taxExposureHighlights, taxOutcomeFulfillment, taxOutcomes, type TaxChangeKind, type TaxChangeStatus } from '@/content/taxes'
 import { useDataset } from '@/lib/data'
 import { annualPurchasingPower, linearAnnualEstimate, number } from '@/lib/format'
 import { localizedIndicator, useTranslation } from '@/lib/i18n'
@@ -66,6 +66,21 @@ export function TaxesPage({ manifest, dark }: { manifest: Manifest; dark: boolea
       <article className="panel accent"><span>1991–2025</span><strong>+7,16 p.p.</strong><small>{t('taxes.change')}</small></article>
     </section>
     <p className="small-note tax-summary-note">{t('taxes.burdenNote')} <a href="https://portalantigo.ipea.gov.br/agencia/images/stories/PDFs/TDs/td_0583.pdf" target="_blank" rel="noreferrer">Ipea 1991 <ExternalLink size={11}/></a> · <a href="https://www.gov.br/tesouronacional/pt-br/noticias/carga-tributaria-bruta-do-governo-geral-atinge-32-40-do-pib-em-2025" target="_blank" rel="noreferrer">Tesouro 2025 <ExternalLink size={11}/></a></p>
+
+    <section className="panel tax-outcomes" aria-labelledby="tax-outcomes-title">
+      <div className="panel-heading"><div><div className="eyebrow">PROMESSA CONTRA RESULTADO</div><h2 id="tax-outcomes-title">Quanto o governo estimou e quanto conseguiu arrecadar</h2><p>O percentual só aparece quando previsão, período e receita realizada são atribuíveis à mesma medida. Total de um tributo não é tratado como arrecadação adicional da mudança.</p></div><Scale size={21}/></div>
+      <div className="tax-outcome-list">{taxOutcomes.map(outcome => {
+        const fulfillment = taxOutcomeFulfillment(outcome)
+        return <article key={outcome.id}>
+          <header><div><Badge variant="outline">{outcome.forecastPeriod}</Badge><h3>{outcome.measure}</h3></div><strong>{fulfillment === null ? 'Não comparável' : `${number(fulfillment, 1)}%`}</strong></header>
+          <div className="tax-outcome-values"><div><span>Governo estimou</span><strong>R$ {number(outcome.forecastBillions, outcome.forecastBillions < 10 ? 2 : 1)} bi</strong></div><div><span>Arrecadação identificada</span><strong>{outcome.realizedBillions === null ? 'Não isolada' : `R$ ${number(outcome.realizedBillions, outcome.realizedBillions < 10 ? 2 : 1)} bi`}</strong><small>{outcome.realizedPeriod}</small></div><div><span>Cumprimento comparável</span><strong>{fulfillment === null ? '—' : `${number(fulfillment, 1)}%`}</strong><small>{outcome.comparability === 'partial-period' ? 'período parcial' : outcome.comparability === 'not-isolated' ? 'resultado agregado' : 'mesma medida e período'}</small></div></div>
+          {outcome.resultContext && <p className="tax-outcome-context"><Info size={14}/>{outcome.resultContext}</p>}
+          <details><summary>Ver base, incidência e desdobramentos</summary><dl><div><dt>Base tributada</dt><dd>{outcome.base}</dd></div><div><dt>Alíquota ou regra</dt><dd>{outcome.rateChange}</dd></div><div><dt>Incidência econômica provável</dt><dd>{outcome.incidence}</dd></div><div><dt>Canais econômicos</dt><dd>{outcome.channels}</dd></div><div><dt>Desfecho jurídico</dt><dd>{outcome.legalOutcome}</dd></div><div><dt>Alteração posterior</dt><dd>{outcome.laterChange}</dd></div></dl></details>
+          <footer><a className="text-link" href={outcome.forecastSource.url} target="_blank" rel="noreferrer">Previsão: {outcome.forecastSource.label} <ExternalLink size={12}/></a><a className="text-link" href={outcome.resultSource.url} target="_blank" rel="noreferrer">Resultado: {outcome.resultSource.label} <ExternalLink size={12}/></a></footer>
+        </article>
+      })}</div>
+      <p className="small-note tax-outcomes-note"><strong>Escopo atual:</strong> quatro medidas com previsão fiscal oficial localizada. As demais mudanças continuam no inventário abaixo, mas não recebem um “realizado” artificial quando a Receita não publica identificação suficiente.</p>
+    </section>
 
     <CitizenWallet/>
 

@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { eventsForIndicator } from '../../src/content/events'
-import { forecastRecords } from '../../src/content/forecasts'
+import { forecastError, forecastRecords, institutionalForecasts, summarizeInstitutionalForecasts } from '../../src/content/forecasts'
 import { stateFiscalSnapshot } from '../../src/content/stateFiscal'
-import { federalTaxChanges, subnationalTaxAuthorizations, summarizeTaxChanges, taxExposureHighlights } from '../../src/content/taxes'
+import { federalTaxChanges, subnationalTaxAuthorizations, summarizeTaxChanges, taxExposureHighlights, taxOutcomeFulfillment, taxOutcomes } from '../../src/content/taxes'
 import { basketItems, businessBrackets, businessRatios, businessSummary, workHours } from '../../src/content/wallet'
 import { completedIdmiDimensions, idmiDimensions, isIdmiProfilePackage, type IdmiProfile } from '../../src/lib/idmi'
 import { annualPurchasingPower, chartPoints, compound, csvCell, growthSummary, linearAnnualEstimate, number } from '../../src/lib/format'
@@ -129,6 +129,13 @@ describe('federal tax change inventory', () => {
     expect(federalTaxChanges.find(change => change.id === 'benefits-2025')?.rate).toContain('10% da alíquota-padrão')
     expect(federalTaxChanges.find(change => change.id === 'benefits-2025')?.rate).toContain('20%')
   })
+
+  it('calculates fulfillment only for an attributable measure and matching period', () => {
+    expect(taxOutcomes).toHaveLength(4)
+    expect(taxOutcomeFulfillment(taxOutcomes.find(outcome => outcome.id === 'oil-export-2023-outcome')!)).toBeCloseTo(44.01, 2)
+    expect(taxOutcomeFulfillment(taxOutcomes.find(outcome => outcome.id === 'exclusive-funds-2024-outcome')!)).toBeNull()
+    expect(taxOutcomeFulfillment(taxOutcomes.find(outcome => outcome.id === 'iof-2025-outcome')!)).toBeNull()
+  })
 })
 
 describe('forecast archive', () => {
@@ -137,6 +144,14 @@ describe('forecast archive', () => {
     expect(forecastRecords.find(record => record.id === 'sachsida-2013-adjustment')).toMatchObject({ issued:'2013-05-04', status:'direction-consistent' })
     expect(forecastRecords.find(record => record.id === 'focus-2014-gdp-2015')?.metrics[0]).toMatchObject({ forecast:'+0,5% aproximadamente', observed:'−3,5%', error:'−4,0 p.p.' })
     expect(forecastRecords.find(record => record.id === 'sachsida-2026-recession')).toMatchObject({ status:'pending', resultSources:[] })
+  })
+
+  it('compares one frozen institutional cohort against the same official result', () => {
+    expect(institutionalForecasts).toHaveLength(7)
+    expect(institutionalForecasts.every(record => record.targetYear === 2025 && record.observed === 2.3)).toBe(true)
+    expect(forecastError(institutionalForecasts.find(record => record.id === 'focus-2025')!)).toBeCloseTo(0.28)
+    expect(summarizeInstitutionalForecasts(institutionalForecasts)).toMatchObject({ count:7, medianForecast:2.2 })
+    expect(summarizeInstitutionalForecasts(institutionalForecasts).meanAbsoluteError).toBeCloseTo(0.182857, 5)
   })
 })
 

@@ -23,6 +23,59 @@ export interface ForecastRecord {
   resultSources: { label: string; url: string }[]
 }
 
+export interface ForecastRevision {
+  issued: string
+  value: number
+}
+
+export interface InstitutionalForecast {
+  id: string
+  institution: string
+  issued: string
+  issuedLabel: string
+  targetYear: number
+  indicator: 'PIB real'
+  forecast: number
+  observed: number
+  forecastType: 'central' | 'conditional'
+  revisions: ForecastRevision[]
+  sourceLabel: string
+  sourceUrl: string
+  resultLabel: string
+  resultUrl: string
+  note: string
+}
+
+/** Signed error in percentage points: observed result minus frozen forecast. */
+export function forecastError(record: InstitutionalForecast) {
+  return record.observed - record.forecast
+}
+
+/** Aggregate accuracy is descriptive; sample size stays visible in the interface. */
+export function summarizeInstitutionalForecasts(records: InstitutionalForecast[]) {
+  if (!records.length) return { count: 0, medianForecast: null, meanAbsoluteError: null }
+  const forecasts = records.map(record => record.forecast).sort((a, b) => a - b)
+  const middle = Math.floor(forecasts.length / 2)
+  const medianForecast = forecasts.length % 2 ? forecasts[middle] : (forecasts[middle - 1] + forecasts[middle]) / 2
+  return { count: records.length, medianForecast, meanAbsoluteError: records.reduce((sum, record) => sum + Math.abs(forecastError(record)), 0) / records.length }
+}
+
+const gdp2025Result = {
+  resultLabel:'IBGE · PIB de 2025',
+  resultUrl:'https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45968-pib-cresce-2-3-em-2025-e-fecha-o-ano-em-r-12-7-trilhoes',
+}
+
+/** Comparable institutional snapshots for the same indicator, target and observed release. */
+export const institutionalForecasts: InstitutionalForecast[] = [
+  { id:'focus-2025', institution:'Focus · mediana do mercado', issued:'2024-12-30', issuedLabel:'30 dez. 2024', targetYear:2025, indicator:'PIB real', forecast:2.02, observed:2.3, forecastType:'central', revisions:[{ issued:'28 jun. 2024', value:1.98 },{ issued:'30 set. 2024', value:1.91 },{ issued:'30 dez. 2024', value:2.02 }], sourceLabel:'BCB · API de Expectativas', sourceUrl:"https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?%24filter=Indicador%20eq%20'PIB%20Total'%20and%20DataReferencia%20eq%20'2025'%20and%20Data%20eq%20'2024-12-30'&%24format=json", note:'Mediana de 110 respondentes; não é uma previsão do Banco Central.', ...gdp2025Result },
+  { id:'bcb-2025', institution:'Banco Central do Brasil', issued:'2024-12-19', issuedLabel:'dez. 2024', targetYear:2025, indicator:'PIB real', forecast:2.1, observed:2.3, forecastType:'central', revisions:[{ issued:'set. 2024', value:2.0 },{ issued:'dez. 2024', value:2.1 }], sourceLabel:'BCB · Relatório de Inflação, dez. 2024', sourceUrl:'https://www.bcb.gov.br/content/ri/relatorioinflacao/202412/ri202412b1p.pdf#page=1', note:'Projeção do corpo técnico do BCB, separada da mediana Focus.', ...gdp2025Result },
+  { id:'fazenda-2025', institution:'Ministério da Fazenda · SPE', issued:'2024-11-18', issuedLabel:'nov. 2024', targetYear:2025, indicator:'PIB real', forecast:2.5, observed:2.3, forecastType:'central', revisions:[{ issued:'set. 2024', value:2.5 },{ issued:'nov. 2024', value:2.5 }], sourceLabel:'Fazenda · Boletim Macrofiscal, nov. 2024', sourceUrl:'https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/conjuntura-economica/boletim-macrofiscal/2024/boletim-macrofiscal-novembro-vf.pdf#page=15', note:'Projeção oficial publicada antes do início do ano-alvo.', ...gdp2025Result },
+  { id:'ipea-2025', institution:'Ipea', issued:'2024-12-18', issuedLabel:'18 dez. 2024', targetYear:2025, indicator:'PIB real', forecast:2.4, observed:2.3, forecastType:'central', revisions:[{ issued:'18 dez. 2024', value:2.4 }], sourceLabel:'Ipea · Visão Geral da Conjuntura', sourceUrl:'https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias/15555-ipea-projeta-crescimento-de-3-5-do-pib-neste-ano-e-de-2-4-para-2025', note:'A publicação informou manutenção da projeção de 2,4%.', ...gdp2025Result },
+  { id:'ifi-2025', institution:'IFI · Senado Federal', issued:'2024-12-19', issuedLabel:'dez. 2024', targetYear:2025, indicator:'PIB real', forecast:2.0, observed:2.3, forecastType:'central', revisions:[{ issued:'dez. 2024', value:2.0 },{ issued:'abr. 2025', value:1.8 }], sourceLabel:'IFI · RAF 95 e revisão no RAF 99', sourceUrl:'https://www12.senado.leg.br/ifi/pdf/raf99_abr2025.pdf#page=28', note:'A revisão de abril é preservada, mas o erro usa a previsão de dezembro.', ...gdp2025Result },
+  { id:'imf-2025', institution:'FMI', issued:'2024-10-22', issuedLabel:'out. 2024', targetYear:2025, indicator:'PIB real', forecast:2.2, observed:2.3, forecastType:'central', revisions:[{ issued:'jul. 2024', value:2.4 },{ issued:'out. 2024', value:2.2 }], sourceLabel:'FMI · WEO, out. 2024', sourceUrl:'https://www.imf.org/-/media/files/publications/weo/2024/october/english/text.pdf#page=29', note:'Projeção do WEO para o Brasil.', ...gdp2025Result },
+  { id:'world-bank-2025', institution:'Banco Mundial', issued:'2025-01-16', issuedLabel:'16 jan. 2025', targetYear:2025, indicator:'PIB real', forecast:2.2, observed:2.3, forecastType:'central', revisions:[{ issued:'16 jan. 2025', value:2.2 }], sourceLabel:'Banco Mundial · GEP, jan. 2025', sourceUrl:'https://thedocs.worldbank.org/en/doc/c50bc3c87bc2666b9e5fa6699b0b2849-0050012025/original/GEP-Jan-2025.pdf#page=92', note:'Publicado já no início do ano-alvo; não pertence ao corte comum de dezembro.', ...gdp2025Result },
+]
+
 /** Frozen public statements paired with later releases; no forecast is generated by the project. */
 export const forecastRecords: ForecastRecord[] = [
   {

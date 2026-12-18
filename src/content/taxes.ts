@@ -42,6 +42,43 @@ export interface TaxExposureHighlight {
   url: string
 }
 
+export type TaxOutcomeComparability = 'comparable' | 'partial-period' | 'not-isolated'
+
+export interface TaxOutcome {
+  id: string
+  taxChangeId: string
+  measure: string
+  forecastBillions: number
+  forecastPeriod: string
+  realizedBillions: number | null
+  realizedPeriod: string
+  comparability: TaxOutcomeComparability
+  base: string
+  rateChange: string
+  incidence: string
+  channels: string
+  legalOutcome: string
+  laterChange: string
+  forecastSource: { label: string; url: string }
+  resultSource: { label: string; url: string }
+  resultContext?: string
+}
+
+/** Return fulfillment only when both figures cover the same attributable measure and period. */
+export function taxOutcomeFulfillment(outcome: TaxOutcome) {
+  return outcome.comparability === 'comparable' && outcome.realizedBillions !== null
+    ? outcome.realizedBillions / outcome.forecastBillions * 100
+    : null
+}
+
+/** Frozen fiscal estimates paired with attributable releases; aggregate tax totals never substitute the measure result. */
+export const taxOutcomes: TaxOutcome[] = [
+  { id:'oil-export-2023-outcome', taxChangeId:'oil-export-2023', measure:'Imposto de Exportação sobre petróleo bruto', forecastBillions:6.65, forecastPeriod:'mar.–jun. 2023', realizedBillions:2.9267, realizedPeriod:'2023', comparability:'comparable', base:'Exportações de óleos brutos de petróleo e minerais betuminosos', rateChange:'0% → 9,2% por quatro meses', incidence:'Exportadores; possível reflexo em investimento, produção e preço líquido recebido', channels:'Comércio exterior, caixa das produtoras e investimento', legalOutcome:'A MP 1.163/2023 produziu efeitos no prazo e perdeu vigência.', laterChange:'A alíquota temporária voltou a zero ao fim da vigência.', forecastSource:{ label:'Exposição de motivos · MP 1.163/2023', url:'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/exm/exm-1163-23.pdf' }, resultSource:{ label:'Receita · arrecadação por divisão CNAE 2023', url:'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/dados-abertos/receitadata/arrecadacao/arrecadacao-por-divisao-economica-da-cnae/arrecadacao-por-divisao-economica-cnae-2011-2025.pdf#page=7' } },
+  { id:'exclusive-funds-2024-outcome', taxChangeId:'offshore-2023', measure:'Fundos de investimento exclusivos', forecastBillions:13.28, forecastPeriod:'2024', realizedBillions:13.0, realizedPeriod:'jan.–nov. 2024', comparability:'partial-period', base:'Rendimentos acumulados e periódicos dos fundos fechados abrangidos', rateChange:'Diferimento até o resgate → come-cotas e regra de transição', incidence:'Cotistas de fundos fechados; efeito concentrado na antecipação do IR', channels:'Patrimônio financeiro, liquidez e calendário de recolhimento', legalOutcome:'Lei 14.754/2023 sancionada com veto e vigente desde 2024.', laterChange:'A arrecadação de 2024 inclui efeito de transição, não uma receita anual permanente.', forecastSource:{ label:'Câmara · parecer financeiro do PL 4.173/2023', url:'https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2339286&filename=Tramitacao-PPP+1+CFT+%3D%3E+PL+4173%2F2023#page=3' }, resultSource:{ label:'Tesouro · RTN de novembro de 2024', url:'https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/51179_1615868/boletim_nov24.pdf#page=8' }, resultContext:'O realizado cobre janeiro a novembro; por isso o painel não calcula cumprimento anual.' },
+  { id:'offshore-2024-outcome', taxChangeId:'offshore-2023', measure:'Atualização de bens e direitos no exterior', forecastBillions:7.0, forecastPeriod:'2024', realizedBillions:7.1, realizedPeriod:'2024', comparability:'comparable', base:'Atualização opcional de ativos, controladas e trusts no exterior', rateChange:'Adesão à atualização com alíquota reduzida prevista em lei', incidence:'Pessoas físicas residentes com bens e direitos no exterior', channels:'Patrimônio, repatriação e antecipação de imposto', legalOutcome:'Lei 14.754/2023 sancionada com veto e regulamentada pela Receita.', laterChange:'A receita extraordinária de atualização não se repete integralmente nos anos seguintes.', forecastSource:{ label:'Fazenda · apresentação do PLOA 2024', url:'https://www.gov.br/fazenda/pt-br/central-de-conteudo/publicacoes/apresentacoes/2023/integra-apresentacao-ploa_2024-mfazenda.pdf#page=8' }, resultSource:{ label:'Tesouro · Relatório de Projeções Fiscais nº 5', url:'https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/50922_1665116/RPF-dez24.pdf#page=14' } },
+  { id:'iof-2025-outcome', taxChangeId:'iof-2025', measure:'Aumento do IOF em 2025', forecastBillions:12.001, forecastPeriod:'2025 · estimativa final do decreto', realizedBillions:null, realizedPeriod:'2025', comparability:'not-isolated', base:'Operações de crédito, câmbio, seguros, previdência e fundos abrangidos', rateChange:'Alíquotas diferentes por operação; versão final estimada em R$ 12,001 bi adicionais', incidence:'Famílias e empresas usuárias das operações atingidas', channels:'Crédito, câmbio, seguros, investimento e preços', legalOutcome:'Congresso sustou os decretos; o STF restabeleceu a maior parte, exceto risco sacado.', laterChange:'A estimativa caiu de R$ 20,5 bi para R$ 12,001 bi após revisões dos decretos.', forecastSource:{ label:'Tesouro · Relatório de Projeções Fiscais nº 6', url:'https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/52527_1728998/RPF-jul25.pdf#page=19' }, resultSource:{ label:'Receita · arrecadação federal de 2025', url:'https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/janeiro/arrecadacao-de-receitas-federais-alcanca-r-2-886-trilhoes-em-2025' }, resultContext:'O IOF total arrecadou R$ 86,477 bi em 2025, contra R$ 71,743 bi em 2024. A Receita não isolou, nessa divulgação, quanto do aumento veio apenas dos decretos; comparar a diferença bruta com a promessa misturaria base, inflação e atividade.' },
+]
+
 /** Sector effects that are obscured by classifying a broad law only as a replacement. */
 export const taxExposureHighlights: TaxExposureHighlight[] = [
   { id:'mineral-water-2027', title:'Água mineral engarrafada', before:'PIS/Pasep e Cofins federais com alíquota zero', after:'2027: CBS de 10,4% + IBS de 0,1%, antes dos créditos', caution:'É nova incidência federal relevante, pois o produto não entrou na cesta de alíquota zero nem na redução de 60%. Não significa preço 10,5% maior: ICMS, créditos e margens também entram na conta.', sourceLabel:'Receita · Solução Cosit 191/2024', url:'https://normas.receita.fazenda.gov.br/sijut2consulta/anexoOutros.action?idArquivoBinario=74653' },

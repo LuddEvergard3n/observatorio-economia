@@ -87,6 +87,8 @@ O retrato empresarial usa as declarações do Simples Nacional de 2025 para most
 
 A rota `#taxes` mantém um inventário auditado de 49 mudanças tributárias federais materiais desde 1988. Entram criações, extinções, substituições e alterações relevantes de alíquota, base ou benefício; cada ficha registra proposição, autor formal, presidente em exercício, autoridade que aprovou ou promulgou, vigência, situação jurídica, incidência e efeito esperado no bolso. Os filtros permitem comparar governos, tipos de mudança e estado da norma. A edição atual documenta 11 marcos nos governos Lula I–II e 20 no Lula III, incluindo aumentos, reduções e substituições.
 
+O bloco “promessa contra resultado” congela a estimativa fiscal original e a compara com a receita posteriormente identificada. O percentual de cumprimento só é calculado quando medida, período e conceito coincidem. A primeira coorte cobre o imposto temporário sobre exportação de petróleo, fundos exclusivos, atualização de ativos no exterior e IOF de 2025; períodos parciais e arrecadações totais não isoladas aparecem como não comparáveis, em vez de receber um número artificial.
+
 Reformas classificadas como substituição podem elevar a carga de produtos específicos. O painel traz um bloco de incidências setoriais com o caso da água mineral — PIS/Cofins federal historicamente zero e alíquota-padrão nominal combinada de CBS/IBS de 10,5% em 2027, antes dos créditos —, a redução linear de benefícios federais e a elevação da base do lucro presumido. Percentuais tributários não são apresentados como aumento automático do preço final.
 
 As contagens por governo são descritivas, não um placar: uma redução temporária, uma substituição neutra e uma criação permanente não têm o mesmo peso. Autorizações constitucionais para cobranças estaduais, distritais ou municipais ficam em anexo e fora dos totais federais. O inventário não tenta reproduzir cada decreto setorial, ato infralegal ou ajuste técnico de tabela.
@@ -99,7 +101,7 @@ O comparador estadual congela 2023, último ano completo comum às bases selecio
 
 ### Previsões contra resultados
 
-A rota `#forecasts` congela declarações públicas antes de compará-las com resultados oficiais. A primeira edição distingue previsão numérica, alerta qualitativo, condição e evidência secundária; não atribui uma nota geral ao autor. O arquivo começa com quatro casos: o alerta de Adolfo Sachsida sobre 2015, a mediana Focus no fim de 2014, uma previsão numérica de Sachsida para 2016 e o alerta condicional para 2027–2028. Previsões futuras permanecem pendentes e o projeto não gera projeções próprias.
+A rota `#forecasts` congela declarações públicas antes de compará-las com resultados oficiais. A primeira edição distingue previsão numérica, alerta qualitativo, condição e evidência secundária; não atribui uma nota geral ao autor. Além dos quatro estudos de caso, uma coorte institucional compara sete projeções do PIB real de 2025 — Focus, BCB, Fazenda, Ipea, IFI, FMI e Banco Mundial — com o mesmo resultado do IBGE. O painel mostra erro assinado, erro absoluto médio da coorte, data de publicação e revisões preservadas; uma única observação por instituição não é apresentada como ranking histórico de precisão. Previsões futuras permanecem pendentes e o projeto não gera projeções próprias.
 
 ### Monitor de risco de recessão
 
