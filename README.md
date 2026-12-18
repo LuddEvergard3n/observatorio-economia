@@ -79,7 +79,9 @@ Não há diretório `include/`: este projeto não possui cabeçalhos C/C++.
 
 As rotas `#trade`, `#governments` e `#quality` reúnem, respectivamente, comércio exterior e composição das exportações; estatísticas anuais agrupadas pelo presidente em exercício em 31 de dezembro; e qualidade efetivamente entregue pela infraestrutura. O comparador de governos é descritivo: exibe cobertura e transições, sem atribuir causalidade exclusiva ao chefe do Executivo.
 
-A rota `#taxes` também compara renda domiciliar real média e mediana com o endividamento das famílias. Média, mediana e estoque de dívida têm unidades e conceitos distintos e não são somados.
+A rota `#taxes` também compara renda domiciliar real média e mediana, endividamento e comprometimento de renda. A seção “bolso em valores concretos” converte despesas per capita observadas na POF 2017–2018 em horas ao salário mínimo de 2018, pela convenção de 220 horas mensais. Ela mantém o período visível e não apresenta esses valores históricos como preços atuais. Itens não isolados pela divulgação — como água, gás, combustível e plano de saúde — ficam marcados como componentes de agregados, sem valores inventados.
+
+O retrato empresarial usa as declarações do Simples Nacional de 2025 para mostrar empresas, faturamento bruto, emprego, folha e distribuição por faixa até R$ 4,8 milhões. Faturamento não é tratado como lucro. A arrecadação total do Simples e o IRPJ por regime aparecem como grandezas separadas; a razão agregada entre arrecadação e receita não é apresentada como alíquota efetiva individual. Médias e grandes empresas permanecem fora da distribuição por faturamento porque a base selecionada não fornece contagem, receita e lucro com o mesmo recorte.
 
 ### Tributos e poder de compra
 

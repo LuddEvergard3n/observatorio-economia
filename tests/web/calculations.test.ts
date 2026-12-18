@@ -4,6 +4,7 @@ import { eventsForIndicator } from '../../src/content/events'
 import { forecastRecords } from '../../src/content/forecasts'
 import { stateFiscalSnapshot } from '../../src/content/stateFiscal'
 import { federalTaxChanges, subnationalTaxAuthorizations, summarizeTaxChanges, taxExposureHighlights } from '../../src/content/taxes'
+import { basketItems, businessBrackets, businessRatios, businessSummary, workHours } from '../../src/content/wallet'
 import { completedIdmiDimensions, idmiDimensions, isIdmiProfilePackage, type IdmiProfile } from '../../src/lib/idmi'
 import { annualPurchasingPower, chartPoints, compound, csvCell, growthSummary, linearAnnualEstimate, number } from '../../src/lib/format'
 import { governmentStatistics } from '../../src/lib/governments'
@@ -170,5 +171,19 @@ describe('mechanical stagnation counterfactual', () => {
     expect(result.world).toMatchObject({ value:200, gapPerCapita:50, gapReaisPerCapita:100, cumulativeIntl:500, cumulativeReais:1000 })
     expect(result.world.gapPercent).toBeCloseTo(33.3333, 3)
     expect(result.peers.value).toBe(200)
+  })
+})
+
+describe('citizen wallet and business profile', () => {
+  it('converts observed expenses into hours with the disclosed 220-hour convention', () => {
+    expect(workHours(954)).toBe(220)
+    expect(workHours(219.44)).toBeCloseTo(50.60, 2)
+    expect(basketItems.find(item => item.name === 'Água e esgoto')).toMatchObject({ monthly:null })
+  })
+
+  it('reconciles the published Simples brackets without calling revenue profit', () => {
+    expect(businessBrackets.reduce((sum, bracket) => sum + bracket.firms, 0)).toBe(businessSummary.positiveRevenueFirms)
+    expect(businessBrackets.reduce((sum, bracket) => sum + bracket.revenue, 0)).toBeCloseTo(businessSummary.revenue, 2)
+    expect(businessRatios()).toMatchObject({ collectionToRevenue:expect.closeTo(8.6782, 3), lowestBracketShare:expect.closeTo(50.2303, 3) })
   })
 })

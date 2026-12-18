@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { ExternalLink, Info, Landmark, ReceiptText, Scale, WalletCards } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { SeriesPanel } from '@/components/SeriesPanel'
+import { CitizenWallet } from '@/components/CitizenWallet'
 import { federalTaxChanges, subnationalTaxAuthorizations, taxAdministrationSummaries, taxExposureHighlights, type TaxChangeKind, type TaxChangeStatus } from '@/content/taxes'
 import { useDataset } from '@/lib/data'
 import { annualPurchasingPower, linearAnnualEstimate, number } from '@/lib/format'
@@ -21,7 +22,7 @@ export function TaxesPage({ manifest, dark }: { manifest: Manifest; dark: boolea
   const [administration, setAdministration] = useState('all')
   const [kind, setKind] = useState<'all' | TaxChangeKind>('all')
   const [status, setStatus] = useState<'all' | TaxChangeStatus>('all')
-  const householdEntries = ['household-income-mean', 'household-income-median', 'household-debt'].flatMap(id => manifest.indicators.filter(entry => entry.definition.id === id))
+  const householdEntries = ['household-income-mean', 'household-income-median', 'household-debt', 'income-commitment'].flatMap(id => manifest.indicators.filter(entry => entry.definition.id === id))
   const [householdId, setHouseholdId] = useState(householdEntries[0]?.definition.id ?? '')
   const householdEntry = householdEntries.find(entry => entry.definition.id === householdId) ?? householdEntries[0]
   useEffect(() => { const timer = window.setInterval(() => setNow(new Date()), 1000); return () => window.clearInterval(timer) }, [])
@@ -65,6 +66,8 @@ export function TaxesPage({ manifest, dark }: { manifest: Manifest; dark: boolea
       <article className="panel accent"><span>1991–2025</span><strong>+7,16 p.p.</strong><small>{t('taxes.change')}</small></article>
     </section>
     <p className="small-note tax-summary-note">{t('taxes.burdenNote')} <a href="https://portalantigo.ipea.gov.br/agencia/images/stories/PDFs/TDs/td_0583.pdf" target="_blank" rel="noreferrer">Ipea 1991 <ExternalLink size={11}/></a> · <a href="https://www.gov.br/tesouronacional/pt-br/noticias/carga-tributaria-bruta-do-governo-geral-atinge-32-40-do-pib-em-2025" target="_blank" rel="noreferrer">Tesouro 2025 <ExternalLink size={11}/></a></p>
+
+    <CitizenWallet/>
 
     <section className="panel purchasing-panel">
       <div className="panel-heading"><div><div className="eyebrow">{t('taxes.wallet')}</div><h2>{t('taxes.powerTitle')}</h2><p>{t('taxes.powerDescription')}</p></div><WalletCards size={21}/></div>
