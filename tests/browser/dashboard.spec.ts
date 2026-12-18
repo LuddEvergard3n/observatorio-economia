@@ -68,6 +68,12 @@ test('loads real snapshots, charts, methodology and CSV without provider request
   await expect(page.getByRole('heading', { name: /indicadores apontam desaceleração/ })).toBeVisible()
   await expect(page.locator('.risk-area')).toHaveCount(6)
   await expect(page.getByRole('row', { name: /Juros reais ex ante/ })).toContainText('Selic efetiva descontada')
+  await page.goto('/#stagnation')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('O custo da estagnação brasileira')
+  await expect(page.getByRole('heading', { name: /A renda média seria/ })).toBeVisible()
+  await expect(page.locator('.stagnation-chart')).toBeVisible()
+  await expect(page.getByText('Contrafactual mecânico, não atribuição causal.', { exact:true })).toBeVisible()
+  await expect(page.getByRole('heading', { name:'Quanto daria ao repetir a trajetória de cada país' })).toBeVisible()
   await page.goto('/#taxes')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tributos federais criados, alterados ou extintos por governo desde 1988')
   await expect(page.getByText('25,24%', { exact: true })).toBeVisible()
@@ -118,7 +124,7 @@ test('mobile pages fit the viewport and dark theme persists', async ({ page }) =
   await expect(page.locator('.sidebar')).toBeHidden()
   await page.reload()
   await expect(page.locator('html')).toHaveClass(/dark/)
-  for (const route of ['overview', 'compare', 'governments', 'trade', 'quality', 'idmi', 'sources', 'history', 'forecasts', 'risk', 'taxes', 'labor']) {
+  for (const route of ['overview', 'compare', 'governments', 'trade', 'quality', 'idmi', 'sources', 'history', 'forecasts', 'risk', 'stagnation', 'taxes', 'labor']) {
     await page.goto('/#' + route)
     await expect(page.locator('h1')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), route).toBe(true)

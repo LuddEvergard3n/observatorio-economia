@@ -105,6 +105,19 @@ public sealed class Providers(HttpStore http, Catalog catalog, DateOnly asOf, st
                         .Select(m => $"{m.GetProperty("sourceOrganization").GetString()}\n{m.GetProperty("sourceNote").GetString()}"));
                 break;
             }
+            case "worldbank-world":
+            {
+                var url = $"https://api.worldbank.org/v2/country/WLD/indicator/{definition.Code}?source=2&date={catalog.StartYear}:{Math.Min(catalog.EndYear, asOf.Year)}&format=json&per_page=1000";
+                using var doc = JsonDocument.Parse(await Read(url));
+                var root = doc.RootElement;
+                if (root.ValueKind != JsonValueKind.Array || root.GetArrayLength() != 2 || root[1].ValueKind != JsonValueKind.Array)
+                    throw new InvalidDataException("World Bank world aggregate returned an error or an unexpected response.");
+                if (root[0].GetProperty("pages").GetInt32() != 1) throw new InvalidDataException("Unprocessed World Bank pagination.");
+                series.Add(new Series("WLD", root[1].EnumerateArray().Select(row => new Observation(
+                    row.GetProperty("date").GetString()!, Transform(Number(row.GetProperty("value")), definition), definition.StatusDefault)).ToArray()));
+                note = "Agregado mundial WLD do World Development Indicators. É usado somente como trajetória de referência do contrafactual mecânico; não é tratado como país no ranking do Cairu.";
+                break;
+            }
             case "focus-inflation-12m":
             {
                 var filter = Uri.EscapeDataString($"Indicador eq '{definition.Code}' and Suavizada eq 'S' and baseCalculo eq 0");
@@ -242,7 +255,8 @@ public sealed class Providers(HttpStore http, Catalog catalog, DateOnly asOf, st
             default: throw new InvalidOperationException("Provider not implemented.");
         }
         if (series.Count == 0) throw new InvalidDataException("Provider returned no selected countries.");
-        return new Dataset(1, definition.Id, DateTimeOffset.UtcNow.ToString("O"), note, provenance ?? http.Evidence(urls), DataRules.Validate(series, countries, asOf, catalog.StartYear));
+        var allowedCountries = definition.Provider == "worldbank-world" ? countries.Append("WLD").ToHashSet() : countries;
+        return new Dataset(1, definition.Id, DateTimeOffset.UtcNow.ToString("O"), note, provenance ?? http.Evidence(urls), DataRules.Validate(series, allowedCountries, asOf, catalog.StartYear));
     }
 
     private static double? Number(JsonElement value) => value.ValueKind == JsonValueKind.Null ? null : value.ValueKind == JsonValueKind.Number ? value.GetDouble() : DataRules.ParseNumber(value.GetString());

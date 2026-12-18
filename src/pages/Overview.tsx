@@ -27,7 +27,7 @@ export function Overview({ manifest, dark }: { manifest: Manifest; dark: boolean
       <div className="long-run-number"><strong>{number(longRun.annualized, 1)}%</strong><span>{t('overview.longRun.perYear')}</span></div>
       <div className="long-run-copy"><div className="eyebrow">{t('overview.longRun.eyebrow', { years: longRun.years, from: longRun.from, to: longRun.to })}</div><h2 id="long-run-growth-title">{t('overview.longRun.title')}</h2><p>{t('overview.longRun.description')}</p></div>
       <dl><div><dt>{t('overview.longRun.cumulative')}</dt><dd>{number(longRun.cumulative, 1)}%</dd></div><div><dt>{t('overview.longRun.measure')}</dt><dd>{t('overview.longRun.compound')}</dd></div></dl>
-      <a href={`#indicator/gdp-growth?from=${longRun.from}&to=${longRun.to}`}>{t('overview.longRun.open')} <ArrowRight size={15}/></a>
+      <div className="long-run-actions"><a href="#stagnation">{t('overview.longRun.cost')} <ArrowRight size={15}/></a><a href={`#indicator/gdp-growth?from=${longRun.from}&to=${longRun.to}`}>{t('overview.longRun.open')} <ArrowRight size={15}/></a></div>
     </section>}
     <div className="kpi-grid">{ids.map(id => {
       const e = manifest.indicators.find(item => item.definition.id === id)!

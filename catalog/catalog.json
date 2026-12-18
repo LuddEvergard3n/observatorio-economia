@@ -289,6 +289,34 @@
       "statusDefault": "published"
     },
     {
+      "id": "gdp-ppp-world",
+      "name": "PIB mundial por habitante em PPC",
+      "code": "NY.GDP.PCAP.PP.KD",
+      "category": "activity",
+      "unit": "Int$ de 2021 / habitante",
+      "frequency": "annual",
+      "provider": "worldbank-world",
+      "source": "Banco Mundial · WDI",
+      "sourceUrl": "https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.KD",
+      "description": "Agregado mundial usado para comparar a trajetória do PIB por habitante do Brasil com a média do mundo.",
+      "notes": "O agregado WLD é uma referência internacional, não um país, e não participa do ranking entre países acompanhados.",
+      "statusDefault": "published"
+    },
+    {
+      "id": "ppp-conversion-brazil",
+      "name": "Fator de conversão PPC",
+      "code": "PA.NUS.PPP",
+      "category": "activity",
+      "unit": "moeda local por Int$",
+      "frequency": "annual",
+      "provider": "worldbank",
+      "source": "Banco Mundial · WDI",
+      "sourceUrl": "https://data.worldbank.org/indicator/PA.NUS.PPP",
+      "description": "Quantidade de moeda local necessária para comprar o mesmo volume de bens e serviços representado por um dólar internacional.",
+      "notes": "O contrafactual usa o fator brasileiro de 2021 para converter valores em Int$ constantes de 2021 para reais de 2021. Não é taxa de câmbio de mercado.",
+      "statusDefault": "published"
+    },
+    {
       "id": "investment",
       "name": "Investimento · FBCF",
       "code": "NE.GDI.FTOT.ZS",

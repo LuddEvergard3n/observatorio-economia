@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Activity, ArrowUpRight, BarChart3, BookOpen, ChevronRight, CircleDollarSign, Database, Gauge, Globe2, Landmark, LayoutDashboard, Menu, Moon, Network, ReceiptText, Search, Ship, Sun, Target, Users, X, Zap } from 'lucide-react'
+import { Activity, ArrowUpRight, BarChart3, BookOpen, ChevronRight, CircleDollarSign, Database, Gauge, Globe2, Landmark, LayoutDashboard, Menu, Moon, Network, ReceiptText, Search, Ship, Sun, Target, TrendingDown, Users, X, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AccessibilityMenu } from '@/components/AccessibilityMenu'
@@ -17,6 +17,7 @@ import { IndicatorModulePage } from '@/pages/Modules'
 import { GovernmentsPage } from '@/pages/Governments'
 import { ForecastsPage } from '@/pages/Forecasts'
 import { RiskMonitorPage } from '@/pages/RiskMonitor'
+import { StagnationPage } from '@/pages/Stagnation'
 
 const navigation = [
   { id:'overview', label:'nav.overview', icon:LayoutDashboard },
@@ -33,6 +34,7 @@ const navigation = [
   { id:'history', label:'nav.history', icon:BookOpen },
   { id:'forecasts', label:'nav.forecasts', icon:Target },
   { id:'risk', label:'nav.risk', icon:Gauge },
+  { id:'stagnation', label:'nav.stagnation', icon:TrendingDown },
   { id:'taxes', label:'nav.taxes', icon:ReceiptText },
   { id:'idmi', label:'nav.idmi', icon:BarChart3 },
   { id:'sources', label:'nav.sources', icon:Database },
@@ -67,7 +69,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1}><div className="content-container">{error?<div className="empty-state fatal-error"><Database size={36}/><h1>{t('app.catalogFailed')}</h1><p>{error}</p><Button onClick={load}>{t('app.retry')}</Button></div>:!manifest?<div className="initial-loading" role="status"><span className="brand-mark"><BarChart3/></span><h1>{t('app.loadingTitle')}</h1><p>{t('app.loadingText')}</p></div>:<>
         <div className="publication-line"><span className={`live-dot ${stale?'amber':''}`}/><span>{stale?t('app.stale'):t('app.lastCheck')} · {timestamp(manifest.generatedAt)} <span className="publication-zone">({t('app.brasilia')})</span></span><a href="#sources">{t('app.coverage')} <ChevronRight size={12}/></a></div>
         {stale&&<div className="notice warning"><p>{t('app.staleNotice')}</p></div>}
-        {path==='overview'?<Overview manifest={manifest} dark={dark}/>:category||path==='indicators'?<CatalogPage manifest={manifest} category={category} query={params.get('q')??''}/>:path==='trade'?<IndicatorModulePage manifest={manifest} dark={dark} ids={['trade-exports','trade-imports','trade-openness','terms-of-trade','exports-fuel','exports-ores','exports-food']} titleKey="trade.title" descriptionKey="trade.description" noteKey="trade.note"/>:path==='quality'?<IndicatorModulePage manifest={manifest} dark={dark} ids={['electricity-dec','electricity-fec','electric-losses','electricity-access','sewage-network','internet','logistics','roads-paved']} titleKey="quality.title" descriptionKey="quality.description" noteKey="quality.note" from={2020}/>:path==='governments'?<GovernmentsPage manifest={manifest}/>:path==='risk'?<RiskMonitorPage manifest={manifest}/>:path==='compare'||knownIndicator?<ComparePage key={hash} manifest={manifest} dark={dark} params={params} indicatorId={indicatorId}/>:path==='idmi'?<IdmiPage manifest={manifest}/>:path==='history'?<HistoryPage selectedEvent={params.get('event')??undefined}/>:path==='forecasts'?<ForecastsPage/>:path==='taxes'?<TaxesPage manifest={manifest} dark={dark}/>:path==='sources'?<SourcesPage manifest={manifest}/>:<div className="empty-state"><h1>{t('app.notFound')}</h1><a className="text-link" href="#overview">{t('app.backOverview')}</a></div>}
+        {path==='overview'?<Overview manifest={manifest} dark={dark}/>:category||path==='indicators'?<CatalogPage manifest={manifest} category={category} query={params.get('q')??''}/>:path==='trade'?<IndicatorModulePage manifest={manifest} dark={dark} ids={['trade-exports','trade-imports','trade-openness','terms-of-trade','exports-fuel','exports-ores','exports-food']} titleKey="trade.title" descriptionKey="trade.description" noteKey="trade.note"/>:path==='quality'?<IndicatorModulePage manifest={manifest} dark={dark} ids={['electricity-dec','electricity-fec','electric-losses','electricity-access','sewage-network','internet','logistics','roads-paved']} titleKey="quality.title" descriptionKey="quality.description" noteKey="quality.note" from={2020}/>:path==='governments'?<GovernmentsPage manifest={manifest}/>:path==='risk'?<RiskMonitorPage manifest={manifest}/>:path==='stagnation'?<StagnationPage manifest={manifest} dark={dark}/>:path==='compare'||knownIndicator?<ComparePage key={hash} manifest={manifest} dark={dark} params={params} indicatorId={indicatorId}/>:path==='idmi'?<IdmiPage manifest={manifest}/>:path==='history'?<HistoryPage selectedEvent={params.get('event')??undefined}/>:path==='forecasts'?<ForecastsPage/>:path==='taxes'?<TaxesPage manifest={manifest} dark={dark}/>:path==='sources'?<SourcesPage manifest={manifest}/>:<div className="empty-state"><h1>{t('app.notFound')}</h1><a className="text-link" href="#overview">{t('app.backOverview')}</a></div>}
         <footer className="footer"><div><span className="footer-brand">Cairu</span><p>{t('app.footerTagline')}</p></div><div><a href="#sources">{t('app.sourcesCoverage')}</a><a href="#idmi">{t('app.idmiMethod')}</a><span>{t('app.hourlyUpdate')}</span></div></footer>
       </>}</div></main>
     </div>

@@ -105,6 +105,12 @@ A rota `#risk` reúne 18 sinais de atividade, famílias, empresas, contas públi
 
 O monitor acrescenta IBC-Br (SGS 24364), varejo (SIDRA 8880), serviços (SIDRA 8163), inadimplência de pessoas físicas e jurídicas (SGS 21084 e 21083), comprometimento de renda (SGS 29034), expectativa Focus de IPCA em 12 meses, reservas no conceito liquidez (SGS 13982) e transações correntes (SGS 22701). Juros reais ex ante são calculados pela fórmula de Fisher com Selic efetiva e expectativa Focus; não são uma nova série observada.
 
+### Custo da estagnação
+
+A rota `#stagnation` parte do PIB brasileiro por habitante em PPC de 2002 e reaplica duas trajetórias: o agregado mundial do WDI e a mediana de Argentina, Chile, Paraguai, Uruguai, México, Colômbia e Peru. O resultado é um contrafactual mecânico, não uma estimativa causal. A página mostra o nível observado, os cenários no último ano comum, a lacuna por habitante, a soma anual das diferenças multiplicadas pela população e a posição do Brasil entre os 12 países acompanhados.
+
+Valores em dólares internacionais constantes de 2021 são convertidos para reais de 2021 somente com o fator PPC brasileiro do mesmo ano (`PA.NUS.PPP`). O cálculo não usa dólar comercial. A soma acumulada é descrita como fluxo mecânico de produção e não como dinheiro, patrimônio ou receita destruída por um governo.
+
 Leia [fontes e cobertura](docs/DATA-SOURCES.md), [mudanças metodológicas e contexto político](docs/METHODOLOGY-CHANGES.md), [metodologia IDMI](docs/IDMI.md) e [operação](docs/OPERATIONS.md).
 
 O catálogo inclui integrações pendentes, identificadas no painel. Isso não equivale a cobertura completa de todas as métricas desde 1988. O resultado primário internacional usa o Fiscal Monitor do FMI e distingue a projeção do ano corrente; alguns componentes de infraestrutura ainda precisam de integração ou validação adicional. Dados Fraser não são redistribuídos nesta versão.

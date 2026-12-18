@@ -17,6 +17,8 @@ Check(productionCatalog.Indicators.Any(i => i.Id == "household-income-median" &&
 Check(productionCatalog.Indicators.Any(i => i.Id == "ibc-br" && i.Code == "24364"), "Catalog seasonally adjusted IBC-Br");
 Check(productionCatalog.Indicators.Any(i => i.Id == "inflation-expectations-12m" && i.Provider == "focus-inflation-12m"), "Catalog Focus 12-month inflation expectations");
 Check(productionCatalog.Indicators.Count(i => new[] { "retail-volume", "services-volume", "credit-default-households", "credit-default-companies", "income-commitment", "international-reserves", "current-account" }.Contains(i.Id)) == 7, "Catalog recession-risk source series");
+Check(productionCatalog.Indicators.Any(i => i.Id == "gdp-ppp-world" && i.Provider == "worldbank-world"), "Catalog world GDP per capita benchmark");
+Check(productionCatalog.Indicators.Any(i => i.Id == "ppp-conversion-brazil" && i.Code == "PA.NUS.PPP"), "Catalog PPP conversion factor");
 Check(productionCatalog.Indicators.Count(i => i.Id.StartsWith("trade-") || i.Id.StartsWith("exports-") || i.Id == "terms-of-trade") == 7, "Catalog trade and commodities module");
 Check(DataRules.ParseNumber("12,5") == 12.5, "Decimal comma");
 Check(DataRules.ParseNumber("...") is null, "Missing marker");

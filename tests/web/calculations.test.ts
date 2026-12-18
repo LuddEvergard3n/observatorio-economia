@@ -8,6 +8,7 @@ import { completedIdmiDimensions, idmiDimensions, isIdmiProfilePackage, type Idm
 import { annualPurchasingPower, chartPoints, compound, csvCell, growthSummary, linearAnnualEstimate, number } from '../../src/lib/format'
 import { governmentStatistics } from '../../src/lib/governments'
 import { evaluateRisk, summarizeRisk } from '../../src/lib/risk'
+import { calculateStagnation, comparableCountryIds } from '../../src/lib/stagnation'
 import type { Dataset } from '../../src/lib/types'
 
 describe('IDMI 2023: profiles, variants and missing evidence', () => {
@@ -148,5 +149,26 @@ describe('transparent recession-risk monitor', () => {
   it('classifies quarterly GDP with the rule shown in the interface', () => {
     const dataset: Dataset = { schemaVersion:1, id:'gdp-quarter-sa', retrievedAt:'2026-12-01', sourceNote:null, provenance:[], series:[{ country:'BRA', observations:[{ period:'2026-Q3', value:-0.2, status:'published' }] }] }
     expect(evaluateRisk(new Map([['gdp-quarter-sa', dataset]])).find(signal => signal.id === 'gdp')).toMatchObject({ state:'slowdown', value:-0.2, period:'2026-Q3' })
+  })
+})
+
+describe('mechanical stagnation counterfactual', () => {
+  it('reapplies benchmark growth to the same Brazilian base and converts only with 2021 PPP', () => {
+    const dataset = (id: string, series: Dataset['series']): Dataset => ({ schemaVersion:1, id, retrievedAt:'2026-12-01', sourceNote:null, provenance:[], series })
+    const observations = (base: number, end: number) => [{ period:'2002', value:base, status:'published' }, { period:'2003', value:end, status:'published' }]
+    const pppSeries: Dataset['series'] = [{ country:'BRA', observations:observations(100, 150) }, ...comparableCountryIds.map(country => ({ country, observations:observations(100, 200) }))]
+    const datasets = new Map<string, Dataset>([
+      ['gdp-ppp', dataset('gdp-ppp', pppSeries)],
+      ['gdp-ppp-world', dataset('gdp-ppp-world', [{ country:'WLD', observations:observations(100, 200) }])],
+      ['gdp-real', dataset('gdp-real', [{ country:'BRA', observations:observations(1_000, 1_500) }])],
+      ['gdp-per-capita', dataset('gdp-per-capita', [{ country:'BRA', observations:observations(10, 15) }])],
+      ['population', dataset('population', [{ country:'BRA', observations:observations(10, 10) }])],
+      ['ppp-conversion-brazil', dataset('ppp-conversion-brazil', [{ country:'BRA', observations:[{ period:'2021', value:2, status:'published' }] }])],
+    ])
+    const result = calculateStagnation(datasets, ['BRA', ...comparableCountryIds])
+    expect(result).toMatchObject({ baseYear:2002, endYear:2003, rank:{ base:1, end:8, baseCount:8, endCount:8 } })
+    expect(result.world).toMatchObject({ value:200, gapPerCapita:50, gapReaisPerCapita:100, cumulativeIntl:500, cumulativeReais:1000 })
+    expect(result.world.gapPercent).toBeCloseTo(33.3333, 3)
+    expect(result.peers.value).toBe(200)
   })
 })
