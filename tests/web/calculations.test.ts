@@ -7,6 +7,8 @@ import { federalTaxChanges, subnationalTaxAuthorizations, summarizeTaxChanges, t
 import { completedIdmiDimensions, idmiDimensions, isIdmiProfilePackage, type IdmiProfile } from '../../src/lib/idmi'
 import { annualPurchasingPower, chartPoints, compound, csvCell, growthSummary, linearAnnualEstimate, number } from '../../src/lib/format'
 import { governmentStatistics } from '../../src/lib/governments'
+import { evaluateRisk, summarizeRisk } from '../../src/lib/risk'
+import type { Dataset } from '../../src/lib/types'
 
 describe('IDMI 2023: profiles, variants and missing evidence', () => {
   it('accepts only the frozen 2023 profile schema and retains missing dimensions', () => {
@@ -133,5 +135,18 @@ describe('forecast archive', () => {
     expect(forecastRecords.find(record => record.id === 'sachsida-2013-adjustment')).toMatchObject({ issued:'2013-05-04', status:'direction-consistent' })
     expect(forecastRecords.find(record => record.id === 'focus-2014-gdp-2015')?.metrics[0]).toMatchObject({ forecast:'+0,5% aproximadamente', observed:'−3,5%', error:'−4,0 p.p.' })
     expect(forecastRecords.find(record => record.id === 'sachsida-2026-recession')).toMatchObject({ status:'pending', resultSources:[] })
+  })
+})
+
+describe('transparent recession-risk monitor', () => {
+  it('never converts missing series into neutral signals', () => {
+    const signals = evaluateRisk(new Map())
+    expect(signals).toHaveLength(18)
+    expect(summarizeRisk(signals)).toEqual({ slowdown:0, neutral:0, expansion:0, unavailable:18 })
+  })
+
+  it('classifies quarterly GDP with the rule shown in the interface', () => {
+    const dataset: Dataset = { schemaVersion:1, id:'gdp-quarter-sa', retrievedAt:'2026-12-01', sourceNote:null, provenance:[], series:[{ country:'BRA', observations:[{ period:'2026-Q3', value:-0.2, status:'published' }] }] }
+    expect(evaluateRisk(new Map([['gdp-quarter-sa', dataset]])).find(signal => signal.id === 'gdp')).toMatchObject({ state:'slowdown', value:-0.2, period:'2026-Q3' })
   })
 })

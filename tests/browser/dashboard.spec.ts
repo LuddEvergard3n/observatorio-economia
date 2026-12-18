@@ -63,6 +63,11 @@ test('loads real snapshots, charts, methodology and CSV without provider request
   await expect(page.getByText('4 mai. 2013 · alvo 2015', { exact: true })).toBeVisible()
   await expect(page.getByText('−4,0 p.p.', { exact: true })).toBeVisible()
   await expect(page.getByText('Aguardando divulgação', { exact: true }).first()).toBeVisible()
+  await page.goto('/#risk')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Monitor de risco de recessão')
+  await expect(page.getByRole('heading', { name: /indicadores apontam desaceleração/ })).toBeVisible()
+  await expect(page.locator('.risk-area')).toHaveCount(6)
+  await expect(page.getByRole('row', { name: /Juros reais ex ante/ })).toContainText('Selic efetiva descontada')
   await page.goto('/#taxes')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tributos federais criados, alterados ou extintos por governo desde 1988')
   await expect(page.getByText('25,24%', { exact: true })).toBeVisible()
@@ -113,11 +118,14 @@ test('mobile pages fit the viewport and dark theme persists', async ({ page }) =
   await expect(page.locator('.sidebar')).toBeHidden()
   await page.reload()
   await expect(page.locator('html')).toHaveClass(/dark/)
-  for (const route of ['overview', 'compare', 'governments', 'trade', 'quality', 'idmi', 'sources', 'history', 'forecasts', 'taxes', 'labor']) {
+  for (const route of ['overview', 'compare', 'governments', 'trade', 'quality', 'idmi', 'sources', 'history', 'forecasts', 'risk', 'taxes', 'labor']) {
     await page.goto('/#' + route)
     await expect(page.locator('h1')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), route).toBe(true)
   }
+  await page.goto('/#risk')
+  await expect(page.locator('.risk-score')).toBeVisible()
+  await page.screenshot({ path: '.cache/risk-mobile.png', fullPage: true })
   await page.goto('/#overview')
   await page.screenshot({ path: '.cache/mobile.png', fullPage: true })
   await page.getByRole('button', { name: 'Abrir menu' }).click()

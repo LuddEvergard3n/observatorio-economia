@@ -75,6 +75,19 @@ O arquivo de previsões é editorial e versionado no código. Cada ficha preserv
 
 O registro de 4 de maio de 2013 atribuído a Adolfo Sachsida é sustentado por retrospectiva publicada em 2015, pois o vídeo original não foi localizado. A ficha não afirma ter revisto o conteúdo integral. Para 2015, o resultado usa PIB revisado de −3,5% e IPCA de 10,67% do IBGE. Para 2016, PIB e IPCA vêm do IBGE, resultado primário do Banco Central e desemprego médio da PNAD Contínua. O alerta de dezembro de 2026 permanece pendente e não define numericamente “depressão”.
 
+## Monitor de risco de recessão
+
+O monitor usa 18 sinais independentes. Cada classificação é reproduzível a partir do snapshot publicado e da regra mostrada na própria tabela. A contagem não usa pesos: informa apenas quantos sinais válidos estão em desaceleração, neutros ou em expansão. Dados ausentes e conectores com erro ficam fora do denominador.
+
+- Atividade: PIB trimestral dessazonalizado, IBC-Br, indústria, varejo e serviços.
+- Famílias: emprego formal, desemprego, inadimplência e comprometimento de renda.
+- Empresas: investimento, inadimplência e juros reais ex ante.
+- Fiscal: resultado primário e juros nominais acumulados em 12 meses.
+- Inflação: expectativa Focus suavizada para os próximos 12 meses.
+- Setor externo: PTAX, reservas no conceito liquidez e transações correntes.
+
+O IBC-Br não é chamado de “PIB mensal”; sua cobertura é menos abrangente que as Contas Nacionais. A expectativa Focus é dos respondentes da pesquisa e não do Banco Central. O juro real ex ante é derivado pela fórmula de Fisher. A datação de recessões continua sendo uma avaliação retrospectiva do Codace/FGV; o painel não substitui essa datação.
+
 ## Pendências explícitas
 
 - `roads-paved`: código histórico WDI não disponível na API consultada; requer edição arquivada e verificação dos universos nacionais.

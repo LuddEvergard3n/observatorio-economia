@@ -105,6 +105,19 @@ public sealed class Providers(HttpStore http, Catalog catalog, DateOnly asOf, st
                         .Select(m => $"{m.GetProperty("sourceOrganization").GetString()}\n{m.GetProperty("sourceNote").GetString()}"));
                 break;
             }
+            case "focus-inflation-12m":
+            {
+                var filter = Uri.EscapeDataString($"Indicador eq '{definition.Code}' and Suavizada eq 'S' and baseCalculo eq 0");
+                var url = $"https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses?$filter={filter}&$select=Data,Mediana&$orderby=Data%20asc&$top=10000&$format=json";
+                using var doc = JsonDocument.Parse(await Read(url));
+                if (doc.RootElement.TryGetProperty("@odata.nextLink", out _)) throw new InvalidDataException("Unprocessed BCB Focus pagination.");
+                var values = doc.RootElement.GetProperty("value");
+                if (values.ValueKind != JsonValueKind.Array) throw new InvalidDataException("BCB Focus returned an unexpected response.");
+                series.Add(new Series("BRA", values.EnumerateArray().Select(row => new Observation(
+                    row.GetProperty("Data").GetString()!, Number(row.GetProperty("Mediana")), "estimate")).ToArray()));
+                note = "Mediana diária das expectativas de mercado para o IPCA nos 12 meses seguintes, suavizada. É expectativa dos respondentes da pesquisa Focus, não projeção do Banco Central.";
+                break;
+            }
             case "bcb":
             {
                 var start = definition.Start is null ? new DateOnly(catalog.StartYear, 1, 1) : DateOnly.Parse(definition.Start, CultureInfo.InvariantCulture);

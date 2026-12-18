@@ -14,6 +14,9 @@ Check(productionCatalog.Indicators.Any(i => i.Id == "poverty-830" && i.Code == "
 Check(productionCatalog.Indicators.Any(i => i.Id == "primary-imf" && i.Provider == "imf-fm" && i.Code == "GGXONLB_G01_GDP_PT"), "Catalog IMF Fiscal Monitor primary balance");
 Check(productionCatalog.Indicators.Any(i => i.Id == "electricity-dec" && i.Provider == "aneel-continuity"), "Catalog ANEEL continuity quality");
 Check(productionCatalog.Indicators.Any(i => i.Id == "household-income-median" && i.Code.Contains("49264")), "Catalog official household income median");
+Check(productionCatalog.Indicators.Any(i => i.Id == "ibc-br" && i.Code == "24364"), "Catalog seasonally adjusted IBC-Br");
+Check(productionCatalog.Indicators.Any(i => i.Id == "inflation-expectations-12m" && i.Provider == "focus-inflation-12m"), "Catalog Focus 12-month inflation expectations");
+Check(productionCatalog.Indicators.Count(i => new[] { "retail-volume", "services-volume", "credit-default-households", "credit-default-companies", "income-commitment", "international-reserves", "current-account" }.Contains(i.Id)) == 7, "Catalog recession-risk source series");
 Check(productionCatalog.Indicators.Count(i => i.Id.StartsWith("trade-") || i.Id.StartsWith("exports-") || i.Id == "terms-of-trade") == 7, "Catalog trade and commodities module");
 Check(DataRules.ParseNumber("12,5") == 12.5, "Decimal comma");
 Check(DataRules.ParseNumber("...") is null, "Missing marker");
