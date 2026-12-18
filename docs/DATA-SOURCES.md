@@ -70,6 +70,25 @@ O arrecadômetro toma como base fixa os R$ 4.127.232 milhões da carga tributár
 
 O comparador por UF usa 2023, último exercício completo comum na edição consultada das duas bases. A [Receita Federal](https://www.gov.br/receitafederal/dados/arrecadacao-estado.csv/view) fornece valores mensais por tributo e UF; o painel soma os 12 meses e todas as rubricas publicadas. O [Tesouro Nacional](https://www.tesourotransparente.gov.br/ckan/dataset/transferencias-da-uniao-total-por-estado) fornece, em R$ milhões correntes e regime de caixa, transferências obrigatórias e discricionárias; o painel soma as duas categorias nos 12 meses. O retrato congelado, consultado em 03/11/2026, contém as 27 UFs, R$ 2.318.120,1 milhões arrecadados e R$ 260.025,8 milhões transferidos.
 
+## Brasil por estado
+
+O pacote `public/data/regions/states.json` é separado das séries internacionais e cobre as 27 UFs. A atualização consulta tabelas do SIDRA e preserva o período de cada observação:
+
+| Indicador | Fonte | Cobertura usada |
+|---|---|---|
+| PIB total | [IBGE, tabela 5938](https://sidra.ibge.gov.br/tabela/5938) | 2002–2023, valores correntes |
+| PIB por habitante | Contas Regionais e população estimada, tabelas 5938 e 6579 | Derivado quando os dois anos coincidem; 2023 usa a razão oficial da UF sobre o Brasil |
+| Crescimento real do PIB | [IBGE, Contas Regionais 2023](https://www.ibge.gov.br/estatisticas/economicas/contas-nacionais/9054-contas-regionais-do-brasil.html) | Variação em volume de 2023 |
+| Renda mediana | [IBGE, tabela 7438](https://sidra.ibge.gov.br/tabela/7438) | Percentil 50 da renda domiciliar per capita, 2012–2025 |
+| Desemprego | [IBGE, tabela 4099](https://sidra.ibge.gov.br/tabela/4099) | Trimestres calendários, 2012–2026 |
+| Informalidade | [IBGE, ODS 8.3.1](https://sidra.ibge.gov.br/tabela/9535) | Pessoas ocupadas de 15 anos ou mais, 2016–2025 |
+| Pobreza regional | [IBGE, ODS P1.1.1](https://sidra.ibge.gov.br/tabela/10660) | Linha regional, 2012–2025 |
+| Saneamento | [IBGE, Censo 2022](https://sidra.ibge.gov.br/tabela/6805) | Rede geral, pluvial ou fossa ligada à rede |
+| Homicídios intencionais | [IBGE, ODS 16.1.1](https://sidra.ibge.gov.br/tabela/6606) | Taxa por 100 mil habitantes, 2000–2024 |
+| Ideb, anos finais | [Inep, Ideb 2023](https://download.inep.gov.br/ideb/apresentacao_ideb_2023.pdf) | Resultado total por UF em 2023 |
+
+A malha coroplética vem da API de Malhas do IBGE em qualidade mínima e é guardada localmente. O navegador não consulta provedores externos. Ranking e pares usam o último valor não nulo de cada UF, sempre com o período exposto. “Pares” significa somente proximidade no indicador selecionado; não é controle causal nem classificação estrutural.
+
 A razão “transferido ÷ arrecadado” não é balanço de quanto cada população pagou e recebeu. A arrecadação é atribuída ao local do recolhimento e pode se concentrar na sede da empresa; a série do Tesouro cobre governos estaduais, não municípios, benefícios sociais, salários federais, compras, obras ou demais gastos diretos da União. Valores acima de 100% indicam apenas que as transferências deste recorte superaram a arrecadação federal registrada na UF naquele ano.
 
 ## Previsões contra resultados

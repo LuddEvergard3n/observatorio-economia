@@ -17,3 +17,7 @@ public sealed record Manifest(int SchemaVersion, string GeneratedAt, string AsOf
     Country[] Countries, Entry[] Indicators, int ObservationCount, int FailedSources);
 public sealed record Revision(string Indicator, string Country, string Period, double? Previous, double? Current, string DetectedAt);
 public sealed record LocalDataset(int SchemaVersion, string SourceUrl, string SourceSha256, string SourceNote, Dictionary<string, Series[]> Metrics);
+public sealed record StateRegion(string Code, string Uf, string Name, string Region);
+public sealed record StateMetric(string Id, string Name, string Unit, string Frequency, string Source, string SourceUrl,
+    string Direction, string Note, Series[] Series);
+public sealed record StateRegionalDataset(int SchemaVersion, string GeneratedAt, StateRegion[] States, StateMetric[] Metrics);

@@ -103,6 +103,14 @@ test('loads real snapshots, charts, methodology and CSV without provider request
   await expect(page.getByRole('heading', { name:'Autorizações constitucionais para cobrança local' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'O que entra em casa e quanto já está comprometido' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Renda domiciliar per capita · mediana real' })).toBeVisible()
+  await page.goto('/#states')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Médias nacionais escondem Brasis diferentes')
+  await expect(page.locator('.state-map canvas')).toBeVisible()
+  await expect(page.locator('.state-ranking li')).toHaveCount(27)
+  await expect(page.getByRole('heading', { name: 'São Paulo · recorte fiscal federal de 2023' })).toBeVisible()
+  await expect(page.locator('.state-coverage-grid')).toContainText('agregação estadual em validação')
+  await page.locator('.state-control-panel label').filter({ hasText: 'Estado em foco' }).locator('select').selectOption('CE')
+  await expect(page.getByRole('heading', { name: 'Ceará · recorte fiscal federal de 2023' })).toBeVisible()
   await page.goto('/#trade')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Commodities e comércio exterior')
   await expect(page.getByRole('button', { name: 'Termos de troca' })).toBeVisible()
@@ -129,7 +137,7 @@ test('mobile pages fit the viewport and dark theme persists', async ({ page }) =
   await expect(page.locator('.sidebar')).toBeHidden()
   await page.reload()
   await expect(page.locator('html')).toHaveClass(/dark/)
-  for (const route of ['overview', 'compare', 'governments', 'trade', 'quality', 'idmi', 'sources', 'history', 'forecasts', 'risk', 'stagnation', 'taxes', 'labor']) {
+  for (const route of ['overview', 'compare', 'governments', 'trade', 'quality', 'states', 'idmi', 'sources', 'history', 'forecasts', 'risk', 'stagnation', 'taxes', 'labor']) {
     await page.goto('/#' + route)
     await expect(page.locator('h1')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), route).toBe(true)

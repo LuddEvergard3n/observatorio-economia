@@ -16,3 +16,10 @@ export interface Dataset {
 }
 export interface TimelineEvent { id: string; date: string; title: string; type: 'method' | 'law' | 'context'; description: string; source: string; url: string; categories: Category[]; indicators?: string[]; effective?: string; administration?: string; responsible?: string; before?: string; after?: string }
 export interface Revision { indicator: string; country: string; period: string; previous: number | null; current: number | null; detectedAt: string }
+export interface StateRegion { code: string; uf: string; name: string; region: string }
+export interface StateMetric {
+  id: string; name: string; unit: string; frequency: string; source: string; sourceUrl: string;
+  direction: 'higher' | 'lower' | 'neutral'; note: string;
+  series: { country: string; observations: Observation[] }[];
+}
+export interface StateRegionalDataset { schemaVersion: number; generatedAt: string; states: StateRegion[]; metrics: StateMetric[] }

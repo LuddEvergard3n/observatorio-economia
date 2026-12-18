@@ -17,6 +17,7 @@ O intervalo de consulta é 1988–2026, respeitando a cobertura de cada fonte. N
 - Linguagem editorial direta: títulos informativos e instruções objetivas acompanham faixas de indicadores e divisórias; cartões e ícones ficam restritos a agrupamento, navegação ou ação.
 - Menu de acessibilidade com texto ampliado, alto contraste e redução de movimento. As preferências ficam somente no navegador; gráficos também diferenciam séries por traço e mantêm tabela de dados para leitura assistiva.
 - Histórico de leis e mudanças metodológicas com documentos primários. Anotações não estabelecem causalidade.
+- Módulo `#states` com mapa coroplético, ranking, histórico, pares por proximidade de valor e recorte fiscal para as 27 UFs. Cada célula conserva seu período; indicadores estaduais ainda não validados aparecem na matriz de cobertura, sem aproximações.
 - IDMI autoral em seção separada: perfis congelados da edição experimental de 2023, com nove dimensões indexadas, variantes monetárias, lacunas explícitas e o relatório metodológico de referência publicado no próprio site. Nenhuma nota geral é publicada sem evidência completa.
 - Coletor C# com preservação do último conjunto válido, hashes de respostas e registro de revisões.
 
@@ -40,9 +41,12 @@ npm run preview
 dotnet run --project collector -- --only ipca,usd
 dotnet run --project collector -- --full
 dotnet run --project collector -- --as-of 2026-10-26 --output .cache/snapshot
+dotnet run --project collector -- --skip-regions
 ```
 
 `--as-of` limita os períodos de referência; **não reconstrói o que a instituição sabia naquela data**. As fontes consultadas são suas versões atuais. `--only` mantém as outras séries do último manifesto. Para cálculos derivados, coletar primeiro suas entradas ou partir de um snapshot válido.
+
+A coleta regional consulta nove tabelas oficiais e publica `public/data/regions/states.json`. A malha GeoJSON do IBGE é atualizada em `--full`; execuções comuns reutilizam a geometria já validada. `--skip-regions` serve apenas para diagnóstico do catálogo nacional e não deve ser usado na publicação completa.
 
 ## Estrutura
 
@@ -82,6 +86,14 @@ As rotas `#trade`, `#governments` e `#quality` reúnem, respectivamente, comérc
 A rota `#taxes` também compara renda domiciliar real média e mediana, endividamento e comprometimento de renda. A seção “bolso em valores concretos” converte despesas per capita observadas na POF 2017–2018 em horas ao salário mínimo de 2018, pela convenção de 220 horas mensais. Ela mantém o período visível e não apresenta esses valores históricos como preços atuais. Itens não isolados pela divulgação — como água, gás, combustível e plano de saúde — ficam marcados como componentes de agregados, sem valores inventados.
 
 O retrato empresarial usa as declarações do Simples Nacional de 2025 para mostrar empresas, faturamento bruto, emprego, folha e distribuição por faixa até R$ 4,8 milhões. Faturamento não é tratado como lucro. A arrecadação total do Simples e o IRPJ por regime aparecem como grandezas separadas; a razão agregada entre arrecadação e receita não é apresentada como alíquota efetiva individual. Médias e grandes empresas permanecem fora da distribuição por faturamento porque a base selecionada não fornece contagem, receita e lucro com o mesmo recorte.
+
+### Brasil por estado
+
+A rota `#states` mantém um pacote próprio porque uma UF não é um país e não deve ser forçada no contrato internacional do catálogo. PIB, renda, trabalho, pobreza, saneamento, segurança e Ideb usam o período mais recente disponível em cada fonte. A evolução histórica aparece somente quando a fonte oferece observações comparáveis; anos ausentes permanecem lacunas.
+
+O PIB por habitante é uma derivação mecânica do PIB estadual e da população do mesmo ano. Para 2023, usa a razão entre PIB per capita estadual e nacional publicada nas Contas Regionais, aplicada ao valor nacional oficial. O mapa fiscal reutiliza o recorte auditado de 2023. Arrecadação menos transferência não é “saldo do estado”: incidência econômica, previdência, folha, compras, investimento federal e gasto municipal não estão contidos na comparação.
+
+Dívida estadual, gasto com pessoal, DEC, FEC, rodovias e dinâmica empresarial permanecem identificados como conectores em validação. O frontend não substitui ausência por zero nem por ranking de terceiros com conceito incompatível.
 
 ### Tributos e poder de compra
 

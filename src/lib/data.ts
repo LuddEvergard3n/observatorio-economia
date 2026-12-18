@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { isIdmiProfilePackage, type IdmiProfile } from './idmi'
-import type { Dataset, Manifest } from './types'
+import type { Dataset, Manifest, StateRegionalDataset } from './types'
 
 const cache = new Map<string, Promise<Dataset>>()
 let idmiProfiles: Promise<IdmiProfile[]> | null = null
+const stateRegions = new Map<string, Promise<StateRegionalDataset>>()
 
 /** Load the published manifest; retries always request the current deployment. */
 export async function getManifest(): Promise<Manifest> {
@@ -50,5 +51,31 @@ export function useDataset(id: string, version: string, enabled = true) {
       .catch(error => { if (active) setState({ data: null, error: String(error.message), loading: false }) })
     return () => { active = false }
   }, [id, version, enabled])
+  return state
+}
+
+/** Load the independently versioned state package and reject partial or malformed publications. */
+export function getStateRegions(version: string): Promise<StateRegionalDataset> {
+  if (!stateRegions.has(version)) stateRegions.set(version, fetch(`${import.meta.env.BASE_URL}data/regions/states.json?v=${encodeURIComponent(version)}`)
+    .then(async response => {
+      if (!response.ok) throw new Error('O pacote estadual está temporariamente indisponível.')
+      const data = await response.json() as StateRegionalDataset
+      if (data.schemaVersion !== 1 || data.states?.length !== 27 || !Array.isArray(data.metrics) || data.metrics.some(metric => metric.series?.length !== 27))
+        throw new Error('O pacote estadual está incompleto ou incompatível.')
+      return data
+    }).catch(error => { stateRegions.delete(version); throw error }))
+  return stateRegions.get(version)!
+}
+
+/** Keep late regional responses from replacing state after the page is closed. */
+export function useStateRegions(version: string) {
+  const [state, setState] = useState<{ data: StateRegionalDataset | null; error: string | null; loading: boolean }>({ data: null, error: null, loading: true })
+  useEffect(() => {
+    let active = true
+    setState({ data: null, error: null, loading: true })
+    getStateRegions(version).then(data => { if (active) setState({ data, error: null, loading: false }) })
+      .catch(error => { if (active) setState({ data: null, error: String(error.message), loading: false }) })
+    return () => { active = false }
+  }, [version])
   return state
 }

@@ -50,6 +50,12 @@ Check(localSource.Metrics["network"].Single().Observations.Single().Value == 59.
 var cagedFixture = JsonSerializer.Deserialize<LocalDataset>(File.ReadAllText(Path.Combine(Directory.GetCurrentDirectory(), "catalog", "local", "novo-caged-2024-2026.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
 var caged = cagedFixture.Metrics["net-balance"].Single().Observations;
 Check(caged.Length == 26 && caged.Single(p => p.Period == "2026-08").Value == 165827 && caged.Single(p => p.Period == "2025-12").Value == -618164, "Retain audited Novo Caged monthly balances without aggregation");
+var regional = JsonSerializer.Deserialize<StateRegionalDataset>(File.ReadAllText(Path.Combine(Directory.GetCurrentDirectory(), "public", "data", "regions", "states.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+Check(regional.States.Length == 27 && regional.States.Select(state => state.Uf).Distinct().Count() == 27, "Regional package has 27 unique states");
+Check(regional.Metrics.Length == 10 && regional.Metrics.All(metric => metric.Series.Length == 27), "Regional metrics cover every state");
+Check(regional.Metrics.Single(metric => metric.Id == "gdp-per-capita").Series.Single(series => series.Country == "SP").Observations.Single(point => point.Period == "2023").Value is > 74000 and < 75000, "Regional GDP per capita retains the published 2023 ratio");
+using (var map = JsonDocument.Parse(File.ReadAllText(Path.Combine(Directory.GetCurrentDirectory(), "public", "data", "regions", "brazil-states.geojson"))))
+    Check(map.RootElement.GetProperty("features").GetArrayLength() == 27, "Regional GeoJSON has one feature per state");
 var debtCsv = "Titulo/Contrato;Vencimento do Titulo/Contrato;Valor do Estoque;Quantidade do Estoque;Mes do Estoque;Classe da Carteira;Tipo de Divida\nA;01/01/2030;1000000,00;1;08/2026;Mercado;Dívida Interna\nB;01/01/2030;500000,00;1;08/2026;Mercado;Dívida Externa\nC;01/01/2030;9000000,00;1;08/2026;Banco Central;Dívida Interna";
 var debt = DataRules.AggregateFederalDebt(new StringReader(debtCsv), "published");
 Check(debt.Length == 1 && debt[0].Period == "2026-08" && debt[0].Value == 1.5, "Aggregate DPF market stock without BCB portfolio");
@@ -81,7 +87,7 @@ foreach (var provider in new[] { "unsupported-test-provider", "derived" })
     var catalog = new Catalog(1, 1988, 2026, [new("BRA", "Brasil", "América", "#000000")], [new("sample", "Sample", "", "activity", "%", "annual", provider, "Fixture", "https://example.org", "Fixture", "", "published")]);
     await File.WriteAllTextAsync(catalogFile, JsonSerializer.Serialize(catalog, options));
     using var process = new Process { StartInfo = new ProcessStartInfo("dotnet") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false } };
-    foreach (var argument in new[] { typeof(Providers).Assembly.Location, "--catalog", catalogFile, "--output", fixture, "--as-of", "2026-03-15" }) process.StartInfo.ArgumentList.Add(argument);
+    foreach (var argument in new[] { typeof(Providers).Assembly.Location, "--catalog", catalogFile, "--output", fixture, "--as-of", "2026-03-15", "--skip-regions" }) process.StartInfo.ArgumentList.Add(argument);
     process.Start();
     var stdout = process.StandardOutput.ReadToEndAsync();
     var stderr = process.StandardError.ReadToEndAsync();

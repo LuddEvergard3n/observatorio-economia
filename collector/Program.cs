@@ -14,6 +14,7 @@ if (asOf.Year > catalog.EndYear) asOf = new DateOnly(catalog.EndYear, 12, 31);
 var localTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTimeOffset.UtcNow, "America/Sao_Paulo");
 var full = args.Contains("--full") || (localDate.DayOfWeek == DayOfWeek.Sunday && localTime.Hour == 3);
 var manifestOnly = args.Contains("--manifest-only");
+var skipRegions = args.Contains("--skip-regions");
 var filter = Argument("--only", "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToHashSet();
 Directory.CreateDirectory(output);
 Directory.CreateDirectory(Path.Combine(output, "series"));
@@ -76,6 +77,11 @@ var failures = entries.Count(e => e.Status == "error");
 var manifest = new Manifest(1, DateTimeOffset.UtcNow.ToString("O"), asOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), catalog.StartYear, catalog.EndYear, catalog.Countries, entries.ToArray(), entries.Sum(e => e.Summaries.Values.Sum(s => s.Count)), failures);
 await WriteAtomic(revisionPath, revisions.Distinct().ToArray());
 await WriteAtomic(Path.Combine(output, "manifest.json"), manifest);
+if (!manifestOnly && !skipRegions)
+{
+    await StateRegions.Collect(http, output, full);
+    Console.WriteLine("Published regional snapshot for 27 states.");
+}
 Console.WriteLine($"Published snapshot: {manifest.ObservationCount} observations; {failures} failed connectors; {entries.Count(e => e.Status == "pending")} pending definitions.");
 if (!entries.Any(e => e.Status == "ready")) Environment.ExitCode = 1;
 
