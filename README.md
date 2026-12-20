@@ -133,7 +133,7 @@ A rota `#stagnation` parte do PIB brasileiro por habitante em PPC de 2002 e reap
 
 Valores em dólares internacionais constantes de 2021 são convertidos para reais de 2021 somente com o fator PPC brasileiro do mesmo ano (`PA.NUS.PPP`). O cálculo não usa dólar comercial. A soma acumulada é descrita como fluxo mecânico de produção e não como dinheiro, patrimônio ou receita destruída por um governo.
 
-Leia [fontes e cobertura](docs/DATA-SOURCES.md), [mudanças metodológicas e contexto político](docs/METHODOLOGY-CHANGES.md), [metodologia IDMI](docs/IDMI.md) e [operação](docs/OPERATIONS.md).
+Leia [fontes e cobertura](docs/DATA-SOURCES.md), [glossário econômico](docs/GLOSSARY.md), [fila de módulos](docs/ROADMAP-MODULES.md), [mudanças metodológicas e contexto político](docs/METHODOLOGY-CHANGES.md), [metodologia IDMI](docs/IDMI.md) e [operação](docs/OPERATIONS.md).
 
 O catálogo inclui integrações pendentes, identificadas no painel. Isso não equivale a cobertura completa de todas as métricas desde 1988. O resultado primário internacional usa o Fiscal Monitor do FMI e distingue a projeção do ano corrente; alguns componentes de infraestrutura ainda precisam de integração ou validação adicional. Dados Fraser não são redistribuídos nesta versão.
 
