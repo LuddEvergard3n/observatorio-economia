@@ -16,6 +16,8 @@ Não há garantia de que todas as fontes publicarão a cada hora. A coleta centr
 
 Abas abertas verificam o manifesto estático a cada hora e preservam a versão visível se a conexão falhar. Selic, IPCA e dívida bruta mantêm duas casas decimais no panorama; a PTAX mantém quatro.
 
+Na interface em inglês, unidades do catálogo, nomes de fontes e títulos e resumos dos eventos são localizados na apresentação. Os dados canônicos e os arquivos de exportação preservam a nomenclatura original da fonte. A assinatura do logo permanece como marca em português.
+
 ## Verificação
 
 ```sh

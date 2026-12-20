@@ -55,6 +55,6 @@ export function ComparePage({ manifest, dark, params, indicatorId }: { manifest:
       {countries.some(c => !availableCountries.includes(c.id)) && <p className="small-note"><Info size={13} /> {t('compare.noDataLine')}</p>}
     </section>
     <SeriesPanel entry={entry} countries={countries} from={Math.min(from,to)} to={Math.max(from,to)} version={manifest.generatedAt} dark={dark} />
-    <div className="notice"><Info size={17} /><p><strong>{t('compare.fairTitle')}</strong> {t('compare.fairText')} {entry.definition.notes}</p></div>
+    <div className="notice"><Info size={17} /><p><strong>{t('compare.fairTitle')}</strong> {t('compare.fairText')} {locale === 'pt-BR' && entry.definition.notes}</p></div>
   </>
 }

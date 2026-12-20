@@ -441,16 +441,61 @@ export function localizedUnit(locale: Locale, value: string): string {
 }
 
 const englishEventTitles: Record<string, string> = {
-  'constitution':'1988 Constitution', 'real':'Real enters circulation', 'inflation-target':'Inflation-targeting regime', 'lrf':'Fiscal Responsibility Law', 'ec40':'EC 40 · financial system and interest rates', 'commodity-boom-2003':'International commodity boom · 2003–2008', 'debt2008':'New gross-debt methodology', 'gdp-comparison-2010':'Real GDP per capita · comparison at the end of Lula II', 'hdi2010':'International HDI reform', 'pnadc':'Continuous PNAD begins', 'gdp2010':'GDP · 2010 reference', 'cap':'Spending cap', 'labor-law':'Labour reform', 'pension':'Pension reform', 'ipca2020':'IPCA · weight update', 'caged2020':'New Caged and eSocial', 'sanitation-law':'Sanitation framework update', 'fiscal2023':'Sustainable fiscal regime', 'tax2023':'Consumption-tax reform', 'ppp2021':'PPP · 2021 ICP round release', 'sinisa2024':'SNIS → SINISA transition', 'hdi2025':'HDI · series recalculated in the 2025 edition', 'pnad2025':'Continuous PNAD · reweighting', 'lpi2':'LPI 2.0 · new international structure' }
+  'constitution':'1988 Constitution', 'real':'Real enters circulation', 'inflation-target':'Inflation-targeting regime', 'lrf':'Fiscal Responsibility Law', 'ec40':'EC 40 · financial system and interest rates', 'commodity-boom-2003':'International commodity boom · 2003–2008', 'cofins-2003':'Non-cumulative Cofins · 7.6% rate', 'pis-cofins-import-2004':'Creation of PIS/Pasep-Import and Cofins-Import', 'debt2008':'New gross-debt methodology', 'iof-2008':'Higher IOF on credit transactions', 'csll-banks-2008':'Financial institutions’ CSLL raised to 15%', 'gdp-comparison-2010':'Real GDP per capita · comparison at the end of Lula II', 'hdi2010':'International HDI reform', 'pnadc':'Continuous PNAD begins', 'gdp2010':'GDP · 2010 reference', 'cap':'Spending cap', 'labor-law':'Labour reform', 'pension':'Pension reform', 'ipca2020':'IPCA · weight update', 'caged2020':'New Caged and eSocial', 'sanitation-law':'Sanitation framework update', 'fiscal2023':'Sustainable fiscal regime', 'tax2023':'Consumption tax reform', 'funds-offshore-2023':'Taxation of exclusive funds and offshore assets', 'subventions-2023':'New tax treatment of subsidies', 'bets-2023':'Taxation of fixed-odds betting', 'sinisa2024':'SNIS → SINISA transition', 'tax-compensation-2024':'Monthly limit on tax credit offsets', 'ppp2021':'PPP · 2021 ICP round release', 'payroll-remittance-2024':'Payroll tax reinstatement and tax on shipments up to US$50', 'global-minimum-2024':'Additional CSLL · global minimum tax', 'consumption-tax-2025':'Regulation of IBS, CBS and Selective Tax', 'hdi2025':'HDI · series recalculated in the 2025 edition', 'development-comparison-2025':'Income, productivity, poverty and HDI · comparison corrections', 'pnad2025':'Continuous PNAD · reweighting', 'high-income-tax-2025':'Minimum tax on high incomes and dividend withholding', 'debt-concepts-2026':'Debt to GDP · 82.9% observed by BCB and 97.8% projected by IMF', 'lpi2':'LPI 2.0 · new international structure' }
 
 /** Translate the event labels used in timelines while preserving the canonical record. */
 export function localizedEventTitle(locale: Locale, id: string, value: string): string {
   return locale === 'en' ? englishEventTitles[id] ?? value : value
 }
 
+const englishEventDescriptions: Record<string, string> = {
+  constitution:'Established the constitutional framework for taxation, budgets, social policy and the economy. Effects depend on implementation.',
+  real:'The new currency entered circulation as part of stabilization. Earlier currency values require separate identification.',
+  'inflation-target':'Established the inflation-targeting framework. The target and observed inflation are different measures.',
+  lrf:'Set public finance, planning, transparency and fiscal-limit rules. The law alone does not quantify its effect on debt.',
+  ec40:'Removed the constitutional provision for a 12% annual real-interest limit. Its application had already depended on supplementary legislation.',
+  'commodity-boom-2003':'Global commodity prices rose sharply through early 2008. The external shock benefited exporters, without determining any country’s growth by itself.',
+  'cofins-2003':'Law 10,833 introduced a non-cumulative Cofins regime with a 7.6% nominal rate and statutory credits for covered firms.',
+  'pis-cofins-import-2004':'Law 10,865 created federal contributions on imports of goods and services.',
+  debt2008:'The central bank introduced a gross-debt methodology with a series back to December 2006. Debt concepts include different instruments.',
+  'iof-2008':'Decree 6,339 raised the existing IOF charge on covered credit transactions.',
+  'csll-banks-2008':'Law 11,727 raised the CSLL rate for covered financial institutions from 9% to 15%.',
+  'gdp-comparison-2010':'Brazilian real GDP per person grew less than several regional peers from 2002 to 2010. The comparison does not isolate causes.',
+  hdi2010:'UNDP changed the international HDI aggregation and its education and income inputs. The administration in office did not define the method.',
+  pnadc:'Continuous PNAD began in 2012. Earlier labour surveys differ in coverage, frequency and definitions.',
+  gdp2010:'The national accounts series adopted a 2010 reference and backcast aggregates. The launch date differs from the reference year.',
+  cap:'Constitutional Amendment 95 created a federal primary-spending regime with specific rules and exceptions.',
+  'labor-law':'Labour legislation changed in 2017. Its effects on employment require separate analysis.',
+  pension:'Pension rules changed with transitional provisions; fiscal effects unfold over time.',
+  ipca2020:'Consumer-price weights were updated using the 2017–2018 household budget survey.',
+  caged2020:'Formal-employment collection changed with eSocial and other administrative sources. Job links differ from employed people.',
+  'sanitation-law':'Law 14,026 changed sanitation regulation and targets. Contracts and construction follow their own schedules.',
+  fiscal2023:'Complementary Law 200 established expenditure growth and fiscal-target mechanisms. Compliance requires observed results.',
+  tax2023:'Constitutional Amendment 132 changed consumption taxation with a transition period.',
+  'funds-offshore-2023':'Law 14,754 changed taxation of exclusive funds and foreign assets.',
+  'subventions-2023':'Law 14,789 replaced an exclusion for investment subsidies with a conditional tax credit.',
+  'bets-2023':'Law 14,790 regulated fixed-odds betting and its tax treatment.',
+  sinisa2024:'The first SINISA collection refers to 2023. Definitions and coverage must be checked before joining it to SNIS.',
+  'tax-compensation-2024':'Law 14,873 allowed monthly limits on offsets of certain court-recognized tax credits.',
+  ppp2021:'The 2021 international comparison round was released and 2017 results revised. PPP is an international estimate.',
+  'payroll-remittance-2024':'Law 14,973 phased payroll contributions back in and set import tax on covered low-value shipments.',
+  'global-minimum-2024':'Law 15,079 added a CSLL charge for covered multinational groups under global minimum-tax rules.',
+  'consumption-tax-2025':'Complementary Law 214 defined IBS, CBS and Selective Tax and their transition.',
+  hdi2025:'The 2025 UNDP edition recalculated the HDI series with updated sources and 2021 PPP income.',
+  'development-comparison-2025':'Updated income, productivity, poverty and HDI comparisons require matching periods and definitions.',
+  pnad2025:'IBGE reweighted the Continuous PNAD series back to 2012 using newer population projections.',
+  'high-income-tax-2025':'Law 15,270 reduced tax at lower income levels and introduced minimum tax and dividend withholding for covered higher incomes.',
+  'debt-concepts-2026':'BCB observed gross debt and IMF annual projections use different concepts and reference periods.',
+  lpi2:'The World Bank replaced the survey-based LPI with operational logistics indicators; the scales are not continuous.'
+}
+
+export function localizedEventDescription(locale: Locale, id: string, value: string): string {
+  return locale === 'en' ? englishEventDescriptions[id] ?? value : value
+}
+
 export function localizedSource(locale: Locale, value: string): string {
   if (locale !== 'en') return value
-  return value.replaceAll('Banco Mundial', 'World Bank').replaceAll('Banco Central', 'Central Bank').replaceAll('Receita Federal', 'Federal Revenue Service').replaceAll('Tesouro Nacional', 'National Treasury').replaceAll('PNUD', 'UNDP').replaceAll('Ministério das Cidades', 'Ministry of Cities')
+  return value.replaceAll('Banco Mundial', 'World Bank').replaceAll('Banco Central', 'Central Bank').replaceAll('Receita Federal', 'Federal Revenue Service').replaceAll('Tesouro Nacional', 'National Treasury').replaceAll('PNUD', 'UNDP').replaceAll('Ministério das Cidades', 'Ministry of Cities').replaceAll('Contas Regionais do Brasil', 'Regional Accounts of Brazil').replaceAll('Nota técnica', 'Technical note').replaceAll('notas técnicas', 'technical notes').replaceAll('Relatório', 'Report').replaceAll('Constituição Federal', 'Federal Constitution').replaceAll(' e STF', ' and Supreme Court')
 }
 
 const countryRegions: Record<string, string> = { BRA: 'BR', USA: 'US', CHL: 'CL', ARG: 'AR', PRY: 'PY', URY: 'UY', MEX: 'MX', COL: 'CO', PER: 'PE', CHN: 'CN', IND: 'IN', ZAF: 'ZA' }

@@ -16,7 +16,7 @@ export function DataTable({ data, definition, countries, from, to }: { data: Dat
   useEffect(() => setPage(0), [data.id, countries.map(c => c.id).join(','), from, to])
   const pages = Math.max(1, Math.ceil(rows.length / 20))
   return <div>
-    <div className="table-scroll"><table className="data-table"><caption className="sr-only">Observações de {localizedIndicator(locale, definition.id, definition.name, 'name')}, de {from} a {to}</caption><thead><tr><th>{t('table.reference')}</th><th>{t('table.country')}</th><th className="numeric">{t('table.value')}</th><th>{t('table.condition')}</th></tr></thead><tbody>
+    <div className="table-scroll"><table className="data-table"><caption className="sr-only">{locale === 'en' ? 'Observations of' : 'Observações de'} {localizedIndicator(locale, definition.id, definition.name, 'name')}, {locale === 'en' ? 'from' : 'de'} {from} {locale === 'en' ? 'to' : 'a'} {to}</caption><thead><tr><th>{t('table.reference')}</th><th>{t('table.country')}</th><th className="numeric">{t('table.value')}</th><th>{t('table.condition')}</th></tr></thead><tbody>
       {rows.slice(page * 20, page * 20 + 20).map(row => <tr key={`${row.country}/${row.period}`}><td>{period(row.period, definition.frequency)}</td><td>{row.country}</td><td className="numeric">{number(row.value, definition.id === 'hdi' ? 3 : 2)} <span className="muted">{localizedUnit(locale, definition.unit)}</span></td><td><span className="table-status">{row.value == null ? t('table.unavailable') : t(`condition.${row.status}`)}</span></td></tr>)}
       {!rows.length && <tr><td colSpan={4} className="empty-table">{t('table.unavailable')}</td></tr>}
     </tbody></table></div>
