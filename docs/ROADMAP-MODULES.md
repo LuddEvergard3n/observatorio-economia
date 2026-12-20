@@ -14,7 +14,7 @@ Esta fila registra a decisão editorial de dezembro de 2026. A prioridade é cri
 
 ## Pendências preservadas
 
-Investimento público via ICSD e abertura/fechamento de empresas industriais continuam pendentes no módulo de produtividade. As cinco pendências técnicas do catálogo também permanecem: rodovias pavimentadas, Fraser, eficiência ferroviária, eficiência portuária e resíduos gerenciados de forma controlada.
+Abertura/fechamento de empresas industriais continua pendente no módulo de produtividade. As cinco pendências técnicas do catálogo também permanecem: rodovias pavimentadas, Fraser, eficiência ferroviária, eficiência portuária e resíduos gerenciados de forma controlada.
 
 ## Critério editorial
 

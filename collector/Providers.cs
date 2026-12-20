@@ -9,6 +9,7 @@ public sealed class Providers(HttpStore http, Catalog catalog, DateOnly asOf, st
 {
     private const string UndpUrl = "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv";
     private const string FederalDebtUrl = "https://www.tesourotransparente.gov.br/ckan/dataset/0998f610-bc25-4ce3-b32c-a873447500c2/resource/b6280ed3-ef7e-4569-954a-bded97c2c8a1/download/estoquedpf.csv";
+    private const string IcsdUrl = "https://infrastructuregovern.imf.org/content/dam/PIMA/Knowledge-Hub/dataset/IMFInvestmentandCapitalStockDataset2021.xlsx";
     private readonly HashSet<string> countries = catalog.Countries.Select(c => c.Id).ToHashSet();
 
     /// <summary>Fetch one series definition. A failed response never replaces the prior snapshot.</summary>
@@ -162,6 +163,27 @@ public sealed class Providers(HttpStore http, Catalog catalog, DateOnly asOf, st
                 note = definition.Code == "rtfpna"
                     ? "Penn World Table 11.0: PTF a preços nacionais constantes, convertida de 2021 = 1 para 2021 = 100. É uma estimativa de contabilidade do crescimento, não uma medição direta de tecnologia."
                     : "Penn World Table 11.0: estoque de capital a preços nacionais constantes, reindexado pelo Cairu para 2021 = 100 em cada país. O índice mede trajetória, não permite somar valores entre países.";
+                break;
+            }
+            case "imf-icsd":
+            {
+                urls.Add(IcsdUrl);
+                using var book = new Workbook(Convert.FromBase64String(await http.Get(IcsdUrl, binary: true)));
+                var rows = book.FindRows("xl/worksheets/sheet3.xml", row => countries.Contains(row.GetValueOrDefault("A", ""))).ToArray();
+                if (rows.Length == 0 || rows.Any(row => !row.ContainsKey("D") || !row.ContainsKey("E") || !row.ContainsKey("K"))) throw new InvalidDataException("ICSD schema changed.");
+                foreach (var country in countries)
+                {
+                    var observations = rows.Where(row => row.GetValueOrDefault("A") == country)
+                        .Select(row => {
+                            var investment = DataRules.ParseNumber(row.GetValueOrDefault("E"));
+                            var gdp = DataRules.ParseNumber(row.GetValueOrDefault("K"));
+                            return new Observation(row["D"], investment is not null && gdp is > 0 ? investment / gdp * 100 : null, definition.StatusDefault);
+                        })
+                        .Where(point => int.TryParse(point.Period, NumberStyles.Integer, CultureInfo.InvariantCulture, out var year) && year >= catalog.StartYear && year <= Math.Min(asOf.Year, 2019))
+                        .ToArray();
+                    if (observations.Length > 0) series.Add(new Series(country, observations));
+                }
+                note = "IMF Investment and Capital Stock Dataset (ICSD) 2021. A coluna igov_rppp mede a formação bruta de capital fixo do governo geral em relação ao PIB, em PPC de 2017; a edição cobre 1960–2019. A medida inclui governo central e subnacional e não incorpora automaticamente empresas estatais fora do governo geral.";
                 break;
             }
             case "atlas-complexity":
