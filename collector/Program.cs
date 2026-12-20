@@ -19,6 +19,15 @@ var filter = Argument("--only", "").Split(',', StringSplitOptions.RemoveEmptyEnt
 Directory.CreateDirectory(output);
 Directory.CreateDirectory(Path.Combine(output, "series"));
 using var http = new HttpStore(Path.Combine(root, ".cache", "http"), Path.Combine(root, ".cache", "raw"));
+if (args.Contains("--debt-profile-only"))
+{
+    var archive = Convert.FromBase64String(await http.Get(DebtProfileReader.AnnexUrl, binary: true));
+    var source = http.Evidence([DebtProfileReader.AnnexUrl]).Single();
+    var profile = DebtProfileReader.Read(archive, source.Sha256);
+    await WriteAtomic(Path.Combine(output, "debt-profile-2026-10.json"), profile);
+    Console.WriteLine($"RMD debt profile: {profile.Period}; DPF R$ {profile.TotalBillion:F1} billion; source SHA-256 {profile.SourceSha256}.");
+    return;
+}
 if (args.Contains("--trajectories-only"))
 {
     string[] historicalIds = ["BRA", "FIN", "GRC", "KOR", "POL", "EST"];

@@ -1,5 +1,21 @@
 import { test, expect } from '@playwright/test'
 
+test('shows audited federal debt composition, maturities, cost and holders', async ({ page }) => {
+  await page.goto('/#debt-inside')
+  await expect(page.getByRole('heading', { name:'Composição, vencimentos e condições de financiamento' })).toBeVisible()
+  await expect(page.locator('.debt-profile-snapshot article')).toHaveCount(3)
+  await expect(page.locator('.debt-profile-columns .panel').first().locator('tbody tr')).toHaveCount(5)
+  await expect(page.locator('.debt-profile-columns .panel').nth(1).locator('tbody tr')).toHaveCount(3)
+  await expect(page.locator('.debt-profile-holders tbody tr')).toHaveCount(8)
+  await expect(page.locator('.debt-profile-source')).toContainText('outubro de 2026')
+  await page.setViewportSize({ width:390, height:844 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  expect(await page.locator('.debt-profile-table').evaluateAll(tables => tables.every(table => table.scrollWidth <= table.parentElement!.clientWidth))).toBe(true)
+  await page.getByRole('combobox', { name:'Idioma' }).selectOption('en')
+  await expect(page.getByRole('heading', { name:'Composition, maturities and financing conditions' })).toBeVisible()
+  await expect(page.locator('.debt-profile-source')).toContainText('October 2026')
+})
+
 test('aligns spending and debt measures by month without an automatic solvency score', async ({ page }) => {
   await page.goto('/#solvency')
   await expect(page.getByRole('heading', { name:'Gasto e pressão financeira lado a lado' })).toBeVisible()

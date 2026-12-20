@@ -14,7 +14,7 @@ public sealed class HttpStore : IDisposable
     private readonly Dictionary<string, Provenance> evidence = [];
     private readonly string cache;
     private readonly string archive;
-    private static readonly HashSet<string> Hosts = ["api.worldbank.org", "api.bcb.gov.br", "apisidra.ibge.gov.br", "servicodados.ibge.gov.br", "hdr.undp.org", "www.imf.org", "infrastructuregovern.imf.org", "www.tesourotransparente.gov.br", "datacatalogfiles.worldbank.org", "dadosabertos.aneel.gov.br", "olinda.bcb.gov.br", "rplumber.ilo.org", "dataverse.nl", "atlas.hks.harvard.edu"];
+    private static readonly HashSet<string> Hosts = ["api.worldbank.org", "api.bcb.gov.br", "apisidra.ibge.gov.br", "servicodados.ibge.gov.br", "hdr.undp.org", "www.imf.org", "infrastructuregovern.imf.org", "www.tesourotransparente.gov.br", "thot-arquivos.tesouro.gov.br", "datacatalogfiles.worldbank.org", "dadosabertos.aneel.gov.br", "olinda.bcb.gov.br", "rplumber.ilo.org", "dataverse.nl", "atlas.hks.harvard.edu"];
 
     public HttpStore(string cache, string archive)
     {

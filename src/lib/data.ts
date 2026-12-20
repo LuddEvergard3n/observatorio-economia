@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { isIdmiProfilePackage, type IdmiProfile } from './idmi'
 import type { HistoricalPackage } from './historicalTrajectories'
+import { validateDebtProfile, type DebtProfile } from './debtProfile'
 import type { Dataset, Manifest, StateRegionalDataset } from './types'
 
 const cache = new Map<string, Promise<Dataset>>()
 let idmiProfiles: Promise<IdmiProfile[]> | null = null
 const stateRegions = new Map<string, Promise<StateRegionalDataset>>()
 let historicalTrajectories: { version: string; promise: Promise<HistoricalPackage> } | null = null
+let debtProfile: Promise<DebtProfile> | null = null
 
 /** Load the published manifest; retries always request the current deployment. */
 export async function getManifest(): Promise<Manifest> {
@@ -39,6 +41,16 @@ export function getHistoricalTrajectories(version: string): Promise<HistoricalPa
       return await response.json() as HistoricalPackage
     }).catch(error => { historicalTrajectories = null; throw error }) }
   return historicalTrajectories.promise
+}
+
+/** Load the pinned Treasury annex without mixing its reference month with current series. */
+export function getDebtProfile(): Promise<DebtProfile> {
+  if (!debtProfile) debtProfile = fetch(`${import.meta.env.BASE_URL}data/debt-profile-2026-10.json`)
+    .then(async response => {
+      if (!response.ok) throw new Error('O perfil da dívida está temporariamente indisponível.')
+      return validateDebtProfile(await response.json() as DebtProfile)
+    }).catch(error => { debtProfile = null; throw error })
+  return debtProfile
 }
 
 /** Load the frozen, versioned 2023 IDMI profile package; it is separate from the hourly collector. */

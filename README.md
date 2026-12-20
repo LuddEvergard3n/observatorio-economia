@@ -14,6 +14,7 @@ O intervalo de consulta é 1988–2026, respeitando a cobertura de cada fonte. N
 - Catálogo por área, pesquisa, comparações entre 12 países e filtros compartilháveis por URL.
 - `#trajectories` compara Brasil, Finlândia, Grécia, Coreia do Sul, Polônia e Estônia desde 1990 em pacote WDI separado do catálogo principal. Mostra níveis e crescimento do PIB por habitante em PPC, além de população, investimento e transformação no primeiro ano comum das quatro medidas. A comparação é descritiva e deixa explícita a renda inicial mais alta da Finlândia.
 - `#solvency` alinha cinco medidas mensais de gasto e pressão financeira no mesmo mês, com diferença ante o mesmo mês do ano anterior. Renda mediana anual e PIB trimestral continuam em seus períodos próprios; o painel não gera uma nota de solvência.
+- `#debt-inside` reúne as séries fiscais e um recorte auditável do Relatório Mensal da Dívida de outubro de 2026: indexação, vencimentos da DPF em 12/24/36 meses, prazo, custos, detentores da DPMFi e reserva de liquidez. O recorte mantém sua própria data e não transforma vencimentos em necessidade bruta de financiamento.
 - Gráficos Apache ECharts com leitura rápida do último dado, eixos ampliados e eventos históricos aplicáveis em cartões ligados à linha do tempo. Tabela acessível, exportações CSV/JSON/PNG e temas claro/escuro.
 - Interface, nomes editoriais e descrições dos indicadores em português, inglês, espanhol, alemão, francês, russo, chinês simplificado, japonês, coreano e polonês. A preferência fica apenas no navegador; nomes oficiais de instituições, documentos, URLs e trechos de evidência preservam o idioma publicado.
 - Linguagem editorial direta: títulos informativos e instruções objetivas acompanham faixas de indicadores e divisórias; cartões e ícones ficam restritos a agrupamento, navegação ou ação.
@@ -45,6 +46,7 @@ dotnet run --project collector -- --full
 dotnet run --project collector -- --as-of 2026-10-26 --output .cache/snapshot
 dotnet run --project collector -- --skip-regions
 dotnet run --project collector -- --trajectories-only --output public/data
+dotnet run --project collector -- --debt-profile-only --output public/data
 ```
 
 `--as-of` limita os períodos de referência; **não reconstrói o que a instituição sabia naquela data**. As fontes consultadas são suas versões atuais. `--only` mantém as outras séries do último manifesto. Para cálculos derivados, coletar primeiro suas entradas ou partir de um snapshot válido.
