@@ -67,13 +67,14 @@ using (var zip = new ZipArchive(workbookBytes, ZipArchiveMode.Create, true))
     await using (var writer = new StreamWriter(strings.Open())) await writer.WriteAsync("<sst xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><si><t>BRA</t></si></sst>");
     var sheet = zip.CreateEntry("xl/worksheets/sheet2.xml");
     await using var sheetWriter = new StreamWriter(sheet.Open());
-    await sheetWriter.WriteAsync("<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData><row r=\"1\"><c r=\"B1\" t=\"s\"><v>0</v></c><c r=\"AY1\"><v>0.909</v></c></row></sheetData></worksheet>");
+    await sheetWriter.WriteAsync("<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData><row r=\"1\"><c r=\"B1\" t=\"s\"><v>0</v></c><c r=\"AY1\"><v>0.909</v></c></row><row r=\"2\"><c r=\"B2\" t=\"s\"><v>0</v></c><c r=\"AY2\"><v>0.910</v></c></row></sheetData></worksheet>");
 }
 using (var workbook = new Workbook(workbookBytes.ToArray()))
 {
-    var row = workbook.Rows("xl/worksheets/sheet2.xml").Single();
-    Check(row["B"] == "BRA" && row["AY"] == "0.909", "Read XLSX shared strings and sparse columns");
-    Check(workbook.FindRows("xl/worksheets/sheet2.xml", r => r.GetValueOrDefault("B") == "BRA").Single()["AY"] == "0.909", "Stream selected XLSX rows");
+    var rows = workbook.Rows("xl/worksheets/sheet2.xml");
+    Check(rows.Length == 2 && rows[0]["B"] == "BRA" && rows[0]["AY"] == "0.909", "Read XLSX shared strings and sparse columns");
+    var streamed = workbook.FindRows("xl/worksheets/sheet2.xml", r => r.GetValueOrDefault("B") == "BRA").ToArray();
+    Check(streamed.Length == 2 && streamed[1]["AY"] == "0.910", "Stream consecutive XLSX rows without skipping");
 }
 // Exercise the real publication boundary without network: an unsupported provider must preserve the existing file.
 var fixture = Path.GetFullPath(Path.Combine(".cache", "retention-check", Guid.NewGuid().ToString("N")));

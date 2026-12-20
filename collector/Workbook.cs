@@ -35,11 +35,14 @@ public sealed class Workbook : IDisposable
         if (entry.Length > 128 * 1024 * 1024) throw new InvalidDataException("Oversized XLSX part.");
         using var stream = entry.Open();
         using var reader = XmlReader.Create(stream, new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = 128 * 1024 * 1024 });
-        while (reader.Read())
+        while (!reader.EOF)
         {
-            if (reader.NodeType != XmlNodeType.Element || reader.LocalName != "row") continue;
-            var cells = Cells((XElement)XNode.ReadFrom(reader));
-            if (accept(cells)) yield return cells;
+            if (reader.NodeType == XmlNodeType.Element && reader.LocalName == "row")
+            {
+                var cells = Cells((XElement)XNode.ReadFrom(reader));
+                if (accept(cells)) yield return cells;
+            }
+            else reader.Read();
         }
     }
     public void Dispose() => archive.Dispose();
