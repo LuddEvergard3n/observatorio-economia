@@ -415,6 +415,48 @@
       "statusDefault": "modeled"
     },
     {
+      "id": "productivity-hour", "name": "Produtividade por hora trabalhada", "code": "GDP_2HRW_NOC_NB", "category": "labor", "unit": "Int$ de 2021 / hora", "frequency": "annual", "provider": "ilostat", "source": "OIT · ILOSTAT", "sourceUrl": "https://ilostat.ilo.org/data/", "description": "Produto gerado por hora trabalhada, em PPC constante.", "notes": "Estimativa modelada da OIT; projeções futuras da fonte não são publicadas pelo Cairu.", "statusDefault": "modeled"
+    },
+    {
+      "id": "total-factor-productivity", "name": "Produtividade total dos fatores", "code": "rtfpna", "category": "activity", "unit": "índice 2021 = 100", "frequency": "annual", "provider": "pwt", "source": "Penn World Table 11.0", "sourceUrl": "https://www.rug.nl/ggdc/productivity/pwt/", "description": "Parcela do produto não explicada contabilmente pelo crescimento dos insumos de capital e trabalho.", "notes": "Estimativa de contabilidade do crescimento; não é medição direta de tecnologia ou qualidade institucional.", "statusDefault": "modeled", "factor": 100
+    },
+    {
+      "id": "capital-stock", "name": "Estoque real de capital", "code": "rnna-index", "category": "activity", "unit": "índice 2021 = 100", "frequency": "annual", "provider": "pwt", "source": "Penn World Table 11.0", "sourceUrl": "https://www.rug.nl/ggdc/productivity/pwt/", "description": "Trajetória do estoque de máquinas, equipamentos e estruturas produtivas.", "notes": "Reindexado por país; compara evolução, não níveis monetários entre países.", "statusDefault": "modeled"
+    },
+    {
+      "id": "investment-private", "name": "Investimento privado", "code": "NE.GDI.FPRV.ZS", "category": "activity", "unit": "% do PIB", "frequency": "annual", "provider": "worldbank", "source": "Banco Mundial · WDI", "sourceUrl": "https://data.worldbank.org/indicator/NE.GDI.FPRV.ZS", "description": "Formação bruta de capital fixo do setor privado em relação ao PIB.", "notes": "Cobertura e defasagem variam por país.", "statusDefault": "published"
+    },
+    {
+      "id": "investment-public", "name": "Investimento público", "code": "ICSD", "category": "activity", "unit": "% do PIB", "frequency": "annual", "provider": "pending", "source": "FMI · ICSD", "sourceUrl": "https://data.imf.org/Datasets/ICSD", "description": "Formação bruta de capital fixo do governo geral em relação ao PIB.", "notes": "Integração pendente: o indicador WDI equivalente não devolve observações e não é substituído por gasto total do governo nem por uma diferença entre séries incompatíveis.", "statusDefault": "pending"
+    },
+    {
+      "id": "capacity-utilization", "name": "Utilização da capacidade industrial", "code": "24351", "category": "activity", "unit": "%", "frequency": "monthly", "provider": "bcb", "source": "BCB/SGS · CNI", "sourceUrl": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=24351", "description": "Percentual da capacidade instalada utilizado pela indústria de transformação.", "notes": "Série CNI republicada pelo SGS; não confundir com o NUCI da FGV.", "statusDefault": "published", "start": "2003-01-01"
+    },
+    {
+      "id": "manufacturing-value", "name": "Indústria de transformação", "code": "NV.IND.MANF.ZS", "category": "activity", "unit": "% do PIB", "frequency": "annual", "provider": "worldbank", "source": "Banco Mundial · WDI", "sourceUrl": "https://data.worldbank.org/indicator/NV.IND.MANF.ZS", "description": "Valor adicionado da indústria de transformação em relação ao PIB.", "notes": "Exclui construção e indústria extrativa.", "statusDefault": "published"
+    },
+    {
+      "id": "capital-goods-production", "name": "Produção de bens de capital", "code": "8887/12607/c543/129278", "category": "activity", "unit": "índice 2022 = 100", "frequency": "monthly", "provider": "ibge", "source": "IBGE · PIM-PF/SIDRA", "sourceUrl": "https://sidra.ibge.gov.br/tabela/8887", "description": "Produção física de máquinas, equipamentos e outros bens usados para produzir.", "notes": "Índice mensal com ajuste sazonal; série recomposta na base 2022.", "statusDefault": "published"
+    },
+    {
+      "id": "rd-expenditure", "name": "Pesquisa e desenvolvimento", "code": "GB.XPD.RSDV.GD.ZS", "category": "development", "unit": "% do PIB", "frequency": "annual", "provider": "worldbank", "source": "UNESCO/UIS · WDI", "sourceUrl": "https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS", "description": "Gasto interno em pesquisa e desenvolvimento em relação ao PIB.", "notes": "Cobertura anual é esparsa em parte dos países.", "statusDefault": "published"
+    },
+    {
+      "id": "patent-applications", "name": "Pedidos de patente de residentes", "code": "IP.PAT.RESD", "category": "development", "unit": "pedidos", "frequency": "annual", "provider": "worldbank", "source": "OMPI · WDI", "sourceUrl": "https://data.worldbank.org/indicator/IP.PAT.RESD", "description": "Pedidos apresentados por residentes no escritório nacional ou regional.", "notes": "Contagem não mede qualidade, valor econômico ou concessão da patente.", "statusDefault": "published"
+    },
+    {
+      "id": "high-tech-exports", "name": "Exportações de alta tecnologia", "code": "TX.VAL.TECH.MF.ZS", "category": "activity", "unit": "% dos manufaturados", "frequency": "annual", "provider": "worldbank", "source": "Comtrade · WDI", "sourceUrl": "https://data.worldbank.org/indicator/TX.VAL.TECH.MF.ZS", "description": "Participação de produtos de alta intensidade tecnológica nas exportações manufaturadas.", "notes": "Participação não mede conteúdo nacional nem valor adicionado doméstico.", "statusDefault": "published"
+    },
+    {
+      "id": "manufactured-exports", "name": "Manufaturados na pauta exportadora", "code": "TX.VAL.MANF.ZS.UN", "category": "activity", "unit": "% das mercadorias", "frequency": "annual", "provider": "worldbank", "source": "Comtrade · WDI", "sourceUrl": "https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN", "description": "Participação de manufaturados nas exportações de mercadorias.", "notes": "A classificação não revela sozinha sofisticação, margem ou conteúdo importado.", "statusDefault": "published"
+    },
+    {
+      "id": "economic-complexity", "name": "Complexidade econômica", "code": "eci", "category": "activity", "unit": "índice ECI", "frequency": "annual", "provider": "atlas-complexity", "source": "Harvard Growth Lab · Atlas", "sourceUrl": "https://atlas.hks.harvard.edu/", "description": "Diversidade e ubiquidade das capacidades produtivas reveladas pela pauta exportadora.", "notes": "Baseado no comércio de bens; não cobre integralmente serviços ou produção para o mercado interno.", "statusDefault": "modeled"
+    },
+    {
+      "id": "industrial-business-dynamics", "name": "Abertura e fechamento de empresas industriais", "code": "", "category": "activity", "unit": "empresas", "frequency": "monthly", "provider": "pending", "source": "Mapa de Empresas", "sourceUrl": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas", "description": "Entradas e baixas de empresas classificadas na indústria de transformação.", "notes": "Pendente de série nacional histórica com setor, evento e revisão comparáveis; não substituída por saldo total de empresas.", "statusDefault": "published"
+    },
+    {
       "id": "population",
       "name": "População",
       "code": "SP.POP.TOTL",

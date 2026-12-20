@@ -20,6 +20,7 @@ Check(productionCatalog.Indicators.Count(i => new[] { "retail-volume", "services
 Check(productionCatalog.Indicators.Any(i => i.Id == "gdp-ppp-world" && i.Provider == "worldbank-world"), "Catalog world GDP per capita benchmark");
 Check(productionCatalog.Indicators.Any(i => i.Id == "ppp-conversion-brazil" && i.Code == "PA.NUS.PPP"), "Catalog PPP conversion factor");
 Check(productionCatalog.Indicators.Count(i => i.Id.StartsWith("trade-") || i.Id.StartsWith("exports-") || i.Id == "terms-of-trade") == 7, "Catalog trade and commodities module");
+Check(productionCatalog.Indicators.Count(i => new[] { "productivity-hour", "total-factor-productivity", "capital-stock", "investment-private", "investment-public", "capacity-utilization", "manufacturing-value", "capital-goods-production", "rd-expenditure", "patent-applications", "high-tech-exports", "manufactured-exports", "economic-complexity", "industrial-business-dynamics" }.Contains(i.Id)) == 14, "Catalog productivity and industry module");
 Check(DataRules.ParseNumber("12,5") == 12.5, "Decimal comma");
 Check(DataRules.ParseNumber("...") is null, "Missing marker");
 Reject(() => DataRules.ParseNumber("NaN"), "Reject non-finite values");

@@ -114,6 +114,10 @@ test('loads real snapshots, charts, methodology and CSV without provider request
   await page.goto('/#trade')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Commodities e comércio exterior')
   await expect(page.getByRole('button', { name: 'Termos de troca' })).toBeVisible()
+  await page.goto('/#productivity')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Produtividade, indústria e complexidade')
+  await expect(page.getByRole('button', { name: 'Produtividade por hora trabalhada' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Complexidade econômica' })).toBeVisible()
   await page.goto('/#governments')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Comparador por governos')
   await expect(page.locator('.government-table')).toContainText('Lula III')
@@ -137,7 +141,7 @@ test('mobile pages fit the viewport and dark theme persists', async ({ page }) =
   await expect(page.locator('.sidebar')).toBeHidden()
   await page.reload()
   await expect(page.locator('html')).toHaveClass(/dark/)
-  for (const route of ['overview', 'compare', 'governments', 'trade', 'quality', 'states', 'idmi', 'sources', 'history', 'forecasts', 'risk', 'stagnation', 'taxes', 'labor']) {
+  for (const route of ['overview', 'compare', 'governments', 'trade', 'productivity', 'quality', 'states', 'idmi', 'sources', 'history', 'forecasts', 'risk', 'stagnation', 'taxes', 'labor']) {
     await page.goto('/#' + route)
     await expect(page.locator('h1')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), route).toBe(true)

@@ -79,6 +79,12 @@ Não há diretório `include/`: este projeto não possui cabeçalhos C/C++.
 
 ## Dados, limitações e publicação
 
+### Produtividade, indústria e complexidade
+
+A rota `#productivity` reúne produtividade por hora e por trabalhador, produtividade total dos fatores, estoque de capital, investimento público e privado, capacidade industrial, transformação, bens de capital, pesquisa, patentes, pauta tecnológica e complexidade econômica. O painel separa produção obtida por eficiência daquela associada à ampliação de trabalho e capital; a leitura é descritiva e não atribui causalidade a uma única política.
+
+As séries internacionais usam ILOSTAT, Penn World Table 11.0, WDI e Atlas of Economic Complexity; capacidade instalada e bens de capital usam BCB/CNI e PIM-PF/SIDRA. Estoque de capital é apresentado como índice por país com 2021 = 100, e não como valor monetário comparável. Aberturas e fechamentos de empresas industriais permanecem pendentes até haver uma série nacional histórica com setor e eventos comparáveis; o painel não usa o saldo total de empresas como substituto.
+
 ### Comércio, governos, infraestrutura e bolso do cidadão
 
 As rotas `#trade`, `#governments` e `#quality` reúnem, respectivamente, comércio exterior e composição das exportações; estatísticas anuais agrupadas pelo presidente em exercício em 31 de dezembro; e qualidade efetivamente entregue pela infraestrutura. O comparador de governos é descritivo: exibe cobertura e transições, sem atribuir causalidade exclusiva ao chefe do Executivo.

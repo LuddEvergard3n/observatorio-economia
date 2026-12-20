@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.IO.Compression;
 using System.Text.Json;
 using Microsoft.VisualBasic.FileIO;
 
@@ -116,6 +117,63 @@ public sealed class Providers(HttpStore http, Catalog catalog, DateOnly asOf, st
                 series.Add(new Series("WLD", root[1].EnumerateArray().Select(row => new Observation(
                     row.GetProperty("date").GetString()!, Transform(Number(row.GetProperty("value")), definition), definition.StatusDefault)).ToArray()));
                 note = "Agregado mundial WLD do World Development Indicators. É usado somente como trajetória de referência do contrafactual mecânico; não é tratado como país no ranking do Cairu.";
+                break;
+            }
+            case "ilostat":
+            {
+                var url = $"https://rplumber.ilo.org/data/indicator?format=.csv.gz&id={definition.Code}_A";
+                urls.Add(url);
+                await using var compressed = new MemoryStream(Convert.FromBase64String(await http.Get(url, binary: true)));
+                await using var gzip = new GZipStream(compressed, CompressionMode.Decompress);
+                using var reader = new StreamReader(gzip);
+                using var parser = new TextFieldParser(reader) { HasFieldsEnclosedInQuotes = true };
+                parser.SetDelimiters(",");
+                var headers = parser.ReadFields() ?? throw new InvalidDataException("Missing ILOSTAT header.");
+                if (!headers.SequenceEqual(["ref_area", "source", "indicator", "time", "obs_value"])) throw new InvalidDataException("ILOSTAT schema changed.");
+                var points = countries.ToDictionary(country => country, _ => new List<Observation>());
+                while (!parser.EndOfData)
+                {
+                    var row = parser.ReadFields()!;
+                    if (row.Length != headers.Length) throw new InvalidDataException("Malformed ILOSTAT row.");
+                    if (!countries.Contains(row[0]) || row[2] != definition.Code) continue;
+                    points[row[0]].Add(new Observation(row[3], DataRules.ParseNumber(row[4]), definition.StatusDefault));
+                }
+                series.AddRange(points.Where(pair => pair.Value.Count > 0).Select(pair => new Series(pair.Key, pair.Value.ToArray())));
+                note = "ILOSTAT, estimativas modeladas: produto por hora trabalhada em dólares internacionais constantes de 2021, em PPC. Anos futuros da fonte são projeções e são excluídos pelo corte temporal do Cairu.";
+                break;
+            }
+            case "pwt":
+            {
+                const string url = "https://dataverse.nl/api/access/datafile/554105";
+                urls.Add(url);
+                using var book = new Workbook(Convert.FromBase64String(await http.Get(url, binary: true)));
+                var selected = book.FindRows("xl/worksheets/sheet3.xml", row => row.GetValueOrDefault("A") == "countrycode" || countries.Contains(row.GetValueOrDefault("A", ""))).ToArray();
+                var header = selected.FirstOrDefault() ?? throw new InvalidDataException("Missing PWT header.");
+                var column = definition.Code switch { "rtfpna" => "X", "rnna-index" => "V", _ => throw new InvalidDataException("Unsupported PWT variable.") };
+                if (header.GetValueOrDefault(column) != definition.Code.Replace("-index", "")) throw new InvalidDataException("PWT schema changed.");
+                foreach (var country in countries)
+                {
+                    var rows = selected.Where(row => row.GetValueOrDefault("A") == country).ToArray();
+                    if (rows.Length == 0) continue;
+                    var baseline = definition.Code == "rnna-index" ? DataRules.ParseNumber(rows.FirstOrDefault(row => row.GetValueOrDefault("D") == "2021")?.GetValueOrDefault(column)) : 1;
+                    if (baseline is null or 0) continue;
+                    series.Add(new Series(country, rows.Select(row => new Observation(row["D"], Transform(DataRules.ParseNumber(row.GetValueOrDefault(column)) / baseline, definition), definition.StatusDefault)).ToArray()));
+                }
+                note = definition.Code == "rtfpna"
+                    ? "Penn World Table 11.0: PTF a preços nacionais constantes, convertida de 2021 = 1 para 2021 = 100. É uma estimativa de contabilidade do crescimento, não uma medição direta de tecnologia."
+                    : "Penn World Table 11.0: estoque de capital a preços nacionais constantes, reindexado pelo Cairu para 2021 = 100 em cada país. O índice mede trajetória, não permite somar valores entre países.";
+                break;
+            }
+            case "atlas-complexity":
+            {
+                var m49 = new Dictionary<string, int> { ["ARG"] = 32, ["BRA"] = 76, ["CHL"] = 152, ["CHN"] = 156, ["COL"] = 170, ["IND"] = 356, ["MEX"] = 484, ["PRY"] = 600, ["PER"] = 604, ["ZAF"] = 710, ["USA"] = 840, ["URY"] = 858 };
+                var query = "{" + string.Join(' ', countries.Select(country => $"c{country}:countryYear(countryId:{m49[country]},yearMin:{catalog.StartYear},yearMax:{Math.Min(catalog.EndYear, asOf.Year)}){{year eci}}")) + "}";
+                var url = "https://atlas.hks.harvard.edu/api/graphql?query=" + Uri.EscapeDataString(query);
+                using var doc = JsonDocument.Parse(await Read(url));
+                var data = doc.RootElement.GetProperty("data");
+                foreach (var country in countries)
+                    series.Add(new Series(country, data.GetProperty("c" + country).EnumerateArray().Select(row => new Observation(row.GetProperty("year").ToString(), Number(row.GetProperty("eci")), definition.StatusDefault)).ToArray()));
+                note = "Atlas of Economic Complexity, Harvard Growth Lab. O ECI resume diversidade e ubiquidade da pauta exportadora; não mede toda a produção doméstica nem serviços não capturados no comércio de bens.";
                 break;
             }
             case "focus-inflation-12m":
