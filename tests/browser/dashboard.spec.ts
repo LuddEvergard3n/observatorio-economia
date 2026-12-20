@@ -1,5 +1,20 @@
 import { test, expect } from '@playwright/test'
 
+test('aligns spending and debt measures by month without an automatic solvency score', async ({ page }) => {
+  await page.goto('/#solvency')
+  await expect(page.getByRole('heading', { name:'Gasto e pressão financeira lado a lado' })).toBeVisible()
+  await expect(page.locator('.solvency-cross-table tbody tr')).toHaveCount(5)
+  await expect(page.locator('.solvency-month select')).toHaveValue('2026-08')
+  await expect(page.locator('.solvency-cross-table')).toContainText('p.p.')
+  await page.locator('.solvency-month select').selectOption('2025-08')
+  await expect(page.locator('.solvency-cross-table caption')).toContainText('ago. de 2025')
+  await page.setViewportSize({ width:390, height:844 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await page.getByRole('combobox', { name:'Idioma' }).selectOption('en')
+  await expect(page.getByRole('heading', { name:'Spending and financial pressure together' })).toBeVisible()
+  await expect(page.locator('.solvency-cross-table')).toContainText('index points')
+})
+
 test('shows historical levels, common context and the Finland caveat in both languages', async ({ page }) => {
   await page.goto('/#trajectories')
   await expect(page.getByRole('heading', { name: 'Ponto de partida e trajetória posterior' })).toBeVisible()
