@@ -1,0 +1,24 @@
+import { Building2, ClipboardCheck, Info } from 'lucide-react'
+import { SeriesPanel } from '@/components/SeriesPanel'
+import { localizedIndicator, useTranslation } from '@/lib/i18n'
+import type { Manifest } from '@/lib/types'
+
+const ids = ['investment', 'investment-private', 'investment-public']
+
+/** Expose the public-works audit frame without presenting an unintegrated project list as data. */
+export function WorksPage({ manifest, dark }: { manifest: Manifest; dark: boolean }) {
+  const { locale } = useTranslation()
+  const english = locale === 'en'
+  const entries = ids.flatMap(id => manifest.indicators.filter(entry => entry.definition.id === id))
+  const brazil = manifest.countries.filter(country => country.id === 'BRA')
+  const fields = english
+    ? [['Project identity', 'Federal project code, agency and location'], ['Cost', 'Original budget, revisions and paid amount'], ['Schedule', 'Contracted milestone and current forecast'], ['Execution', 'Physical and financial completion'], ['Audit', 'Finding, responsible body and response'], ['Current status', 'Active, delayed, completed, suspended or cancelled']] as const
+    : [['Identidade da obra', 'Código federal, órgão responsável e localização'], ['Custo', 'Orçamento original, revisões e valor pago'], ['Prazo', 'Marco contratado e previsão atual'], ['Execução', 'Percentual físico e financeiro'], ['Auditoria', 'Achado, órgão responsável e resposta'], ['Situação atual', 'Em andamento, atrasada, concluída, suspensa ou cancelada']] as const
+  return <>
+    <div className="page-intro"><div><div className="eyebrow">{english ? 'PUBLIC INVESTMENT' : 'INVESTIMENTO PÚBLICO'}</div><h1>{english ? 'Public works and execution' : 'Obras e execução pública'}</h1><p>{english ? 'A work is not measured by the announcement. Its audit trail needs an identified project, an updated cost, a schedule, physical and financial execution, and a current status.' : 'Uma obra não é medida pelo anúncio. Seu rastro auditável precisa de projeto identificado, custo atualizado, prazo, execução física e financeira e situação atual.'}</p></div><Building2 size={22}/></div>
+    <div className="notice"><Info size={17}/><p><strong>{english ? 'The project register is not integrated yet.' : 'O inventário de projetos ainda não está integrado.'}</strong> {english ? 'The page therefore does not count promises, infer completion from spending or replace project-level evidence with a macro investment rate.' : 'Por isso, a página não conta promessas, não infere conclusão a partir de gasto e não substitui evidência por obra por uma taxa macro de investimento.'}</p></div>
+    <section className="panel works-schema" aria-labelledby="works-schema-title"><div className="panel-heading"><div><div className="eyebrow">{english ? 'AUDIT SCHEMA' : 'ESQUEMA DE AUDITORIA'}</div><h2 id="works-schema-title">{english ? 'Minimum record for each work' : 'Registro mínimo de cada obra'}</h2><p>{english ? 'The module will publish a project only when these fields can be tied to a source and reference date.' : 'O módulo só publicará um projeto quando esses campos puderem ser ligados a uma fonte e a uma data de referência.'}</p></div><ClipboardCheck size={20}/></div><div className="works-schema-grid">{fields.map(([name, detail]) => <article key={name}><strong>{name}</strong><span>{detail}</span></article>)}</div></section>
+    <section className="household-section" aria-labelledby="works-series-title"><div className="section-title"><span>{english ? 'MACRO CONTEXT' : 'CONTEXTO MACRO'}</span><h2 id="works-series-title">{english ? 'What the existing series can show' : 'O que as séries existentes conseguem mostrar'}</h2><p>{english ? 'These series contextualize investment, but do not identify which project was delivered.' : 'Essas séries contextualizam o investimento, mas não identificam qual obra foi entregue.'}</p></div>{entries.map(entry => <SeriesPanel key={entry.definition.id} entry={entry} countries={brazil} from={1990} to={2026} version={manifest.generatedAt} dark={dark}/>)}</section>
+    <section className="panel prose-content works-pending"><h2>{english ? 'Pending integration' : 'Integração pendente'}</h2><p>{english ? 'The next data boundary is a federal project inventory with a stable identifier and links to budget execution and audit records. Until then, public investment remains a documented gap, not zero.' : 'A próxima fronteira de dados é um inventário federal de projetos com identificador estável e ligações para execução orçamentária e registros de auditoria. Até lá, investimento público permanece uma lacuna documentada, não zero.'}</p><p>{english ? 'The project will not combine transfers, total public spending and construction execution as if they were the same measure.' : 'O projeto não combinará transferências, gasto público total e execução de obras como se fossem a mesma medida.'}</p></section>
+  </>
+}

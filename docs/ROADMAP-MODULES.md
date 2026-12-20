@@ -10,7 +10,7 @@ Esta fila registra a decisão editorial de dezembro de 2026. A prioridade é cri
 4. Dívida pública por dentro — indexadores, prazos, vencimentos, refinanciamento, custo, credores, conceitos de dívida e necessidade de financiamento.
 5. Completar os módulos existentes — Brasil por estado, previsões contra resultados e produtividade, indústria e complexidade. A interface agora exibe a cobertura publicada/pendente dos seletores e separa casos de previsão encerrados dos ainda pendentes.
 6. Educação que mede aprendizagem — primeira entrega em `#education`, com escolaridade média/esperada e uma matriz explícita das lacunas de aprendizagem, conclusão, abandono, gasto por aluno e retorno econômico.
-7. Obras e execução pública — inventário inicial de projetos federais com custo, prazo, execução, auditorias e situação atual.
+7. Obras e execução pública — primeira entrega em `#works`, com contexto macro de investimento e esquema auditável para o futuro inventário federal de projetos.
 
 ## Pendências preservadas
 
