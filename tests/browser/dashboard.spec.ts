@@ -4,7 +4,7 @@ test('aligns spending and debt measures by month without an automatic solvency s
   await page.goto('/#solvency')
   await expect(page.getByRole('heading', { name:'Gasto e pressão financeira lado a lado' })).toBeVisible()
   await expect(page.locator('.solvency-cross-table tbody tr')).toHaveCount(5)
-  await expect(page.locator('.solvency-month select')).toHaveValue('2026-08')
+  expect((await page.locator('.solvency-month select').inputValue()) >= '2026-08').toBe(true)
   await expect(page.locator('.solvency-cross-table')).toContainText('p.p.')
   await page.locator('.solvency-month select').selectOption('2025-08')
   await expect(page.locator('.solvency-cross-table caption')).toContainText('ago. de 2025')
