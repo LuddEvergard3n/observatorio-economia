@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { SeriesPanel } from '@/components/SeriesPanel'
 import { categories, frequencies, number, period } from '@/lib/format'
-import { localizedCountry, localizedIndicator, useTranslation } from '@/lib/i18n'
+import { localizedCountry, localizedIndicator, localizedSource, localizedUnit, useTranslation } from '@/lib/i18n'
 import type { Category, Manifest } from '@/lib/types'
 
 /** Browse the complete catalog, including documented gaps, with independent search and category filters. */
@@ -23,7 +23,7 @@ export function CatalogPage({ manifest, category, query = '' }: { manifest: Mani
     <p className="result-count">{t('catalog.results', { count: entries.length })}</p>
     <div className="indicator-grid">{entries.map(entry => {
       const d = entry.definition, summary = entry.summaries.BRA
-      return <a className="panel indicator-card" key={d.id} href={`#indicator/${d.id}`}><div className="indicator-card-top"><span className="eyebrow">{t(`category.${d.category}`)}</span><ArrowUpRight size={16} /></div><h2>{localizedIndicator(locale, d.id, d.name, 'name')}</h2><p>{localizedIndicator(locale, d.id, d.description, 'description')}</p><div className="indicator-reading"><strong>{number(summary?.value, d.id === 'hdi' ? 3 : 2, (summary?.value ?? 0) > 100000)}</strong><span>{d.unit}</span></div><div className="indicator-card-meta"><span>{summary?.last ? period(summary.last, d.frequency) : t('table.unavailable')}</span><Badge variant="secondary">{t(`frequency.${d.frequency}`)}</Badge></div><div className="indicator-source">{d.source}</div></a>
+      return <a className="panel indicator-card" key={d.id} href={`#indicator/${d.id}`}><div className="indicator-card-top"><span className="eyebrow">{t(`category.${d.category}`)}</span><ArrowUpRight size={16} /></div><h2>{localizedIndicator(locale, d.id, d.name, 'name')}</h2><p>{localizedIndicator(locale, d.id, d.description, 'description')}</p><div className="indicator-reading"><strong>{number(summary?.value, d.id === 'hdi' ? 3 : 2, (summary?.value ?? 0) > 100000)}</strong><span>{localizedUnit(locale, d.unit)}</span></div><div className="indicator-card-meta"><span>{summary?.last ? period(summary.last, d.frequency) : t('table.unavailable')}</span><Badge variant="secondary">{t(`frequency.${d.frequency}`)}</Badge></div><div className="indicator-source">{localizedSource(locale, d.source)}</div></a>
     })}</div>
     {!entries.length && <div className="empty-state"><Search /><h2>{t('catalog.empty')}</h2><p>{t('catalog.emptyHint')}</p><Button variant="outline" onClick={() => { setSearch(''); setSelected('all') }}>{t('catalog.clear')}</Button></div>}
   </>

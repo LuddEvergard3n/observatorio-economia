@@ -27,6 +27,8 @@ const phrases: Record<string, Phrase> = {
   'nav.glossary': { 'pt-BR':'Glossário econômico', en:'Economic glossary', es:'Glosario económico', de:'Wirtschaftsglossar', fr:'Glossaire économique', ru:'Экономический глоссарий', 'zh-CN':'经济术语表', ja:'経済用語集', ko:'경제 용어집', pl:'Słownik ekonomiczny' },
   'nav.trajectories': { 'pt-BR':'Trajetórias de desenvolvimento', en:'Development trajectories', es:'Trayectorias de desarrollo', de:'Entwicklungspfade', fr:'Trajectoires de développement', ru:'Траектории развития', 'zh-CN':'发展轨迹', ja:'開発経路', ko:'개발 경로', pl:'Ścieżki rozwoju' },
   'nav.solvency': { 'pt-BR':'Consumo e solvência', en:'Consumption and solvency', es:'Consumo y solvencia', de:'Konsum und Solvenz', fr:'Consommation et solvabilité', ru:'Потребление и платёжеспособность', 'zh-CN':'消费与偿付能力', ja:'消費と支払能力', ko:'소비와 지급능력', pl:'Konsumpcja i wypłacalność' },
+  'nav.debtInside': { 'pt-BR':'Dívida pública por dentro', en:'Public debt under the hood', es:'Deuda pública por dentro', de:'Staatsverschuldung im Detail', fr:'Dette publique en détail', ru:'Государственный долг изнутри', 'zh-CN':'公共债务透视', ja:'政府債務の内訳', ko:'공공부채 상세', pl:'Dług publiczny od środka' },
+  'nav.education': { 'pt-BR':'Educação e aprendizagem', en:'Education and learning', es:'Educación y aprendizaje', de:'Bildung und Lernen', fr:'Éducation et apprentissage', ru:'Образование и обучение', 'zh-CN':'教育与学习', ja:'教育と学習', ko:'교육과 학습', pl:'Edukacja i uczenie się' },
   'nav.forecasts': { 'pt-BR':'Previsões contra resultados', en:'Forecasts versus outcomes', es:'Previsiones frente a resultados', de:'Prognosen und Ergebnisse', fr:'Prévisions et résultats', ru:'Прогнозы и результаты', 'zh-CN':'预测与结果', ja:'予測と結果', ko:'전망과 결과', pl:'Prognozy a wyniki' },
   'nav.risk': { 'pt-BR':'Risco de recessão', en:'Recession risk', es:'Riesgo de recesión', de:'Rezessionsrisiko', fr:'Risque de récession', ru:'Риск рецессии', 'zh-CN':'衰退风险', ja:'景気後退リスク', ko:'경기침체 위험', pl:'Ryzyko recesji' },
   'nav.stagnation': { 'pt-BR':'Custo da estagnação', en:'Cost of stagnation', es:'Costo del estancamiento', de:'Kosten der Stagnation', fr:'Coût de la stagnation', ru:'Цена стагнации', 'zh-CN':'停滞的代价', ja:'停滞のコスト', ko:'정체의 비용', pl:'Koszt stagnacji' },
@@ -427,6 +429,27 @@ export function translate(locale: Locale, key: string, values: Record<string, st
 /** Localize editorial names when a reviewed translation is available; preserve canonical source labels otherwise. */
 export function localizedIndicator(locale: Locale, id: string, value: string, field: 'name' | 'description'): string {
   return phrases[`indicator.${id}.${field}`]?.[locale] ?? value
+}
+
+const englishUnits: Record<string, string> = {
+  '% do PIB':'% of GDP', 'índice 2015 = 100':'index 2015 = 100', '% das mercadorias':'% of merchandise', 'R$ do último ano':'R$ in latest year', '% da renda em 12 meses':'% of income over 12 months', '% ao ano':'% per year', 'Int$ de 2021 / habitante':'2021 Int$ / inhabitant', 'moeda local por Int$':'local currency per Int$', 'Int$ de 2021 / pessoa ocupada':'2021 Int$ / employed person', 'Int$ de 2021 / hora':'2021 Int$ / hour', 'índice 2021 = 100':'index 2021 = 100', 'índice 2022 = 100':'index 2022 = 100', '% dos manufaturados':'% of manufactured goods', 'índice ECI':'ECI index', '% da população':'% of population', 'por 100 mil habitantes':'per 100,000 inhabitants', '% da população urbana':'% of urban population', '% da população total':'% of total population', '% dos domicílios totais':'% of total households', 'kWh / habitante':'kWh / inhabitant', '% da produção':'% of output', 'horas / consumidor / ano':'hours / consumer / year', 'interrupções / consumidor / ano':'interruptions / consumer / year', 'assinaturas / 100 habitantes':'subscriptions / 100 inhabitants', 'milhões de t.km':'million t-km', '% da rede':'% of the network', 'R$ / US$':'R$ / US$', 'mil pessoas':'thousand people', 'índice 0–1':'index 0–1', 'US$ / habitante':'US$ / inhabitant', 'índice 0–10':'index 0–10', 'MJ / t.km':'MJ / t-km', '% dos resíduos':'% of waste', 'R$ milhões':'R$ millions', 'R$ de dez/2025':'R$ at Dec. 2025 prices', '% ao mês':'% per month', '% da carteira':'% of the portfolio', '% da renda mensal':'% of monthly income', '% em 12 meses':'% over 12 months', 'US$ milhões':'US$ millions', anos:'years', empresas:'companies', pessoas:'people', pedidos:'applications', vínculos:'employment links', pontos:'points', km:'km', TEU:'TEU', '%':'%', US$:'US$', R$:'R$' }
+
+/** Translate canonical catalog units without changing the source unit stored in snapshots. */
+export function localizedUnit(locale: Locale, value: string): string {
+  return locale === 'en' ? englishUnits[value] ?? value : value
+}
+
+const englishEventTitles: Record<string, string> = {
+  'constitution':'1988 Constitution', 'real':'Real enters circulation', 'inflation-target':'Inflation-targeting regime', 'lrf':'Fiscal Responsibility Law', 'ec40':'EC 40 · financial system and interest rates', 'commodity-boom-2003':'International commodity boom · 2003–2008', 'debt2008':'New gross-debt methodology', 'gdp-comparison-2010':'Real GDP per capita · comparison at the end of Lula II', 'hdi2010':'International HDI reform', 'pnadc':'Continuous PNAD begins', 'gdp2010':'GDP · 2010 reference', 'cap':'Spending cap', 'labor-law':'Labour reform', 'pension':'Pension reform', 'ipca2020':'IPCA · weight update', 'caged2020':'New Caged and eSocial', 'sanitation-law':'Sanitation framework update', 'fiscal2023':'Sustainable fiscal regime', 'tax2023':'Consumption-tax reform', 'ppp2021':'PPP · 2021 ICP round release', 'sinisa2024':'SNIS → SINISA transition', 'hdi2025':'HDI · series recalculated in the 2025 edition', 'pnad2025':'Continuous PNAD · reweighting', 'lpi2':'LPI 2.0 · new international structure' }
+
+/** Translate the event labels used in timelines while preserving the canonical record. */
+export function localizedEventTitle(locale: Locale, id: string, value: string): string {
+  return locale === 'en' ? englishEventTitles[id] ?? value : value
+}
+
+export function localizedSource(locale: Locale, value: string): string {
+  if (locale !== 'en') return value
+  return value.replaceAll('Banco Mundial', 'World Bank').replaceAll('Banco Central', 'Central Bank').replaceAll('Receita Federal', 'Federal Revenue Service').replaceAll('Tesouro Nacional', 'National Treasury').replaceAll('PNUD', 'UNDP').replaceAll('Ministério das Cidades', 'Ministry of Cities')
 }
 
 const countryRegions: Record<string, string> = { BRA: 'BR', USA: 'US', CHL: 'CL', ARG: 'AR', PRY: 'PY', URY: 'UY', MEX: 'MX', COL: 'CO', PER: 'PE', CHN: 'CN', IND: 'IN', ZAF: 'ZA' }

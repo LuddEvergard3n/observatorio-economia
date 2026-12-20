@@ -12,6 +12,7 @@ const statusLabels: Record<ForecastStatus, string> = {
 export function ForecastsPage() {
   const { t } = useTranslation()
   const summary = summarizeInstitutionalForecasts(institutionalForecasts)
+  const caseSummary = forecastRecords.reduce((counts, record) => ({ ...counts, [record.status]: counts[record.status] + 1 }), { 'direction-consistent': 0, missed: 0, mixed: 0, pending: 0 } as Record<ForecastStatus, number>)
   return <>
     <div className="page-intro"><div><div className="eyebrow">{t('forecasts.eyebrow')}</div><h1>{t('forecasts.title')}</h1><p>{t('forecasts.description')}</p></div></div>
     <div className="notice"><Scale size={18}/><p>{t('forecasts.caution')}</p></div>
@@ -28,6 +29,7 @@ export function ForecastsPage() {
       })}</tbody></table></div>
       <div className="forecast-score-note"><p><strong>Leitura correta.</strong> Com apenas um alvo, o erro médio de cada instituição seria apenas o erro desta linha — não um histórico de precisão. Nenhuma das previsões centrais desta coorte indicou recessão. Revisões posteriores ficam visíveis, mas não substituem a previsão congelada.</p><a className="text-link" href={institutionalForecasts[0].resultUrl} target="_blank" rel="noreferrer">{institutionalForecasts[0].resultLabel} <ExternalLink size={12}/></a></div>
     </section>
+    <section className="panel forecast-coverage" aria-labelledby="forecast-coverage-title"><div className="panel-heading"><div><div className="eyebrow">COBERTURA DO ARQUIVO</div><h2 id="forecast-coverage-title">Estado dos estudos de caso</h2><p>Casos encerrados permanecem separados dos casos cujo resultado ainda não foi divulgado.</p></div><History size={21}/></div><div className="forecast-coverage-grid"><div><span>Direção compatível</span><strong>{caseSummary['direction-consistent']}</strong></div><div><span>Não se confirmou</span><strong>{caseSummary.missed}</strong></div><div><span>Resultado misto</span><strong>{caseSummary.mixed}</strong></div><div><span>Pendente</span><strong>{caseSummary.pending}</strong></div></div></section>
     <div className="section-title forecast-cases-title"><span>ESTUDOS DE CASO</span><h2>Previsões numéricas, alertas e riscos condicionais</h2></div>
     <div className="forecast-list">{forecastRecords.map(record => <article className={`panel forecast-card status-${record.status}`} key={record.id}>
       <header><div><span>{record.issuedLabel} · alvo {record.target}</span><h2>{record.forecaster}</h2></div><Badge variant="outline">{statusLabels[record.status]}</Badge></header>

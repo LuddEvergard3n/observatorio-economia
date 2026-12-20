@@ -6,7 +6,7 @@ import { CanvasRenderer } from 'echarts/renderers'
 import { Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { chartPoints, number } from '@/lib/format'
-import { localizedCountry, localizedIndicator, useTranslation } from '@/lib/i18n'
+import { localizedCountry, localizedIndicator, localizedUnit, useTranslation } from '@/lib/i18n'
 import type { Country, Dataset, Indicator } from '@/lib/types'
 
 echarts.use([LineChart, GridComponent, TooltipComponent, LegendComponent, AriaComponent, CanvasRenderer])
@@ -32,7 +32,7 @@ export default function Chart({ data, definition, countries, from, to, dark, hei
     const grid = dark ? '#2c4038' : '#e6ece7'
     instance.current.setOption({
       animation: false,
-      aria: { enabled: true, label: { description: t('chart.aria', { name:localizedIndicator(locale, definition.id, definition.name, 'name'), unit:definition.unit, countries:countries.map(c => localizedCountry(locale, c.id, c.name)).join(', '), from, to }) } },
+      aria: { enabled: true, label: { description: t('chart.aria', { name:localizedIndicator(locale, definition.id, definition.name, 'name'), unit:localizedUnit(locale, definition.unit), countries:countries.map(c => localizedCountry(locale, c.id, c.name)).join(', '), from, to }) } },
       color: countries.map(c => c.color),
       grid: { left: 24, right: 30, top: countries.length > 1 ? 54 : 24, bottom: 42, containLabel: true },
       tooltip: { trigger: 'axis', confine: true, padding: [12, 14], backgroundColor: dark ? '#1b3027' : '#fff', borderColor: grid, textStyle: { color: ink, fontSize: 13 }, axisPointer: { type: 'line', lineStyle: { color: '#7b9186', type: 'dashed' } }, valueFormatter: (value: number) => number(value, definition.id === 'hdi' ? 3 : 2) },
@@ -49,7 +49,7 @@ export default function Chart({ data, definition, countries, from, to, dark, hei
   }, [data, definition, countries, from, to, dark, locale])
   return <div className="chart-wrapper">
     <div ref={container} style={{ height }} className="chart-canvas" role="img" aria-label={t('chart.ariaShort', { name:localizedIndicator(locale, definition.id, definition.name, 'name') })} />
-    <div className="chart-foot"><span>{definition.unit}</span><Button variant="ghost" size="sm" onClick={() => {
+    <div className="chart-foot"><span>{localizedUnit(locale, definition.unit)}</span><Button variant="ghost" size="sm" onClick={() => {
       const url = instance.current?.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: dark ? '#15271f' : '#ffffff' })
       if (url) { const a = document.createElement('a'); a.href = url; a.download = `${definition.id}.png`; a.click() }
     }}><Download size={13} /> PNG</Button></div>

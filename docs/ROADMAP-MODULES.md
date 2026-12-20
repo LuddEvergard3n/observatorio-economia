@@ -8,8 +8,8 @@ Esta fila registra a decisão editorial de dezembro de 2026. A prioridade é cri
 2. Trajetórias de desenvolvimento — primeira página metodológica em `#trajectories`; comparador histórico por escala, estrutura e ponto de partida.
 3. Consumo não é solvência — primeira página em `#solvency`, cruzando renda, crédito, dívida, comprometimento, inadimplência e atividade.
 4. Dívida pública por dentro — indexadores, prazos, vencimentos, refinanciamento, custo, credores, conceitos de dívida e necessidade de financiamento.
-5. Completar os módulos existentes — Brasil por estado, previsões contra resultados e produtividade, indústria e complexidade.
-6. Educação que mede aprendizagem — aprendizagem, conclusão, abandono, gasto por aluno e retorno econômico.
+5. Completar os módulos existentes — Brasil por estado, previsões contra resultados e produtividade, indústria e complexidade. A interface agora exibe a cobertura publicada/pendente dos seletores e separa casos de previsão encerrados dos ainda pendentes.
+6. Educação que mede aprendizagem — primeira entrega em `#education`, com escolaridade média/esperada e uma matriz explícita das lacunas de aprendizagem, conclusão, abandono, gasto por aluno e retorno econômico.
 7. Obras e execução pública — inventário inicial de projetos federais com custo, prazo, execução, auditorias e situação atual.
 
 ## Pendências preservadas
