@@ -5,7 +5,7 @@ Esta fila registra a decisão editorial de dezembro de 2026. A prioridade é cri
 ## Ordem de implementação
 
 1. Glossário econômico e avisos de interpretação — primeira entrega em `#glossary`.
-2. Trajetórias de desenvolvimento — primeira página metodológica em `#trajectories`; comparador histórico por escala, estrutura e ponto de partida.
+2. Trajetórias de desenvolvimento — comparador histórico publicado em `#trajectories`: Brasil, Finlândia, Grécia, Coreia do Sul, Polônia e Estônia, com PIB por habitante em PPC, índice de crescimento e contexto de população, investimento e transformação. História anterior a 1990 e explicações causais exigem fontes e análises adicionais.
 3. Consumo não é solvência — primeira página em `#solvency`, cruzando renda, crédito, dívida, comprometimento, inadimplência e atividade.
 4. Dívida pública por dentro — indexadores, prazos, vencimentos, refinanciamento, custo, credores, conceitos de dívida e necessidade de financiamento.
 5. Completar os módulos existentes — Brasil por estado, previsões contra resultados e produtividade, indústria e complexidade. A interface agora exibe a cobertura publicada/pendente dos seletores e separa casos de previsão encerrados dos ainda pendentes.

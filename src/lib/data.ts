@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { isIdmiProfilePackage, type IdmiProfile } from './idmi'
+import type { HistoricalPackage } from './historicalTrajectories'
 import type { Dataset, Manifest, StateRegionalDataset } from './types'
 
 const cache = new Map<string, Promise<Dataset>>()
 let idmiProfiles: Promise<IdmiProfile[]> | null = null
 const stateRegions = new Map<string, Promise<StateRegionalDataset>>()
+let historicalTrajectories: { version: string; promise: Promise<HistoricalPackage> } | null = null
 
 /** Load the published manifest; retries always request the current deployment. */
 export async function getManifest(): Promise<Manifest> {
@@ -27,6 +29,16 @@ export function getDataset(id: string, version: string): Promise<Dataset> {
       return data
     }).catch(error => { cache.delete(key); throw error }))
   return cache.get(key)!
+}
+
+/** Load the independently versioned WDI comparison snapshot without changing the main catalog. */
+export function getHistoricalTrajectories(version: string): Promise<HistoricalPackage> {
+  if (historicalTrajectories?.version !== version) historicalTrajectories = { version, promise: fetch(`${import.meta.env.BASE_URL}data/trajectories-gdp-ppp.json?v=${encodeURIComponent(version)}`)
+    .then(async response => {
+      if (!response.ok) throw new Error('A comparação histórica está temporariamente indisponível.')
+      return await response.json() as HistoricalPackage
+    }).catch(error => { historicalTrajectories = null; throw error }) }
+  return historicalTrajectories.promise
 }
 
 /** Load the frozen, versioned 2023 IDMI profile package; it is separate from the hourly collector. */

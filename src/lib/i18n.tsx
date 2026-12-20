@@ -506,7 +506,7 @@ export function localizedSource(locale: Locale, value: string): string {
   return value.replaceAll('Banco Mundial', 'World Bank').replaceAll('Banco Central', 'Central Bank').replaceAll('Receita Federal', 'Federal Revenue Service').replaceAll('Tesouro Nacional', 'National Treasury').replaceAll('Cálculo do projeto', 'Project calculation').replaceAll('PNUD', 'UNDP').replaceAll('Ministério das Cidades', 'Ministry of Cities').replaceAll('Contas Regionais do Brasil', 'Regional Accounts of Brazil').replaceAll('Nota técnica', 'Technical note').replaceAll('notas técnicas', 'technical notes').replaceAll('Relatório', 'Report').replaceAll('Constituição Federal', 'Federal Constitution').replaceAll('Escritório do Report de Desenvolvimento Humano', 'Human Development Report Office').replaceAll('Presidência da República e Congresso Nacional', 'Presidency and National Congress').replaceAll(' e STF', ' and Supreme Court')
 }
 
-const countryRegions: Record<string, string> = { BRA: 'BR', USA: 'US', CHL: 'CL', ARG: 'AR', PRY: 'PY', URY: 'UY', MEX: 'MX', COL: 'CO', PER: 'PE', CHN: 'CN', IND: 'IN', ZAF: 'ZA' }
+const countryRegions: Record<string, string> = { BRA: 'BR', USA: 'US', CHL: 'CL', ARG: 'AR', PRY: 'PY', URY: 'UY', MEX: 'MX', COL: 'CO', PER: 'PE', CHN: 'CN', IND: 'IN', ZAF: 'ZA', FIN: 'FI', GRC: 'GR', KOR: 'KR', POL: 'PL', EST: 'EE' }
 
 /** Use built-in locale data for country labels; the catalog identifier remains unchanged. */
 export function localizedCountry(locale: Locale, id: string, value: string): string {

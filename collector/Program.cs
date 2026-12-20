@@ -19,6 +19,31 @@ var filter = Argument("--only", "").Split(',', StringSplitOptions.RemoveEmptyEnt
 Directory.CreateDirectory(output);
 Directory.CreateDirectory(Path.Combine(output, "series"));
 using var http = new HttpStore(Path.Combine(root, ".cache", "http"), Path.Combine(root, ".cache", "raw"));
+if (args.Contains("--trajectories-only"))
+{
+    string[] historicalIds = ["BRA", "FIN", "GRC", "KOR", "POL", "EST"];
+    var historicalCatalog = catalog with
+    {
+        StartYear = 1990,
+        Countries = historicalIds.Select(id => catalog.Countries.FirstOrDefault(country => country.Id == id) ?? new Country(id, id, "", "")).ToArray()
+    };
+    string[] historicalIndicators = ["gdp-ppp", "population", "investment", "manufacturing-value"];
+    var historicalProvider = new Providers(http, historicalCatalog, asOf, output, catalogPath);
+    var historical = new List<Dataset>();
+    foreach (var id in historicalIndicators)
+    {
+        var definition = catalog.Indicators.Single(indicator => indicator.Id == id && indicator.Provider == "worldbank");
+        var dataset = await historicalProvider.Fetch(definition, null, true);
+        if (dataset.Series.Length != historicalIds.Length || dataset.Series.Any(series =>
+                !series.Observations.Any(point => int.TryParse(point.Period, CultureInfo.InvariantCulture, out var year) && year <= 1995 && point.Value is > 0) ||
+                !series.Observations.Any(point => int.TryParse(point.Period, CultureInfo.InvariantCulture, out var year) && year >= 2020 && point.Value is > 0)))
+            throw new InvalidDataException($"Historical {id} lacks a required country or reference period.");
+        historical.Add(dataset);
+    }
+    await WriteAtomic(Path.Combine(output, "trajectories-gdp-ppp.json"), new { schemaVersion = 1, generatedAt = DateTimeOffset.UtcNow.ToString("O"), datasets = historical });
+    Console.WriteLine($"Historical trajectories: {historicalIds.Length} countries; {historical.Sum(dataset => dataset.Series.Sum(series => series.Observations.Count(point => point.Value is > 0)))} observations across {historical.Count} indicators.");
+    return;
+}
 var providers = new Providers(http, catalog, asOf, output, catalogPath);
 var entries = new List<Entry>();
 var revisions = new List<Revision>();

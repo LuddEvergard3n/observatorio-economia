@@ -4,6 +4,8 @@
 
 `.github/workflows/publish.yml` publica a branch `main` via GitHub Actions. A branch `data` guarda os snapshots e revisões mais recentes, sem alterar o histórico do código. Toda publicação restaura dessa branch apenas `manifest.json`, `revisions.json` e `series/`, depois reconcilia o manifesto com o catálogo atual sem chamar as fontes; pacotes estáticos versionados em `public/data`, como o IDMI congelado, continuam vindo da `main`.
 
+O pacote `public/data/trajectories-gdp-ppp.json` é um desses arquivos estáticos. Para atualizar as seis trajetórias com a edição atual do WDI, execute `dotnet run --project collector -- --trajectories-only --output public/data`, revise a cobertura e os valores iniciais, valide o projeto e publique o arquivo revisado em `main`. Essa opção não modifica o manifesto nem as 12 nações do catálogo principal.
+
 O agendamento é `17 * * * *` (UTC). Atualizações de fontes ocorrem no agendamento ou na execução manual com `refresh=true`; um push de código republica os dados preservados, sem uma rodada extra de chamadas. O GitHub pode atrasar ou suspender agendamentos por inatividade. A interface avisa quando o manifesto tem mais de três horas; a data de cada série continua visível. [Limitações oficiais do agendamento](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
 Coleta serial, intervalo mínimo de um segundo por host, até três tentativas para HTTP 429/5xx, respeito ao Retry-After até 30 segundos (acima disso, adiar para outra execução), limite de resposta de 32 MiB. Timeout de cabeçalhos de 60 segundos. Respostas HTML não são interpretadas como dados. Falhas preservam a última série válida, com indicação no manifesto; se nenhuma série estiver pronta, o processo falha.

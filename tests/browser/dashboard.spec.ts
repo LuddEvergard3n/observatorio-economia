@@ -1,5 +1,21 @@
 import { test, expect } from '@playwright/test'
 
+test('shows historical levels, common context and the Finland caveat in both languages', async ({ page }) => {
+  await page.goto('/#trajectories')
+  await expect(page.getByRole('heading', { name: 'Ponto de partida e trajetória posterior' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Níveis publicados · 1990–2025' })).toBeVisible()
+  await expect(page.locator('.trajectories-table').first().locator('tbody tr')).toHaveCount(6)
+  await expect(page.locator('.trajectories-method')).toContainText('A Finlândia já era substancialmente mais rica')
+  await expect(page.locator('#trajectories-data canvas')).toHaveCount(2)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.locator('.trajectories-table').first()).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await page.evaluate(() => localStorage.setItem('observatorio:locale', 'en'))
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Starting level and subsequent path' })).toBeVisible()
+  await expect(page.locator('.trajectories-method')).toContainText('Finland was already substantially richer')
+})
+
 test('loads real snapshots, charts, methodology and CSV without provider requests', async ({ page }) => {
   const errors: string[] = [], external: string[] = []
   page.on('pageerror', error => errors.push(error.message))
