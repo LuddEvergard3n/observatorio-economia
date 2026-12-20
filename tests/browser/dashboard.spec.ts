@@ -133,6 +133,18 @@ test('loads real snapshots, charts, methodology and CSV without provider request
   expect(external).toEqual([])
 })
 
+test('English navigation has no untranslated economic units or source labels', async ({ page }) => {
+  await page.goto('/#overview')
+  await page.locator('select[aria-label]').filter({ has: page.locator('option[value="en"]') }).selectOption('en')
+  const routes = await page.locator('nav a[href^="#"]').evaluateAll(links => links.map(link => link.getAttribute('href')).filter((href): href is string => Boolean(href)))
+  const untranslated = /PIB|Banco Mundial|referência|índice|ao ano|do PIB|R\$[\d.,]+\s*(?:bi|tri)\b/i
+  for (const route of routes) {
+    await page.goto(`/${route}`, { waitUntil: 'networkidle' })
+    if (route === '#stagnation') await page.locator('.stagnation-hero').waitFor()
+    expect(await page.locator('body').innerText(), route).not.toMatch(untranslated)
+  }
+})
+
 test('mobile pages fit the viewport and dark theme persists', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')

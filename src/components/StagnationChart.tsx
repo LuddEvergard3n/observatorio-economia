@@ -9,7 +9,7 @@ import type { StagnationPoint } from '@/lib/stagnation'
 echarts.use([LineChart, GridComponent, TooltipComponent, LegendComponent, AriaComponent, CanvasRenderer])
 
 /** Render observed and mechanical paths without smoothing or hidden interpolation. */
-export function StagnationChart({ points, dark }: { points: StagnationPoint[]; dark: boolean }) {
+export function StagnationChart({ points, dark, english = false }: { points: StagnationPoint[]; dark: boolean; english?: boolean }) {
   const container = useRef<HTMLDivElement>(null)
   const instance = useRef<echarts.EChartsType | null>(null)
   useEffect(() => {
@@ -25,13 +25,13 @@ export function StagnationChart({ points, dark }: { points: StagnationPoint[]; d
     const ink = dark ? '#d8e4df' : '#52645e'
     const grid = dark ? '#2c4038' : '#e1e7e2'
     const series = [
-      { name:'Brasil observado', color:'#17684f', field:'observed' as const, width:4, type:'solid' },
-      { name:'Trajetória mundial', color:'#bd8d32', field:'world' as const, width:3, type:'dashed' },
-      { name:'Mediana dos comparáveis', color:'#5074a5', field:'peers' as const, width:3, type:'dotted' },
+      { name:english?'Observed Brazil':'Brasil observado', color:'#17684f', field:'observed' as const, width:4, type:'solid' },
+      { name:english?'World trajectory':'Trajetória mundial', color:'#bd8d32', field:'world' as const, width:3, type:'dashed' },
+      { name:english?'Peer median':'Mediana dos comparáveis', color:'#5074a5', field:'peers' as const, width:3, type:'dotted' },
     ]
     instance.current.setOption({
       animation:false,
-      aria:{ enabled:true, label:{ description:`PIB por habitante observado e dois contrafactuais mecânicos entre ${points[0].year} e ${points.at(-1)!.year}.` } },
+      aria:{ enabled:true, label:{ description:english?`Observed GDP per capita and two mechanical counterfactuals from ${points[0].year} to ${points.at(-1)!.year}.`:`PIB por habitante observado e dois contrafactuais mecânicos entre ${points[0].year} e ${points.at(-1)!.year}.` } },
       grid:{ left:20, right:30, top:62, bottom:35, containLabel:true },
       legend:{ top:10, left:10, type:'scroll', textStyle:{ color:ink, fontSize:12 }, itemWidth:24, itemHeight:5, itemGap:18 },
       tooltip:{ trigger:'axis', confine:true, backgroundColor:dark ? '#1b3027' : '#fff', borderColor:grid, textStyle:{ color:ink }, valueFormatter:(value:number) => `Int$ ${number(value, 0)}` },
@@ -39,6 +39,6 @@ export function StagnationChart({ points, dark }: { points: StagnationPoint[]; d
       yAxis:{ type:'value', scale:true, axisTick:{ show:false }, axisLine:{ show:false }, splitLine:{ lineStyle:{ color:grid } }, axisLabel:{ color:ink, fontSize:11, formatter:(value:number) => number(value, 0, true) } },
       series:series.map(item => ({ name:item.name, type:'line', showSymbol:false, data:points.map(point => point[item.field]), lineStyle:{ color:item.color, width:item.width, type:item.type }, itemStyle:{ color:item.color }, emphasis:{ focus:'series' } })),
     }, true)
-  }, [points, dark])
-  return <div ref={container} className="stagnation-chart" role="img" aria-label="Trajetória observada do PIB por habitante brasileiro e contrafactuais mundial e de países comparáveis"/>
+  }, [points, dark, english])
+  return <div ref={container} className="stagnation-chart" role="img" aria-label={english?'Observed Brazilian GDP per capita and world and peer counterfactuals':'Trajetória observada do PIB por habitante brasileiro e contrafactuais mundial e de países comparáveis'}/>
 }

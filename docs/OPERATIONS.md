@@ -16,7 +16,7 @@ Não há garantia de que todas as fontes publicarão a cada hora. A coleta centr
 
 Abas abertas verificam o manifesto estático a cada hora e preservam a versão visível se a conexão falhar. Selic, IPCA e dívida bruta mantêm duas casas decimais no panorama; a PTAX mantém quatro.
 
-Na interface em inglês, nomes e unidades do catálogo, nomes de fontes e títulos e resumos dos eventos são localizados na apresentação. Indicadores sem descrição editorial traduzida exibem uma orientação neutra para consultar a metodologia original, sem reinterpretar a definição. O glossário, os grupos de comparação histórica, os painéis de solvência e dívida, o IDMI, as previsões e a página de fontes têm texto próprio em inglês. Os dados canônicos e os arquivos de exportação preservam a nomenclatura original da fonte. A assinatura do logo permanece como marca em português.
+Na interface em inglês, nomes e unidades do catálogo, nomes de fontes e títulos e resumos dos eventos são localizados na apresentação. Indicadores sem descrição editorial traduzida exibem uma orientação neutra para consultar a metodologia original, sem reinterpretar a definição. O glossário, os grupos de comparação histórica, os painéis de solvência e dívida, o IDMI, as previsões, o contrafactual de estagnação, a página de fontes e o painel tributário têm texto próprio em inglês. O inventário tributário em inglês resume nome, ano, governo, tipo, efeito e fonte primária; os campos jurídicos detalhados permanecem nos registros canônicos em português. Os dados canônicos e os arquivos de exportação preservam a nomenclatura original da fonte. A assinatura do logo permanece como marca em português.
 
 ## Verificação
 
