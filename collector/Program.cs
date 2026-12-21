@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text.Json;
 using Observatory;
 
@@ -19,6 +20,37 @@ var filter = Argument("--only", "").Split(',', StringSplitOptions.RemoveEmptyEnt
 Directory.CreateDirectory(output);
 Directory.CreateDirectory(Path.Combine(output, "series"));
 using var http = new HttpStore(Path.Combine(root, ".cache", "http"), Path.Combine(root, ".cache", "raw"));
+if (args.Contains("--works-only"))
+{
+    var index = await WorksInventory.Collect(output);
+    await WriteAtomic(Path.Combine(output, "works-index.json"), index);
+    Console.WriteLine($"Obrasgov {index.SourceDate}: {index.WorkCount} works from {index.SourceProjectCount} registered interventions; {index.InvalidPhysicalRecords} invalid physical percentages hidden.");
+    return;
+}
+if (args.Contains("--education-outcomes-only"))
+{
+    async Task<(byte[] Bytes, string Hash)> Source(string flag, string url)
+    {
+        var path = Argument(flag, "");
+        if (path.Length == 0)
+        {
+            var bytes = Convert.FromBase64String(await http.Get(url, binary: true));
+            return (bytes, http.Evidence([url]).Single().Sha256);
+        }
+        var local = new FileInfo(path);
+        if (!local.Exists || local.Length is < 1 or > 32 * 1024 * 1024) throw new InvalidDataException("Education source file is absent or oversized.");
+        var content = await File.ReadAllBytesAsync(local.FullName);
+        return (content, Convert.ToHexStringLower(SHA256.HashData(content)));
+    }
+    var inep = await Source("--inep-archive", EducationOutcomesReader.InepUrl);
+    var unesco = await Source("--unesco-profile", EducationOutcomesReader.UnescoUrl);
+    if (unesco.Bytes.Length < 4 || System.Text.Encoding.ASCII.GetString(unesco.Bytes, 0, 4) != "%PDF")
+        throw new InvalidDataException("UNESCO source is not a PDF.");
+    var outcomes = EducationOutcomesReader.Read(inep.Bytes, inep.Hash, unesco.Hash);
+    await WriteAtomic(Path.Combine(output, "education-outcomes.json"), outcomes);
+    Console.WriteLine($"Education: {outcomes.Stages.Length} Saeb stages, {outcomes.UpperSecondaryCompletion.Length} completion years.");
+    return;
+}
 if (args.Contains("--debt-profile-only"))
 {
     var archive = Convert.FromBase64String(await http.Get(DebtProfileReader.AnnexUrl, binary: true));

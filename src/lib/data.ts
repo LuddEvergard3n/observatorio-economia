@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { isIdmiProfilePackage, type IdmiProfile } from './idmi'
 import type { HistoricalPackage } from './historicalTrajectories'
 import { validateDebtProfile, type DebtProfile } from './debtProfile'
+import { validateEducationOutcomes, type EducationOutcomes } from './educationOutcomes'
 import type { Dataset, Manifest, StateRegionalDataset } from './types'
 
 const cache = new Map<string, Promise<Dataset>>()
@@ -9,6 +10,7 @@ let idmiProfiles: Promise<IdmiProfile[]> | null = null
 const stateRegions = new Map<string, Promise<StateRegionalDataset>>()
 let historicalTrajectories: { version: string; promise: Promise<HistoricalPackage> } | null = null
 let debtProfile: Promise<DebtProfile> | null = null
+let educationOutcomes: Promise<EducationOutcomes> | null = null
 
 /** Load the published manifest; retries always request the current deployment. */
 export async function getManifest(): Promise<Manifest> {
@@ -51,6 +53,16 @@ export function getDebtProfile(): Promise<DebtProfile> {
       return validateDebtProfile(await response.json() as DebtProfile)
     }).catch(error => { debtProfile = null; throw error })
   return debtProfile
+}
+
+/** Load source-pinned Saeb and completion data for the education module. */
+export function getEducationOutcomes(): Promise<EducationOutcomes> {
+  if (!educationOutcomes) educationOutcomes = fetch(`${import.meta.env.BASE_URL}data/education-outcomes.json`)
+    .then(async response => {
+      if (!response.ok) throw new Error('Os resultados educacionais estão temporariamente indisponíveis.')
+      return validateEducationOutcomes(await response.json() as EducationOutcomes)
+    }).catch(error => { educationOutcomes = null; throw error })
+  return educationOutcomes
 }
 
 /** Load the frozen, versioned 2023 IDMI profile package; it is separate from the hourly collector. */

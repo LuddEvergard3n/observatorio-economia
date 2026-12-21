@@ -9,8 +9,8 @@ Esta fila registra a decisão editorial de dezembro de 2026. A prioridade é cri
 3. Consumo não é solvência — `#solvency` agora alinha varejo, endividamento, comprometimento, inadimplência e juros por mês de referência e compara cada medida com o mesmo mês do ano anterior; renda mediana anual e PIB trimestral permanecem em séries separadas.
 4. Dívida pública por dentro — `#debt-inside` publica o recorte do RMD de outubro de 2026 com indexadores, prazo médio, vencimentos acumulados em 12/24/36 meses, custo do estoque, custo das emissões, detentores da DPMFi e reserva de liquidez. Necessidade bruta de financiamento e identificação individual de credores externos continuam fora do recorte até conciliação de fontes e períodos.
 5. Completar os módulos existentes — Brasil por estado, previsões contra resultados e produtividade, indústria e complexidade. A interface agora exibe a cobertura publicada/pendente dos seletores e separa casos de previsão encerrados dos ainda pendentes.
-6. Educação que mede aprendizagem — primeira entrega em `#education`, com escolaridade média/esperada e uma matriz explícita das lacunas de aprendizagem, conclusão, abandono, gasto por aluno e retorno econômico.
-7. Obras e execução pública — primeira entrega em `#works`, com contexto macro de investimento e esquema auditável para o futuro inventário federal de projetos.
+6. Educação que mede aprendizagem — `#education` reúne escolaridade média/esperada, notas Saeb de matemática e português em três etapas e conclusão do ensino médio da UNESCO UIS. Abandono, gasto por aluno e retorno econômico continuam pendentes.
+7. Obras e execução pública — `#works` reúne contexto macro e o inventário de registros classificados como obra no Obrasgov, com situação, prazo, investimento previsto e execução registrada. Contratos e auditorias externas ainda não foram conciliados por projeto.
 
 ## Pendências preservadas
 

@@ -1,5 +1,18 @@
 import { test, expect } from '@playwright/test'
 
+test('shows sourced learning, completion and registered works without filling missing values', async ({ page }) => {
+  await page.goto('/#education')
+  await expect(page.getByRole('heading', { name:'Aprendizagem e conclusão' })).toBeVisible()
+  await expect(page.locator('.education-outcomes tbody').first().locator('tr')).toHaveCount(3)
+  await expect(page.locator('.education-outcomes')).toContainText('Conclusão do ensino médio, 2023: 73,7%')
+  await page.goto('/#works')
+  await expect(page.getByRole('heading', { name:'Inventário federal de obras' })).toBeVisible()
+  await expect(page.locator('.works-inventory tbody tr').first()).toBeVisible()
+  await expect(page.locator('.works-inventory')).toContainText('Obrasgov')
+  await page.setViewportSize({ width:390, height:844 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+})
+
 test('shows audited federal debt composition, maturities, cost and holders', async ({ page }) => {
   await page.goto('/#debt-inside')
   await expect(page.getByRole('heading', { name:'Composição, vencimentos e condições de financiamento' })).toBeVisible()
