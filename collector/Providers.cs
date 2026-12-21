@@ -10,6 +10,7 @@ public sealed class Providers(HttpStore http, Catalog catalog, DateOnly asOf, st
     private const string UndpUrl = "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv";
     private const string FederalDebtUrl = "https://www.tesourotransparente.gov.br/ckan/dataset/0998f610-bc25-4ce3-b32c-a873447500c2/resource/b6280ed3-ef7e-4569-954a-bded97c2c8a1/download/estoquedpf.csv";
     private const string IcsdUrl = "https://infrastructuregovern.imf.org/content/dam/PIMA/Knowledge-Hub/dataset/IMFInvestmentandCapitalStockDataset2021.xlsx";
+    private const string RailAnnexBase = "https://www.gov.br/antt/pt-br/assuntos/ferrovias/anuario-do-setor-ferroviario/arquivos-tabelas-excel/";
     private readonly HashSet<string> countries = catalog.Countries.Select(c => c.Id).ToHashSet();
 
     /// <summary>Fetch one series definition. A failed response never replaces the prior snapshot.</summary>
@@ -22,6 +23,39 @@ public sealed class Providers(HttpStore http, Catalog catalog, DateOnly asOf, st
         var series = new List<Series>();
         switch (definition.Provider)
         {
+            case "antt-rail":
+            {
+                string[] operators = ["efc", "efpo", "efvm", "fca", "fnstn", "ftc", "ftl", "mrs", "rmc", "rmn", "rmo", "rmp", "rms"];
+                var inputs = new List<RailFuelInput>();
+                foreach (var name in operators)
+                {
+                    var url = $"{RailAnnexBase}{name}-2025.xlsx/@@download/file";
+                    urls.Add(url);
+                    using var book = new Workbook(Convert.FromBase64String(await http.Get(url, binary: true)));
+                    var production = book.Rows("xl/worksheets/sheet2.xml");
+                    var fuel = book.Rows("xl/worksheets/sheet22.xml");
+                    if (production.Length < 4 || fuel.Length < 4 ||
+                        !production[0].GetValueOrDefault("B", "").Contains("2.1.2") ||
+                        !fuel[0].GetValueOrDefault("B", "").Contains("2.4.6") ||
+                        !fuel[2].GetValueOrDefault("D", "").Contains("TKU"))
+                        throw new InvalidDataException($"ANTT workbook schema changed: {name}.");
+                    var fuelByYear = fuel.Skip(3).Where(row => int.TryParse(row.GetValueOrDefault("B"), out _))
+                        .ToDictionary(row => int.Parse(row["B"], CultureInfo.InvariantCulture), row => DataRules.ParseNumber(row.GetValueOrDefault("D")));
+                    foreach (var row in production.Skip(3).Where(row => int.TryParse(row.GetValueOrDefault("B"), out _)))
+                    {
+                        var year = int.Parse(row["B"], CultureInfo.InvariantCulture);
+                        var tku = DataRules.ParseNumber(row.GetValueOrDefault("C"));
+                        if (year > asOf.Year || tku is not > 0) continue;
+                        inputs.Add(new RailFuelInput(year, name, tku.Value, fuelByYear.GetValueOrDefault(year)));
+                    }
+                }
+                var observations = RailFuelEfficiency.Aggregate(inputs)
+                    .Select(point => new Observation(point.Year.ToString(CultureInfo.InvariantCulture), point.LitersPerThousandTku, definition.StatusDefault)).ToArray();
+                if (observations.Length == 0) throw new InvalidDataException("ANTT annexes contain no complete national year.");
+                series.Add(new Series("BRA", observations));
+                note = "ANTT, Anuário Ferroviário 2025, tabelas 2.1.2 e 2.4.6 das 13 concessionárias. Média de L por mil TKU ponderada pelo TKU anual de cada concessionária. Apenas transporte ferroviário de cargas e tração a combustível; não representa passageiros ou eficiência energética em MJ/t.km. Ano omitido se houver concessionária com TKU positivo e intensidade ausente ou acima de 100 L/mil TKU (anomalias EFPO em 2006–2008 e 2020 na edição).";
+                break;
+            }
             case "local":
             {
                 var selector = definition.Code.Split('#', 2);

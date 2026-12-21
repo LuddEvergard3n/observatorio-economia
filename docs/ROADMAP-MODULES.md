@@ -14,7 +14,7 @@ Esta fila registra a decisão editorial de dezembro de 2026. A prioridade é cri
 
 ## Pendências preservadas
 
-Abertura/fechamento de empresas industriais continua pendente no módulo de produtividade. As cinco pendências técnicas do catálogo também permanecem: rodovias pavimentadas, Fraser, eficiência ferroviária, eficiência portuária e resíduos gerenciados de forma controlada.
+Abertura/fechamento de empresas industriais continua pendente no módulo de produtividade. A intensidade de combustível ferroviário de cargas foi integrada com a unidade original da ANTT; não cobre passageiros nem todas as trações. Rodovias pavimentadas entram apenas como recorte histórico do WDI arquivado, sem valor brasileiro após 2000. Permanecem Fraser, eficiência portuária e resíduos gerenciados de forma controlada.
 
 ## Critério editorial
 

@@ -21,6 +21,11 @@ Check(productionCatalog.Indicators.Any(i => i.Id == "gdp-ppp-world" && i.Provide
 Check(productionCatalog.Indicators.Any(i => i.Id == "ppp-conversion-brazil" && i.Code == "PA.NUS.PPP"), "Catalog PPP conversion factor");
 Check(productionCatalog.Indicators.Count(i => i.Id.StartsWith("trade-") || i.Id.StartsWith("exports-") || i.Id == "terms-of-trade") == 7, "Catalog trade and commodities module");
 Check(productionCatalog.Indicators.Count(i => new[] { "productivity-hour", "total-factor-productivity", "capital-stock", "investment-private", "investment-public", "capacity-utilization", "manufacturing-value", "capital-goods-production", "rd-expenditure", "patent-applications", "high-tech-exports", "manufactured-exports", "economic-complexity", "industrial-business-dynamics" }.Contains(i.Id)) == 14, "Catalog productivity and industry module");
+Check(productionCatalog.Indicators.Any(i => i.Id == "rail-efficiency" && i.Provider == "antt-rail" && i.Unit == "L / mil TKU"), "Catalog ANTT freight fuel intensity");
+Check(productionCatalog.Indicators.Any(i => i.Id == "roads-paved" && i.Provider == "local" && i.Code == "wdi-roads-paved-2012.json#roads-paved"), "Catalog archived WDI road coverage");
+var rail = RailFuelEfficiency.Aggregate([new(2024, "A", 100, 2), new(2024, "B", 300, 4), new(2025, "A", 100, null)]);
+Check(rail.Length == 1 && rail[0].Year == 2024 && Math.Abs(rail[0].LitersPerThousandTku - 3.5) < 1e-8, "Weight rail fuel intensity and omit incomplete years");
+Check(RailFuelEfficiency.Aggregate([new(2020, "A", 100, 3), new(2020, "B", 10, 1315)]).Length == 0, "Omit anomalous rail source year");
 Check(DataRules.ParseNumber("12,5") == 12.5, "Decimal comma");
 Check(DataRules.ParseNumber("...") is null, "Missing marker");
 Reject(() => DataRules.ParseNumber("NaN"), "Reject non-finite values");

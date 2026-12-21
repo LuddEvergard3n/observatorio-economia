@@ -40,3 +40,14 @@ it('published snapshot summaries match valid, unique, traceable observations', (
   }
   expect(count).toBe(manifest.observationCount)
 })
+
+it('keeps archived paved roads historical and excludes anomalous rail fuel years', () => {
+  const roads = JSON.parse(readFileSync('public/data/series/roads-paved.json', 'utf8')) as Dataset
+  const rail = JSON.parse(readFileSync('public/data/series/rail-efficiency.json', 'utf8')) as Dataset
+  const brazilRoads = roads.series.find(series => series.country === 'BRA')?.observations ?? []
+  const brazilRail = rail.series.find(series => series.country === 'BRA')?.observations ?? []
+  expect(brazilRoads[0]?.period).toBe('1990')
+  expect(brazilRoads.at(-1)?.period).toBe('2000')
+  expect(brazilRail.some(point => point.period === '2006' || point.period === '2020')).toBe(false)
+  expect(brazilRail.at(-1)?.period).toBe('2025')
+})

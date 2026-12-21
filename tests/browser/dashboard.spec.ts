@@ -73,6 +73,17 @@ test('shows historical levels, common context and the Finland caveat in both lan
   await expect(page.locator('.trajectories-method')).toContainText('Finland was already substantially richer')
 })
 
+test('shows archived paved roads and measured rail freight fuel intensity', async ({ page }) => {
+  await page.goto('/#indicator/roads-paved?from=1990&to=2000')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Rodovias pavimentadas')
+  await expect(page.locator('.chart-reading-list')).toContainText('Brasil')
+  await expect(page.getByText(/arquivo dez\/2012/).first()).toBeVisible()
+  await page.goto('/#indicator/rail-efficiency?from=2009&to=2025')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Consumo de combustível ferroviário de cargas')
+  await expect(page.locator('.chart-reading-list')).toContainText('Brasil')
+  await expect(page.getByText(/L \/ mil TKU/).first()).toBeVisible()
+})
+
 test('loads real snapshots, charts, methodology and CSV without provider requests', async ({ page }) => {
   const errors: string[] = [], external: string[] = []
   page.on('pageerror', error => errors.push(error.message))

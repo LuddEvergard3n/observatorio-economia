@@ -143,7 +143,7 @@ Valores em dólares internacionais constantes de 2021 são convertidos para reai
 
 Leia [fontes e cobertura](docs/DATA-SOURCES.md), [glossário econômico](docs/GLOSSARY.md), [fila de módulos](docs/ROADMAP-MODULES.md), [mudanças metodológicas e contexto político](docs/METHODOLOGY-CHANGES.md), [metodologia IDMI](docs/IDMI.md) e [operação](docs/OPERATIONS.md).
 
-O catálogo inclui integrações pendentes, identificadas no painel. Isso não equivale a cobertura completa de todas as métricas desde 1988. O resultado primário internacional usa o Fiscal Monitor do FMI e distingue a projeção do ano corrente; alguns componentes de infraestrutura ainda precisam de integração ou validação adicional. Dados Fraser não são redistribuídos nesta versão.
+O catálogo inclui integrações pendentes, identificadas no painel. Isso não equivale a cobertura completa de todas as métricas desde 1988. O resultado primário internacional usa o Fiscal Monitor do FMI e distingue a projeção do ano corrente. A intensidade de combustível ferroviário de cargas usa os anexos do Anuário Ferroviário 2025 da ANTT: L por mil TKU ponderados pelo TKU das concessionárias ativas, nos anos válidos de 2009–2019 e 2021–2025, sem passageiros ou outras trações. Rodovias pavimentadas usam a edição WDI arquivada de dezembro de 2012; para o Brasil, a cobertura termina em 2000. Os demais componentes de infraestrutura ainda precisam de integração ou validação adicional. Dados Fraser não são redistribuídos nesta versão.
 
 Banco Mundial e FMI podem harmonizar estatísticas nacionais; não são automaticamente medições independentes do IBGE. O IGP-M da FGV é uma fonte distinta, mas mede outra cesta. Uma mudança documentada de método não demonstra, por si, manipulação política.
 
