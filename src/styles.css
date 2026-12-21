@@ -145,6 +145,7 @@ input[type=checkbox] { accent-color:var(--primary); }
 .world-panel>.small-note { font-size:8px; padding:8px 23px; margin:0; }
 .panel-link { display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); margin-top:auto; padding:13px 23px; font-size:10px; color:var(--primary); font-weight:500; }
 .bottom-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:20px; margin-top:22px; }
+.overview-context-only { grid-template-columns:1fr; }
 .context-panel>p { padding:0 23px; font-size:11px; color:var(--muted); max-width:650px; }
 .context-list { padding:12px 23px 18px; }
 .context-list>a { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); color:var(--muted); }

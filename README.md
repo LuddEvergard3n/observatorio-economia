@@ -22,7 +22,7 @@ O intervalo de consulta é 1988–2026, respeitando a cobertura de cada fonte. N
 - Menu de acessibilidade com texto ampliado, alto contraste e redução de movimento. As preferências ficam somente no navegador; gráficos também diferenciam séries por traço e mantêm tabela de dados para leitura assistiva.
 - Histórico de leis e mudanças metodológicas com documentos primários. Anotações não estabelecem causalidade.
 - Módulo `#states` com mapa coroplético, ranking, histórico, pares por proximidade de valor e recorte fiscal para as 27 UFs. Cada célula conserva seu período; indicadores estaduais ainda não validados aparecem na matriz de cobertura, sem aproximações.
-- IDMI autoral em seção separada: perfis congelados da edição experimental de 2023, com nove dimensões indexadas, variantes monetárias, lacunas explícitas e o relatório metodológico de referência publicado no próprio site. Nenhuma nota geral é publicada sem evidência completa.
+- IDMI autoral preservado no código, nos perfis congelados de 2023 e na documentação; sua navegação, chamadas e rota estão ocultas na interface pública por decisão editorial. Nenhuma nota geral é publicada sem evidência completa.
 - Coletor C# com preservação do último conjunto válido, hashes de respostas e registro de revisões.
 
 ## Requisitos e comandos

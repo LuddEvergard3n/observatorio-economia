@@ -1,5 +1,18 @@
 import { test, expect } from '@playwright/test'
 
+test('keeps IDMI out of the interface and blocks the direct route', async ({ page }) => {
+  await page.goto('/#overview')
+  await expect(page.locator('.sidebar a[href="#idmi"]')).toHaveCount(0)
+  await expect(page.locator('.idmi-teaser')).toHaveCount(0)
+  await expect(page.locator('footer a[href="#idmi"]')).toHaveCount(0)
+  await page.goto('/#sources')
+  await expect(page.locator('a[href="#idmi"]')).toHaveCount(0)
+  await expect(page.getByText(/IDMI 2023/)).toHaveCount(0)
+  await page.goto('/#idmi')
+  await expect(page.locator('.idmi-top')).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Página não encontrada')
+})
+
 test('shows sourced learning, completion and registered works without filling missing values', async ({ page }) => {
   await page.goto('/#education')
   await expect(page.getByRole('heading', { name:'Aprendizagem e conclusão' })).toBeVisible()
@@ -108,12 +121,6 @@ test('loads real snapshots, charts, methodology and CSV without provider request
   await page.goto('/#indicator/primary-imf?from=2024&to=2026')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Resultado primário · FMI')
   await expect(page.locator('.chart-reading-list').getByText('2026 · estimativa da fonte', { exact: true }).first()).toBeVisible()
-  await page.goto('/#idmi')
-  await expect(page.getByText('Nota geral não publicada', { exact: true })).toBeVisible()
-  await expect(page.getByText('IDMI9 2023 · experimental', { exact: true })).toBeVisible()
-  await expect(page.getByText('Eletricidade e acesso ferroviário', { exact: true })).toBeVisible()
-  await page.getByText('Metodologia e limites de publicação', { exact: true }).click()
-  await expect(page.getByRole('link', { name: /Abrir relatório de referência IDMI 2023/ })).toHaveAttribute('href', /docs\/IDMI-2023-Relatorio-Executivo-e-Metodologico\.pdf$/)
   await page.goto('/#history')
   await expect(page.getByText('EC 40', { exact: false }).first()).toBeVisible()
   await expect(page.getByText('Dívida/PIB · 82,9% observado no BCB e 97,8% projetado pelo FMI', { exact: true })).toBeVisible()
@@ -213,7 +220,7 @@ test('mobile pages fit the viewport and dark theme persists', async ({ page }) =
   await expect(page.locator('.sidebar')).toBeHidden()
   await page.reload()
   await expect(page.locator('html')).toHaveClass(/dark/)
-  for (const route of ['overview', 'compare', 'governments', 'trade', 'productivity', 'quality', 'states', 'idmi', 'sources', 'history', 'forecasts', 'risk', 'stagnation', 'taxes', 'labor']) {
+  for (const route of ['overview', 'compare', 'governments', 'trade', 'productivity', 'quality', 'states', 'sources', 'history', 'forecasts', 'risk', 'stagnation', 'taxes', 'labor']) {
     await page.goto('/#' + route)
     await expect(page.locator('h1')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), route).toBe(true)
