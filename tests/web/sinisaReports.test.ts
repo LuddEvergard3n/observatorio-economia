@@ -24,6 +24,6 @@ it('publishes the report years and keeps distinct SINISA denominators', () => {
     expect(data.series[0].observations.map(point => point.period)).toEqual(id === 'sewage-network' ? ['2023', '2024', '2025'] : ['2024', '2025'])
     expect(data.provenance.length).toBeGreaterThanOrEqual(2)
   }
-  expect(catalog.indicators.find(indicator => indicator.id === 'waste-controlled')?.provider).toBe('pending')
+  expect(catalog.indicators.some(indicator => indicator.id === 'waste-controlled')).toBe(false)
   expect(catalog.indicators.find(indicator => indicator.id === 'sewage-network-treatment')?.code).toContain('sinisa-esgoto-2023.json')
 })

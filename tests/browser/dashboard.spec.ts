@@ -1,6 +1,15 @@
 import { test, expect } from '@playwright/test'
 
 test('shows CPPI by Brazilian port without a national score', async ({ page }) => {
+  await page.goto('/#infrastructure')
+  const portCard = page.locator('.indicator-card').filter({ hasText: 'Eficiência portuária · CPPI' })
+  await expect(portCard.locator('.indicator-reading strong')).toHaveText('15')
+  await expect(portCard.locator('.indicator-reading span')).toHaveText('portos no anexo')
+  await expect(portCard).not.toContainText('Não disponível')
+  await expect(page.getByText('Resíduos gerenciados de forma controlada')).toHaveCount(0)
+  await expect(page.getByText('Disposição final inadequada de resíduos')).toBeVisible()
+  await portCard.click()
+  await expect(page).toHaveURL(/#ports$/)
   await page.goto('/#ports')
   await expect(page.getByRole('heading', { name: 'Eficiência portuária no Brasil' })).toBeVisible()
   await expect(page.locator('.ports-panel tbody tr')).toHaveCount(15)
