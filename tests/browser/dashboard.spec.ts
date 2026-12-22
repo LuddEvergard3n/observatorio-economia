@@ -8,6 +8,7 @@ test('shows the sourced Fraser reference without claiming a historical series', 
   await card.click()
   await expect(page.getByRole('heading', { level: 1, name: 'Liberdade econômica · Fraser' })).toBeVisible()
   await expect(page.locator('.series-panel')).toContainText('série histórica completa permanece na fonte original')
+  await expect(page.locator('.series-panel .chart-canvas')).toHaveCount(0)
   await expect(page.locator('.series-panel a[href="https://www.efotw.org/countries/brazil/"]').first()).toBeVisible()
 })
 
