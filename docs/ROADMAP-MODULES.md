@@ -14,7 +14,7 @@ Esta fila registra a decisão editorial de dezembro de 2026. A prioridade é cri
 
 ## Pendências preservadas
 
-Abertura/fechamento de empresas industriais continua pendente no módulo de produtividade. A intensidade de combustível ferroviário de cargas foi integrada com a unidade original da ANTT; não cobre passageiros nem todas as trações. Rodovias pavimentadas entram apenas como recorte histórico do WDI arquivado, sem valor brasileiro após 2000. A eficiência portuária agora tem apresentação por porto no CPPI 2020–2025; o escore nacional permanece pendente por falta de regra oficial de agregação. Permanecem Fraser e resíduos gerenciados de forma controlada.
+Abertura/fechamento de empresas industriais continua pendente no módulo de produtividade. A intensidade de combustível ferroviário de cargas foi integrada com a unidade original da ANTT; não cobre passageiros nem todas as trações. Rodovias pavimentadas entram apenas como recorte histórico do WDI arquivado, sem valor brasileiro após 2000. A eficiência portuária tem apresentação por porto no CPPI 2020–2025; o escore nacional permanece pendente. Os relatórios SINISA 2025–2026 acrescentam água, esgoto, coleta e disposição inadequada de resíduos, drenagem e impacto hidrológico ao módulo de qualidade. Permanecem Fraser e resíduos gerenciados de forma controlada, cujo conceito não é fornecido pelo IRS3002.
 
 ## Critério editorial
 

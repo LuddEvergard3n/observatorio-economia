@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026/relatorio_agua_2026_final.pdf",
+  "sourceSha256": "c9ee96b01f6748975746bd3b095f9ecf811483183cec7238a5ef40183da5e18b",
+  "sourceNote": "SINISA 2025 (referência 2024) e SINISA 2026 (referência 2025), relatórios de Abastecimento de Água. Valores nacionais publicados com uma casa decimal: IAG0001, população total efetivamente atendida por rede, e IAG2013, perdas totais de água na distribuição. Não equivalem a água potável gerenciada com segurança. Mudanças de cobertura e de participantes entre edições podem afetar a comparação.",
+  "sources": [
+    { "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/008_RELATORIO_SINISA_ABASTECIMENTO_AGUA_2025_defeso.pdf", "sha256": "b3a812a4a62425c13ffb1adfaa947e845246dc7b2823dc68072fe9b3aa28366b" },
+    { "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026/relatorio_agua_2026_final.pdf", "sha256": "c9ee96b01f6748975746bd3b095f9ecf811483183cec7238a5ef40183da5e18b" }
+  ],
+  "metrics": {
+    "network": [{ "country": "BRA", "observations": [{ "period": "2024", "value": 84.1, "status": "published" }, { "period": "2025", "value": 84.5, "status": "published" }] }],
+    "distribution-losses": [{ "country": "BRA", "observations": [{ "period": "2024", "value": 39.5, "status": "published" }, { "period": "2025", "value": 40.0, "status": "published" }] }]
+  }
+}

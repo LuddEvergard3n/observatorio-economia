@@ -2,7 +2,7 @@
 
 ## GitHub Pages e atualização
 
-`.github/workflows/publish.yml` publica a branch `main` via GitHub Actions. A branch `data` guarda os snapshots e revisões mais recentes, sem alterar o histórico do código. Toda publicação restaura dessa branch apenas `manifest.json`, `revisions.json` e `series/`, depois reconcilia o manifesto com o catálogo atual sem chamar as fontes; pacotes estáticos versionados em `public/data`, como o IDMI congelado, continuam vindo da `main`.
+`.github/workflows/publish.yml` publica a branch `main` via GitHub Actions. A branch `data` guarda os snapshots e revisões mais recentes, sem alterar o histórico do código. Toda publicação restaura dessa branch apenas `manifest.json`, `revisions.json` e `series/`, reconstrói as séries locais SINISA 2024–2025 a partir das fontes revisadas no catálogo e reconcilia o manifesto sem consultar outras fontes; pacotes estáticos versionados em `public/data`, como o IDMI congelado, continuam vindo da `main`.
 
 O pacote `public/data/trajectories-gdp-ppp.json` é um desses arquivos estáticos. Para atualizar as seis trajetórias com a edição atual do WDI, execute `dotnet run --project collector -- --trajectories-only --output public/data`, revise a cobertura e os valores iniciais, valide o projeto e publique o arquivo revisado em `main`. Essa opção não modifica o manifesto nem as 12 nações do catálogo principal.
 

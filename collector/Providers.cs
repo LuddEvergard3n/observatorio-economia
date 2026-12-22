@@ -73,7 +73,10 @@ public sealed class Providers(HttpStore http, Catalog catalog, DateOnly asOf, st
                     throw new InvalidDataException("Local source metric is unavailable.");
                 series.AddRange(localSeries);
                 note = local.SourceNote;
-                provenance = [new Provenance(local.SourceUrl, local.SourceSha256.ToLowerInvariant(), null, null)];
+                provenance = local.Sources ?? [new Provenance(local.SourceUrl, local.SourceSha256.ToLowerInvariant(), null, null)];
+                if (provenance.Length == 0 || provenance.Any(source => !source.Url.StartsWith("https://", StringComparison.Ordinal) ||
+                    source.Sha256.Length != 64 || !source.Sha256.All(Uri.IsHexDigit)))
+                    throw new InvalidDataException("Invalid local source provenance.");
                 break;
             }
             case "waste":

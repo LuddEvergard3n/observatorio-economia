@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026/relatorio_rsu_2026_final.pdf",
+  "sourceSha256": "6e1fe8eb8a1f46907687322a932508f3e83bfcc7e7f4f4dc74ef8cc30c98780f",
+  "sourceNote": "SINISA 2025 (referência 2024) e SINISA 2026 (referência 2025), relatórios de Limpeza Urbana e Manejo de Resíduos Sólidos. IRS0001: parcela da população total coberta pela coleta domiciliar. IRS3002: parcela da massa de resíduos urbanos coletada e não recuperada enviada a lixões e aterros controlados, segundo os municípios da amostra. Não equivale a resíduos gerenciados de forma controlada sobre a massa gerada. Valores publicados com uma casa decimal; composição da amostra pode mudar entre edições.",
+  "sources": [
+    { "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/010_RELATORIO_SINISA_RESIDUOS_SOLIDOS_2025_defeso.pdf", "sha256": "6d95c633aeb8586993ab33fc61fc8420fd8265a51541906b08235d3ad8d1b900" },
+    { "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026/relatorio_rsu_2026_final.pdf", "sha256": "6e1fe8eb8a1f46907687322a932508f3e83bfcc7e7f4f4dc74ef8cc30c98780f" }
+  ],
+  "metrics": {
+    "collection": [{ "country": "BRA", "observations": [{ "period": "2024", "value": 92.6, "status": "published" }, { "period": "2025", "value": 93.6, "status": "published" }] }],
+    "inadequate-disposal": [{ "country": "BRA", "observations": [{ "period": "2024", "value": 23.2, "status": "published" }, { "period": "2025", "value": 17.3, "status": "published" }] }]
+  }
+}

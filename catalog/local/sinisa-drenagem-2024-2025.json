@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026/relatorio_dren_2026_final.pdf",
+  "sourceSha256": "dad32a009e83f6eacee3f9db0bac8f179336cf18df0ecb30c1993d468c8aa9ea",
+  "sourceNote": "SINISA 2025 (referência 2024) e SINISA 2026 (referência 2025), relatórios de Drenagem e Manejo de Águas Pluviais Urbanas. IAP0002: parcela de vias urbanas com redes subterrâneas de águas pluviais; não cobre toda a infraestrutura de drenagem. IGR0002: população urbana afetada por eventos hidrológicos no ano; a incidência depende também de chuva e da notificação. Valores publicados com uma ou duas casas decimais; cobertura municipal pode variar.",
+  "sources": [
+    { "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/011_RELATORIO_SINISA_AGUAS_PLUVIAIS_2025_defeso.pdf", "sha256": "a143e6eda857961a2a301a5845476fbf924de2597bdedd1e8a82d5516e0d6dab" },
+    { "url": "https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026/relatorio_dren_2026_final.pdf", "sha256": "dad32a009e83f6eacee3f9db0bac8f179336cf18df0ecb30c1993d468c8aa9ea" }
+  ],
+  "metrics": {
+    "underground-network": [{ "country": "BRA", "observations": [{ "period": "2024", "value": 32.7, "status": "published" }, { "period": "2025", "value": 31.2, "status": "published" }] }],
+    "hydrological-impact": [{ "country": "BRA", "observations": [{ "period": "2024", "value": 0.55, "status": "published" }, { "period": "2025", "value": 0.32, "status": "published" }] }]
+  }
+}

@@ -100,7 +100,7 @@ As séries internacionais usam ILOSTAT, Penn World Table 11.0, WDI e Atlas of Ec
 
 ### Comércio, governos, infraestrutura e bolso do cidadão
 
-As rotas `#trade`, `#governments` e `#quality` reúnem, respectivamente, comércio exterior e composição das exportações; estatísticas anuais agrupadas pelo presidente em exercício em 31 de dezembro; e qualidade efetivamente entregue pela infraestrutura. O comparador de governos é descritivo: exibe cobertura e transições, sem atribuir causalidade exclusiva ao chefe do Executivo.
+As rotas `#trade`, `#governments` e `#quality` reúnem, respectivamente, comércio exterior e composição das exportações; estatísticas anuais agrupadas pelo presidente em exercício em 31 de dezembro; e qualidade efetivamente entregue pela infraestrutura. `#quality` inclui os indicadores SINISA de água, esgoto, resíduos e drenagem para 2024–2025, publicados em relatórios das edições 2025 e 2026. O comparador de governos é descritivo: exibe cobertura e transições, sem atribuir causalidade exclusiva ao chefe do Executivo.
 
 A rota `#taxes` também compara renda domiciliar real média e mediana, endividamento e comprometimento de renda. A seção “bolso em valores concretos” converte despesas per capita observadas na POF 2017–2018 em horas ao salário mínimo de 2018, pela convenção de 220 horas mensais. Ela mantém o período visível e não apresenta esses valores históricos como preços atuais. Itens não isolados pela divulgação — como água, gás, combustível e plano de saúde — ficam marcados como componentes de agregados, sem valores inventados.
 
