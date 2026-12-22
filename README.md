@@ -96,7 +96,7 @@ Não há diretório `include/`: este projeto não possui cabeçalhos C/C++.
 
 A rota `#productivity` reúne produtividade por hora e por trabalhador, produtividade total dos fatores, estoque de capital, investimento público e privado, capacidade industrial, transformação, bens de capital, pesquisa, patentes, pauta tecnológica e complexidade econômica. O painel separa produção obtida por eficiência daquela associada à ampliação de trabalho e capital; a leitura é descritiva e não atribui causalidade a uma única política.
 
-As séries internacionais usam ILOSTAT, Penn World Table 11.0, WDI e Atlas of Economic Complexity; capacidade instalada e bens de capital usam BCB/CNI e PIM-PF/SIDRA. Estoque de capital é apresentado como índice por país com 2021 = 100, e não como valor monetário comparável. Aberturas e fechamentos de empresas industriais permanecem pendentes até haver uma série nacional histórica com setor e eventos comparáveis; o painel não usa o saldo total de empresas como substituto.
+As séries internacionais usam ILOSTAT, Penn World Table 11.0, WDI e Atlas of Economic Complexity; capacidade instalada e bens de capital usam BCB/CNI e PIM-PF/SIDRA. Estoque de capital é apresentado como índice por país com 2021 = 100, e não como valor monetário comparável. A demografia da indústria de transformação usa a tabela 9924 do IBGE: nascimentos de empresas empregadoras em 2015–2022 e mortes em 2015–2020, com lacunas posteriores. Em cartões separados, os boletins do Mapa de Empresas mostram aberturas e baixas de CNPJs de todos os setores, inclusive MEI, por mês de janeiro a agosto de 2026. As duas definições não são somadas ou comparadas como se fossem iguais.
 
 ### Comércio, governos, infraestrutura e bolso do cidadão
 

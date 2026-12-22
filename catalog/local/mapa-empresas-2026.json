@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas/boletins",
+  "sourceSha256": "d12267b0aec388f21376818eee2162500f9e112b528dec66a6edf4181e7802bf",
+  "sourceNote": "Mapa de Empresas, boletins do 1º e 2º quadrimestres de 2026, gráficos 'Fluxo mensal de empresas', páginas 8 e 9. Total nacional de todos os setores, inclusive MEI; aberturas e fechamentos cadastrais, não nascimentos e mortes estatísticos do IBGE. A base CNPJ pode ser revisada. O hash principal é do boletim do 1º quadrimestre; o do 2º quadrimestre está em sources.",
+  "sources": [
+    { "url": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas/boletins", "sha256": "d12267b0aec388f21376818eee2162500f9e112b528dec66a6edf4181e7802bf", "eTag": null, "lastModified": null },
+    { "url": "https://www.gov.br/empresas-e-negocios/pt-br/mapa-de-empresas/boletins", "sha256": "91fea0d18284e82822dc02c0db911ec02f4cec2275cc70eab17f80e6eff6738c", "eTag": null, "lastModified": null }
+  ],
+  "metrics": {
+    "openings": [{ "country": "BRA", "observations": [
+      { "period": "2026-01", "value": 553658, "status": "published" },
+      { "period": "2026-02", "value": 504077, "status": "published" },
+      { "period": "2026-03", "value": 536882, "status": "published" },
+      { "period": "2026-04", "value": 471666, "status": "published" },
+      { "period": "2026-05", "value": 471667, "status": "published" },
+      { "period": "2026-06", "value": 459684, "status": "published" },
+      { "period": "2026-07", "value": 496434, "status": "published" },
+      { "period": "2026-08", "value": 492910, "status": "published" }
+    ] }],
+    "closures": [{ "country": "BRA", "observations": [
+      { "period": "2026-01", "value": 318471, "status": "published" },
+      { "period": "2026-02", "value": 266514, "status": "published" },
+      { "period": "2026-03", "value": 287221, "status": "published" },
+      { "period": "2026-04", "value": 254871, "status": "published" },
+      { "period": "2026-05", "value": 282521, "status": "published" },
+      { "period": "2026-06", "value": 254675, "status": "published" },
+      { "period": "2026-07", "value": 262888, "status": "published" },
+      { "period": "2026-08", "value": 263445, "status": "published" }
+    ] }]
+  }
+}

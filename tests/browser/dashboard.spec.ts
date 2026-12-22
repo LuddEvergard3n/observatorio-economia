@@ -1,5 +1,18 @@
 import { test, expect } from '@playwright/test'
 
+test('keeps industrial employer demography separate from all-sector CNPJ events', async ({ page }) => {
+  await page.goto('/#productivity')
+  for (const name of ['Nascimentos de empresas empregadoras industriais', 'Mortes de empresas empregadoras industriais', 'Empresas abertas no Brasil', 'Empresas fechadas no Brasil']) {
+    await expect(page.locator('.module-picker').getByRole('button', { name: new RegExp(name) })).toBeVisible()
+  }
+  await page.locator('.module-picker').getByRole('button', { name: /Mortes de empresas empregadoras industriais/ }).click()
+  await expect(page.locator('.series-panel')).toContainText('2020')
+  await expect(page.locator('.series-panel')).toContainText('dois anos seguintes')
+  await page.locator('.module-picker').getByRole('button', { name: /Empresas abertas no Brasil/ }).click()
+  await expect(page.locator('.series-panel')).toContainText('ago. de 2026')
+  await expect(page.locator('.series-panel')).toContainText('todos os setores')
+})
+
 test('shows the sourced Fraser reference without claiming a historical series', async ({ page }) => {
   await page.goto('/#development')
   const card = page.locator('.indicator-card').filter({ hasText: 'Liberdade econômica · Fraser' })
