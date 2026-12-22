@@ -20,6 +20,29 @@ var filter = Argument("--only", "").Split(',', StringSplitOptions.RemoveEmptyEnt
 Directory.CreateDirectory(output);
 Directory.CreateDirectory(Path.Combine(output, "series"));
 using var http = new HttpStore(Path.Combine(root, ".cache", "http"), Path.Combine(root, ".cache", "raw"));
+if (args.Contains("--historical-early-only"))
+{
+    var file = new FileInfo(Argument("--maddison-workbook", Path.Combine(root, ".cache", "maddison2023_web.xlsx")));
+    if (!file.Exists || file.Length is < 1 or > 16_000_000) throw new InvalidDataException("Maddison workbook is absent or oversized.");
+    var source = await File.ReadAllBytesAsync(file.FullName);
+    var hash = Convert.ToHexStringLower(SHA256.HashData(source));
+    var early = EarlyTrajectoriesReader.Read(source, hash);
+    await WriteAtomic(Path.Combine(output, "trajectories-before-1990.json"), early);
+    Console.WriteLine($"Maddison: {early.Countries.Length} countries; {early.Countries.Sum(country => country.Points.Length)} historical estimates.");
+    return;
+}
+if (args.Contains("--education-inputs-only"))
+{
+    var dropout = await File.ReadAllBytesAsync(Argument("--dropout-archive", Path.Combine(root, ".cache", "inep-rendimento-2025.zip")));
+    var spending = await File.ReadAllBytesAsync(Argument("--spending-archive", Path.Combine(root, ".cache", "inep-gasto-aluno.zip")));
+    if (dropout.Length is < 1 or > 16_000_000 || spending.Length is < 1 or > 16_000_000)
+        throw new InvalidDataException("Inep archive is absent or oversized.");
+    var inputs = EducationInputsReader.Read(dropout, Convert.ToHexStringLower(SHA256.HashData(dropout)),
+        spending, Convert.ToHexStringLower(SHA256.HashData(spending)));
+    await WriteAtomic(Path.Combine(output, "education-inputs.json"), inputs);
+    Console.WriteLine($"Education inputs: {inputs.DropoutYear} dropout and {inputs.Spending.Length} spending years.");
+    return;
+}
 if (args.Contains("--works-only"))
 {
     var index = await WorksInventory.Collect(output);

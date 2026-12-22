@@ -5,6 +5,7 @@ import { getEducationOutcomes } from '@/lib/data'
 import { number } from '@/lib/format'
 import { useTranslation } from '@/lib/i18n'
 import type { EducationOutcomes } from '@/lib/educationOutcomes'
+import { validateEducationInputs, type EducationInputs } from '@/lib/educationInputs'
 import type { Manifest } from '@/lib/types'
 
 const ids = ['schooling-mean', 'schooling-expected']
@@ -16,16 +17,26 @@ export function EducationPage({ manifest, dark }: { manifest: Manifest; dark: bo
   const entries = ids.flatMap(id => manifest.indicators.filter(entry => entry.definition.id === id))
   const brazil = manifest.countries.filter(country => country.id === 'BRA')
   const [outcomes, setOutcomes] = useState<EducationOutcomes | null>(null)
+  const [inputs, setInputs] = useState<EducationInputs | null>(null)
+  const [inputsError, setInputsError] = useState('')
   const [error, setError] = useState('')
   useEffect(() => {
     let active = true
     getEducationOutcomes().then(value => { if (active) setOutcomes(value) }).catch(reason => { if (active) setError(String(reason.message)) })
     return () => { active = false }
   }, [])
+  useEffect(() => {
+    let active = true
+    fetch(`${import.meta.env.BASE_URL}data/education-inputs.json`).then(async response => {
+      if (!response.ok) throw new Error('Os dados de abandono e gasto estão indisponíveis.')
+      return validateEducationInputs(await response.json() as EducationInputs)
+    }).then(value => { if (active) setInputs(value) }).catch(reason => { if (active) setInputsError(String(reason.message)) })
+    return () => { active = false }
+  }, [])
   const stageNames = english ? ['Early primary', 'Late primary', 'Upper secondary'] : ['Anos iniciais', 'Anos finais', 'Ensino médio']
   const coverage = english
-    ? [['Learning', 'Saeb mathematics and Portuguese', 'ready'], ['Completion', 'Upper secondary completion rate', 'ready'], ['Dropout', 'Not published in this module', 'pending'], ['Spending per student', 'Not published in this module', 'pending'], ['Economic return', 'Not published in this module', 'pending'], ['Years of schooling', 'Published', 'ready']] as const
-    : [['Aprendizagem', 'Saeb matemática e português', 'ready'], ['Conclusão', 'Taxa de conclusão do ensino médio', 'ready'], ['Abandono', 'Não publicado neste módulo', 'pending'], ['Gasto por aluno', 'Não publicado neste módulo', 'pending'], ['Retorno econômico', 'Não publicado neste módulo', 'pending'], ['Anos de estudo', 'Publicado', 'ready']] as const
+    ? [['Learning', 'Saeb mathematics and Portuguese', 'ready'], ['Completion', 'Upper secondary completion rate', 'ready'], ['Dropout', 'Inep, 2025', 'ready'], ['Spending per student', 'Inep, 2000–2021', 'ready'], ['Economic return', 'Not published in this module', 'pending'], ['Years of schooling', 'Published', 'ready']] as const
+    : [['Aprendizagem', 'Saeb matemática e português', 'ready'], ['Conclusão', 'Taxa de conclusão do ensino médio', 'ready'], ['Abandono', 'Inep, 2025', 'ready'], ['Gasto por aluno', 'Inep, 2000–2021', 'ready'], ['Retorno econômico', 'Não publicado neste módulo', 'pending'], ['Anos de estudo', 'Publicado', 'ready']] as const
   return <>
     <div className="page-intro"><div><div className="eyebrow">{english ? 'EDUCATION AND HUMAN CAPITAL' : 'EDUCAÇÃO E CAPITAL HUMANO'}</div><h1>{english ? 'Education that measures learning' : 'Educação que mede aprendizagem'}</h1><p>{english ? 'School attendance is an input. Learning, completion and the economic return of skills are different outcomes and must not be collapsed into one score.' : 'Frequência escolar é um insumo. Aprendizagem, conclusão e retorno econômico das habilidades são resultados diferentes e não devem ser reduzidos a uma única nota.'}</p></div><BookOpen size={22}/></div>
     <div className="notice"><Info size={17}/><p><strong>{english ? 'Years of schooling are not a learning test.' : 'Anos de estudo não são um teste de aprendizagem.'}</strong> {english ? 'The published series measure duration of education; they do not establish whether students learned the expected content.' : 'As séries publicadas medem duração da escolaridade; elas não demonstram se os estudantes aprenderam o conteúdo esperado.'}</p></div>
@@ -39,7 +50,10 @@ export function EducationPage({ manifest, dark }: { manifest: Manifest; dark: bo
         <p className="small-note">{english ? 'Sources:' : 'Fontes:'} <a href={outcomes.inepUrl} target="_blank" rel="noreferrer">Inep · Ideb/Saeb 2025</a> · <a href={outcomes.unescoUrl} target="_blank" rel="noreferrer">UNESCO UIS · ODS 4</a>.</p><details className="education-hashes"><summary>{english ? 'Source file hashes' : 'Hashes dos arquivos originais'}</summary><p>SHA-256 Inep: <code>{outcomes.inepSha256}</code><br/>SHA-256 UNESCO UIS: <code>{outcomes.unescoSha256}</code></p></details>
       </>}
     </section>
+    <section className="panel prose-content education-inputs" aria-labelledby="education-inputs-title"><h2 id="education-inputs-title">{english ? 'Dropout and spending per student' : 'Abandono e gasto por aluno'}</h2><p>{english ? 'Inep dropout is the share of students who stopped attending after the school census reference date. Direct public spending per public student is adjusted to 2021 reais by IPCA; it is a separate series ending in 2021. The two reference years must not be read as a same-year cost and outcome.' : 'A taxa de abandono do Inep mede a parcela de estudantes que deixou de frequentar após a data de referência do Censo Escolar. O investimento público direto por aluno da rede pública é corrigido pelo IPCA para reais de 2021; essa série termina em 2021. Os dois anos de referência não formam um par de custo e resultado do mesmo ano.'}</p>
+      {inputsError ? <p role="alert">{inputsError}</p> : !inputs ? <p role="status">{english ? 'Loading Inep data…' : 'Carregando dados do Inep…'}</p> : <><div className="table-scroll"><table className="data-table"><caption>{english ? 'Brazil · all school networks · dropout in 2025' : 'Brasil · todas as redes · abandono em 2025'}</caption><thead><tr><th>{english ? 'Stage' : 'Etapa'}</th><th>{english ? 'Dropout' : 'Abandono'}</th><th>{english ? 'Direct public spending per public student · 2021 R$' : 'Investimento público direto por aluno da rede pública · R$ de 2021'}</th></tr></thead><tbody>{([['earlyPrimaryDropout','earlyPrimary'],['latePrimaryDropout','latePrimary'],['upperSecondaryDropout','upperSecondary']] as const).map(([rate, spending], index) => <tr key={rate}><th>{stageNames[index]}</th><td>{number(inputs[rate],1)}%</td><td>R$ {number(inputs.spending.at(-1)![spending],0)}</td></tr>)}</tbody></table></div><details><summary>{english ? 'View spending series, 2000–2021' : 'Ver série de gasto por aluno, 2000–2021'}</summary><div className="table-scroll"><table className="data-table"><thead><tr><th>{english ? 'Year' : 'Ano'}</th><th>{english ? 'Basic education' : 'Educação básica'}</th><th>{stageNames[0]}</th><th>{stageNames[1]}</th><th>{stageNames[2]}</th></tr></thead><tbody>{inputs.spending.map(point => <tr key={point.year}><th>{point.year}</th>{([point.basic,point.earlyPrimary,point.latePrimary,point.upperSecondary]).map((amount,index) => <td key={index}>R$ {number(amount,0)}</td>)}</tr>)}</tbody></table></div></details><p className="small-note">{english ? 'Sources:' : 'Fontes:'} <a href={inputs.dropoutUrl} target="_blank" rel="noreferrer">Inep · {english ? 'school flow 2025' : 'rendimento 2025'}</a> · <a href={inputs.spendingUrl} target="_blank" rel="noreferrer">Inep · {english ? 'real spending per student' : 'investimento real por estudante'}</a>.</p><details className="education-hashes"><summary>{english ? 'Source file hashes' : 'Hashes dos arquivos originais'}</summary><p>SHA-256 Inep: <code>{inputs.dropoutSha256}</code><br/>SHA-256 Inep: <code>{inputs.spendingSha256}</code></p></details></>}
+    </section>
     <section className="household-section" aria-labelledby="education-series-title"><div className="section-title"><span>{english ? 'PUBLISHED SERIES' : 'SÉRIES PUBLICADAS'}</span><h2 id="education-series-title">{english ? 'Duration of education in the country' : 'Duração da escolaridade no país'}</h2><p>{english ? 'Open each series to inspect its period, source, definition and limitations.' : 'Abra cada série para conferir período, fonte, definição e limitações.'}</p></div>{entries.map(entry => <SeriesPanel key={entry.definition.id} entry={entry} countries={brazil} from={1990} to={2026} version={manifest.generatedAt} dark={dark}/>)}</section>
-    <section className="panel prose-content education-method"><h2>{english ? 'Remaining measurement gaps' : 'Lacunas de medição restantes'}</h2><p>{english ? 'Saeb and completion cover different populations and years. Dropout, spending per student and economic return still require separately defined, auditable series.' : 'Saeb e conclusão cobrem populações e anos diferentes. Abandono, gasto por aluno e retorno econômico ainda exigem séries próprias, com definição e fonte auditáveis.'}</p></section>
+    <section className="panel prose-content education-method"><h2>{english ? 'Remaining measurement gaps' : 'Lacunas de medição restantes'}</h2><p>{english ? 'Saeb, completion, dropout and spending cover different populations and years. This module does not estimate the economic return of schooling or a causal effect of spending on test results.' : 'Saeb, conclusão, abandono e gasto abrangem populações e anos diferentes. Este módulo não estima retorno econômico da escolaridade nem efeito causal do gasto sobre as notas.'}</p></section>
   </>
 }

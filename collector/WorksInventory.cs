@@ -7,11 +7,12 @@ using System.Text.Json;
 
 namespace Observatory;
 
+public sealed record WorkContract(long Id, string Number, string? Supplier, string? Signed, double? GlobalValue, string? TransparencyUrl);
 public sealed record WorkRecord(string Id, string Name, string State, string Status, string Agency,
     string? PlannedStart, string? PlannedEnd, double? PlannedInvestment, int PhysicalRecords,
-    double? PhysicalPercent, int CommitmentRecords, double? Committed, double? Paid);
+    double? PhysicalPercent, int CommitmentRecords, double? Committed, double? Paid, WorkContract[] Contracts);
 public sealed record WorksIndex(int SchemaVersion, string SourceDate, string GeneratedAt, string SourceUrl,
-    int SourceProjectCount, int WorkCount, int InvalidPhysicalRecords, Dictionary<string, int> States);
+    int SourceProjectCount, int WorkCount, int InvalidPhysicalRecords, int ContractCount, int InvalidContractValues, Dictionary<string, int> States);
 
 public static class WorksInventory
 {
@@ -38,7 +39,7 @@ public static class WorksInventory
             var id = Text(item, "id_projeto_investimento");
             if (id.Length is < 3 or > 80 || !works.TryAdd(id, new WorkRecord(id, Text(item, "desc_nome"), MaybeText(item, "uf_principal") ?? "NI",
                 Text(item, "situacao"), Text(item, "organizacao_resp"), MaybeText(item, "dt_inicial_prevista"),
-                MaybeText(item, "dt_final_prevista"), Investment(item), 0, null, 0, null, null)))
+                MaybeText(item, "dt_final_prevista"), Investment(item), 0, null, 0, null, null, [])))
                 throw new InvalidDataException("Obrasgov work ID is absent or duplicated.");
         }, "&natureza_intervencao=Obra");
         var physical = new ConcurrentDictionary<string, (int Count, double? Percent)>();
@@ -63,13 +64,34 @@ public static class WorksInventory
                 (_, prior) => (prior.Count + 1, prior.Committed + (committed ?? 0), prior.Paid + (paid ?? 0),
                     prior.HasCommitted || committed.HasValue, prior.HasPaid || paid.HasValue));
         });
+        var contracts = new ConcurrentBag<(string Project, WorkContract Contract)>();
+        var invalidContractValues = 0;
+        await Pages(client, cache, "contrato", item =>
+        {
+            var id = Text(item, "id_projeto_investimento");
+            if (!works.ContainsKey(id)) return;
+            var contractId = item.TryGetProperty("id_contrato", out var key) && key.ValueKind == JsonValueKind.Number ? key.GetInt64() : 0;
+            var value = Number(item, "valor_global_contrato");
+            var url = MaybeText(item, "link_transparencia");
+            if (contractId <= 0 || (url is not null && !Uri.TryCreate(url, UriKind.Absolute, out _)))
+                throw new InvalidDataException("Obrasgov contract has invalid identity, value or URL.");
+            if (url is not null && !url.StartsWith("https://", StringComparison.Ordinal))
+                throw new InvalidDataException("Obrasgov contract URL is not HTTPS.");
+            if (value is < 0) { Interlocked.Increment(ref invalidContractValues); value = null; }
+            contracts.Add((id, new WorkContract(contractId, Text(item, "numero_contrato"), MaybeText(item, "fornecedor_contrato"),
+                MaybeText(item, "data_assinatura_contrato"), value, url)));
+        });
+        var contractsByProject = contracts.GroupBy(item => item.Project).ToDictionary(group => group.Key,
+            group => group.Select(item => item.Contract).OrderBy(item => item.Id).ToArray());
+        if (contractsByProject.Values.Any(group => group.Select(item => item.Id).Distinct().Count() != group.Length))
+            throw new InvalidDataException("Obrasgov contract ID is duplicated within a project.");
         var updated = works.Values.Select(work =>
         {
             physical.TryGetValue(work.Id, out var progress);
             money.TryGetValue(work.Id, out var finance);
             return work with { PhysicalRecords = progress.Count, PhysicalPercent = progress.Count == 1 ? progress.Percent : null,
                 CommitmentRecords = finance.Count, Committed = finance.HasCommitted ? finance.Committed : null,
-                Paid = finance.HasPaid ? finance.Paid : null };
+                Paid = finance.HasPaid ? finance.Paid : null, Contracts = contractsByProject.GetValueOrDefault(work.Id) ?? [] };
         }).ToArray();
         if (updated.Length < 100_000 || updated.Any(work => work.State.Length != 2))
             throw new InvalidDataException("Obrasgov works inventory is incomplete or has invalid states.");
@@ -89,7 +111,7 @@ public static class WorksInventory
             await File.WriteAllTextAsync(temp, JsonSerializer.Serialize(rows, options));
             File.Move(temp, path, true);
         }
-        return new WorksIndex(1, sourceDate, DateTimeOffset.UtcNow.ToString("O"), Api + "/docs", sourceProjects, updated.Length, invalidPhysical, states);
+        return new WorksIndex(2, sourceDate, DateTimeOffset.UtcNow.ToString("O"), Api + "/docs", sourceProjects, updated.Length, invalidPhysical, contracts.Count, invalidContractValues, states);
     }
 
     private static async Task<int> Pages(HttpClient client, string cache, string endpoint, Action<JsonElement> accept, string filter = "")

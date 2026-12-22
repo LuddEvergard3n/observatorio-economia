@@ -12,10 +12,10 @@ O intervalo de consulta é 1988–2026, respeitando a cobertura de cada fonte. N
 
 - Panorama com PIB, IPCA, Selic, desemprego, dólar PTAX e dívida bruta, incluindo uma síntese móvel dos 20 últimos anos completos do crescimento real brasileiro, calculada da própria série anual.
 - Catálogo por área, pesquisa, comparações entre 12 países e filtros compartilháveis por URL.
-- `#trajectories` compara Brasil, Finlândia, Grécia, Coreia do Sul, Polônia e Estônia desde 1990 em pacote WDI separado do catálogo principal. Mostra níveis e crescimento do PIB por habitante em PPC, além de população, investimento e transformação no primeiro ano comum das quatro medidas. A comparação é descritiva e deixa explícita a renda inicial mais alta da Finlândia.
+- `#trajectories` compara Brasil, Finlândia, Grécia, Coreia do Sul, Polônia e Estônia. Estimativas do Maddison Project 2023 mostram a história anterior a 1990; a série WDI desde 1990 fica em painel separado, com base monetária distinta. A comparação é descritiva.
 - `#solvency` alinha cinco medidas mensais de gasto e pressão financeira no mesmo mês, com diferença ante o mesmo mês do ano anterior. Renda mediana anual e PIB trimestral continuam em seus períodos próprios; o painel não gera uma nota de solvência.
-- `#debt-inside` reúne as séries fiscais e um recorte auditável do Relatório Mensal da Dívida de outubro de 2026: indexação, vencimentos da DPF em 12/24/36 meses, prazo, custos, detentores da DPMFi e reserva de liquidez. O recorte mantém sua própria data e não transforma vencimentos em necessidade bruta de financiamento.
-- `#education` apresenta notas nacionais de matemática e língua portuguesa no Saeb (2005–2025) e a série de conclusão do ensino médio da UNESCO UIS (2013–2023), com fonte, período e população separados. `#works` mostra os registros classificados como obra no Obrasgov, por UF, com situação, prazo, investimento previsto e execução física e financeira quando informados; não representa todas as obras do país.
+- `#debt-inside` reúne séries fiscais, o Relatório Mensal da Dívida de outubro de 2026 e a necessidade bruta de financiamento do governo geral (% do PIB) da avaliação do FMI de julho de 2026, com projeções identificadas. Vencimentos da DPF, reserva de liquidez e necessidade bruta têm conceitos diferentes.
+- `#education` apresenta Saeb (2005–2025), conclusão UNESCO UIS (2013–2023), abandono escolar nacional (2025) e investimento público direto real por aluno da rede pública (2000–2021), com fontes, períodos e populações separados. `#works` mostra obras do Obrasgov por UF, com execução e contratos vinculados por ID quando informados; auditorias externas ainda não estão conciliadas por projeto. O cadastro não representa todas as obras do país.
 - Gráficos Apache ECharts com leitura rápida do último dado, eixos ampliados e eventos históricos aplicáveis em cartões ligados à linha do tempo. Tabela acessível, exportações CSV/JSON/PNG e temas claro/escuro.
 - Interface, nomes editoriais e descrições dos indicadores em português, inglês, espanhol, alemão, francês, russo, chinês simplificado, japonês, coreano e polonês. A preferência fica apenas no navegador; nomes oficiais de instituições, documentos, URLs e trechos de evidência preservam o idioma publicado.
 - Linguagem editorial direta: títulos informativos e instruções objetivas acompanham faixas de indicadores e divisórias; cartões e ícones ficam restritos a agrupamento, navegação ou ação.
@@ -47,12 +47,16 @@ dotnet run --project collector -- --full
 dotnet run --project collector -- --as-of 2026-10-26 --output .cache/snapshot
 dotnet run --project collector -- --skip-regions
 dotnet run --project collector -- --trajectories-only --output public/data
+dotnet run --project collector -- --historical-early-only --maddison-workbook .cache/maddison2023_web.xlsx --output public/data
 dotnet run --project collector -- --debt-profile-only --output public/data
 dotnet run --project collector -- --education-outcomes-only --inep-archive .cache/ideb-2025.zip --unesco-profile .cache/uis-brazil.pdf --output public/data
+dotnet run --project collector -- --education-inputs-only --dropout-archive .cache/inep-rendimento-2025.zip --spending-archive .cache/inep-gasto-aluno.zip --output public/data
 dotnet run --project collector -- --works-only --output public/data
 ```
 
 `--as-of` limita os períodos de referência; **não reconstrói o que a instituição sabia naquela data**. As fontes consultadas são suas versões atuais. `--only` mantém as outras séries do último manifesto. Para cálculos derivados, coletar primeiro suas entradas ou partir de um snapshot válido.
+
+Os pacotes de história anterior a 1990 e insumos educacionais usam arquivos originais baixados das fontes indicadas em `docs/DATA-SOURCES.md`, com SHA-256 registrado no JSON. A tabela de necessidade bruta do FMI foi transcrita da edição de julho de 2026 e fixada ao SHA-256 do XML original; uma edição nova exige revisão da transcrição e dos anos projetados.
 
 A coleta regional consulta nove tabelas oficiais e publica `public/data/regions/states.json`. A malha GeoJSON do IBGE é atualizada em `--full`; execuções comuns reutilizam a geometria já validada. `--skip-regions` serve apenas para diagnóstico do catálogo nacional e não deve ser usado na publicação completa.
 

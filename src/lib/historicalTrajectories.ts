@@ -3,6 +3,23 @@ import type { Dataset, Observation } from './types'
 export const historicalCountryIds = ['BRA', 'FIN', 'GRC', 'KOR', 'POL', 'EST'] as const
 
 export interface HistoricalPackage { schemaVersion: number; generatedAt: string; datasets: Dataset[] }
+export interface EarlyTrajectories { schemaVersion: number; sourceUrl: string; sourceSha256: string; generatedAt: string; countries: { id: string; points: { year: number; value: number }[] }[] }
+
+/** Keep Maddison estimates in their own series and reject an incomplete or altered package. */
+export function earlyDataset(value: EarlyTrajectories): Dataset {
+  if (value.schemaVersion !== 1 || value.sourceUrl !== 'https://doi.org/10.34894/INZBF2' ||
+      !/^[a-f0-9]{64}$/.test(value.sourceSha256) || value.countries?.length !== historicalCountryIds.length ||
+      historicalCountryIds.some(id => value.countries.filter(country => country.id === id).length !== 1) ||
+      value.countries.some(country => country.points.length < 10 || country.points.some((point, index) =>
+        !Number.isInteger(point.year) || point.year < 1900 || point.year > 1989 ||
+        !Number.isFinite(point.value) || point.value <= 0 || (index > 0 && point.year <= country.points[index - 1].year))))
+    throw new Error('A série Maddison anterior a 1990 está incompleta.')
+  return { schemaVersion:1, id:'maddison-gdppc', retrievedAt:value.generatedAt,
+    sourceNote:'Maddison Project Database 2023; historical estimates of GDP per capita in 2011 international dollars.',
+    provenance:[{ url:value.sourceUrl, sha256:value.sourceSha256, eTag:null, lastModified:null }],
+    series:value.countries.map(country => ({ country:country.id, observations:country.points.map(point =>
+      ({ period:String(point.year), value:point.value, status:'estimated' })) })) }
+}
 
 export interface HistoricalRow {
   country: string

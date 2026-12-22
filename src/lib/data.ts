@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { isIdmiProfilePackage, type IdmiProfile } from './idmi'
-import type { HistoricalPackage } from './historicalTrajectories'
+import type { HistoricalPackage, EarlyTrajectories } from './historicalTrajectories'
 import { validateDebtProfile, type DebtProfile } from './debtProfile'
 import { validateEducationOutcomes, type EducationOutcomes } from './educationOutcomes'
 import type { Dataset, Manifest, StateRegionalDataset } from './types'
@@ -9,6 +9,7 @@ const cache = new Map<string, Promise<Dataset>>()
 let idmiProfiles: Promise<IdmiProfile[]> | null = null
 const stateRegions = new Map<string, Promise<StateRegionalDataset>>()
 let historicalTrajectories: { version: string; promise: Promise<HistoricalPackage> } | null = null
+let earlyTrajectories: Promise<EarlyTrajectories> | null = null
 let debtProfile: Promise<DebtProfile> | null = null
 let educationOutcomes: Promise<EducationOutcomes> | null = null
 
@@ -43,6 +44,16 @@ export function getHistoricalTrajectories(version: string): Promise<HistoricalPa
       return await response.json() as HistoricalPackage
     }).catch(error => { historicalTrajectories = null; throw error }) }
   return historicalTrajectories.promise
+}
+
+/** Load the separate Maddison snapshot for years before the WDI comparison. */
+export function getEarlyTrajectories(): Promise<EarlyTrajectories> {
+  if (!earlyTrajectories) earlyTrajectories = fetch(`${import.meta.env.BASE_URL}data/trajectories-before-1990.json`)
+    .then(async response => {
+      if (!response.ok) throw new Error('A série histórica anterior a 1990 está indisponível.')
+      return await response.json() as EarlyTrajectories
+    }).catch(error => { earlyTrajectories = null; throw error })
+  return earlyTrajectories
 }
 
 /** Load the pinned Treasury annex without mixing its reference month with current series. */

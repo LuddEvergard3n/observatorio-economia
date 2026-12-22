@@ -5,12 +5,12 @@ Esta fila registra a decisão editorial de dezembro de 2026. A prioridade é cri
 ## Ordem de implementação
 
 1. Glossário econômico e avisos de interpretação — primeira entrega em `#glossary`.
-2. Trajetórias de desenvolvimento — comparador histórico publicado em `#trajectories`: Brasil, Finlândia, Grécia, Coreia do Sul, Polônia e Estônia, com PIB por habitante em PPC, índice de crescimento e contexto de população, investimento e transformação. História anterior a 1990 e explicações causais exigem fontes e análises adicionais.
+2. Trajetórias de desenvolvimento — `#trajectories` agora acrescenta estimativas anuais do Maddison Project 2023 antes de 1990, separadas da série WDI em PPC de 2021. Não emendar numericamente bases de 2011 e 2021 nem inferir causalidade das trajetórias.
 3. Consumo não é solvência — `#solvency` agora alinha varejo, endividamento, comprometimento, inadimplência e juros por mês de referência e compara cada medida com o mesmo mês do ano anterior; renda mediana anual e PIB trimestral permanecem em séries separadas.
-4. Dívida pública por dentro — `#debt-inside` publica o recorte do RMD de outubro de 2026 com indexadores, prazo médio, vencimentos acumulados em 12/24/36 meses, custo do estoque, custo das emissões, detentores da DPMFi e reserva de liquidez. Necessidade bruta de financiamento e identificação individual de credores externos continuam fora do recorte até conciliação de fontes e períodos.
+4. Dívida pública por dentro — `#debt-inside` publica o RMD de outubro de 2026 e, em painel separado, a necessidade bruta de financiamento do governo geral estimada pelo FMI em julho de 2026 (% do PIB). Os anos 2026–2031 são projeções. A identificação individual de credores externos permanece pendente.
 5. Completar os módulos existentes — Brasil por estado, previsões contra resultados e produtividade, indústria e complexidade. A interface agora exibe a cobertura publicada/pendente dos seletores e separa casos de previsão encerrados dos ainda pendentes.
-6. Educação que mede aprendizagem — `#education` reúne escolaridade média/esperada, notas Saeb de matemática e português em três etapas e conclusão do ensino médio da UNESCO UIS. Abandono, gasto por aluno e retorno econômico continuam pendentes.
-7. Obras e execução pública — `#works` reúne contexto macro e o inventário de registros classificados como obra no Obrasgov, com situação, prazo, investimento previsto e execução registrada. Contratos e auditorias externas ainda não foram conciliados por projeto.
+6. Educação que mede aprendizagem — `#education` reúne escolaridade, notas Saeb, conclusão UNESCO UIS, abandono nacional em 2025 e investimento público direto real por aluno da rede pública em 2000–2021, com períodos e universos separados. Retorno econômico continua pendente.
+7. Obras e execução pública — `#works` reúne o inventário Obrasgov e contratos vinculados pelo ID oficial do projeto. Auditorias externas ainda não têm vínculo verificável por ID; o painel marca “não conciliada”, sem afirmar ausência de fiscalização.
 
 ## Pendências preservadas
 

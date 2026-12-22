@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { calculateHistoricalTrajectories, type HistoricalPackage } from '../../src/lib/historicalTrajectories'
+import { calculateHistoricalTrajectories, earlyDataset, type EarlyTrajectories, type HistoricalPackage } from '../../src/lib/historicalTrajectories'
 
 const snapshot = JSON.parse(readFileSync('public/data/trajectories-gdp-ppp.json', 'utf8')) as HistoricalPackage
+const early = JSON.parse(readFileSync('public/data/trajectories-before-1990.json', 'utf8')) as EarlyTrajectories
 
 describe('historical country comparisons', () => {
   it('uses one common year and preserves the published starting income gap', () => {
@@ -24,5 +25,13 @@ describe('historical country comparisons', () => {
     finland.observations.find(point => point.period === '2000')!.value = null
     const result = calculateHistoricalTrajectories({ ...snapshot, datasets })
     expect(result.indexed.series.find(series => series.country === 'FIN')!.observations.find(point => point.period === '2000')!.value).toBeNull()
+  })
+
+  it('keeps pre-1990 estimates separate and does not invent Estonia in 1950', () => {
+    const data = earlyDataset(early)
+    expect(data.series.find(series => series.country === 'EST')!.observations.some(point => point.period === '1950')).toBe(false)
+    expect(data.series.find(series => series.country === 'FIN')!.observations.find(point => point.period === '1950')!.value!)
+      .toBeGreaterThan(data.series.find(series => series.country === 'BRA')!.observations.find(point => point.period === '1950')!.value!)
+    expect(() => earlyDataset({ ...early, sourceSha256: '' })).toThrow()
   })
 })
