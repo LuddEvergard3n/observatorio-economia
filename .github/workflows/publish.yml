@@ -44,7 +44,7 @@ jobs:
             git archive origin/data public/data/manifest.json public/data/revisions.json public/data/series | tar -x
           fi
       - name: Rebuild reviewed SINISA local series
-        run: dotnet run --project collector -- --only water-network-sinisa,water-distribution-losses,sewage-network,sewage-treated-collected,waste-collection-sinisa,waste-inadequate-disposal,storm-underground-network,storm-hydrological-impact --skip-regions
+        run: dotnet run --project collector -- --only fraser,water-network-sinisa,water-distribution-losses,sewage-network,sewage-treated-collected,waste-collection-sinisa,waste-inadequate-disposal,storm-underground-network,storm-hydrological-impact --skip-regions
       - name: Reconcile restored data with current catalog
         run: dotnet run --project collector -- --manifest-only
       - uses: actions/cache@v5

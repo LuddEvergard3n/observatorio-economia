@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.efotw.org/countries/brazil/",
+  "sourceSha256": "43098b2498d70eb1326f79866cb1e0b2089f6dbac297e51e25b126e5390eacff",
+  "sourceNote": "Referência factual do EFW 2026 para o Brasil em 2024, conferida com o perfil oficial, o CSV do Brasil e a planilha EFW_2026_For_Researchers.xlsx (aba EFW Ratings, linha 89). Pontuação 6,64/10; posição 85 de 165; 3º quartil. O hash identifica a planilha recebida, que não é redistribuída. Para série histórica e outros países, consultar o Fraser Institute diretamente.",
+  "metrics": {
+    "overall-score": [{ "country": "BRA", "observations": [{ "period": "2024", "value": 6.64, "status": "published" }] }]
+  }
+}

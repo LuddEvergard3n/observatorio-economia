@@ -440,6 +440,7 @@ export function localizedIndicator(locale: Locale, id: string, value: string, fi
 }
 
 const englishIndicatorDescriptions: Record<string, string> = {
+  'fraser':'The Fraser Institute’s 2024 score for Brazil. The full historical series remains at the original source.',
   'water-network-sinisa':'Share of the total population connected to a public water supply network.',
   'water-distribution-losses':'Share of water produced that is lost in the distribution system.',
   'sewage-treated-collected':'Treated sewage volume as a share of sewage collected; it does not cover uncollected sewage.',

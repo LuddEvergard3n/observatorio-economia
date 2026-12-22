@@ -1,5 +1,16 @@
 import { test, expect } from '@playwright/test'
 
+test('shows the sourced Fraser reference without claiming a historical series', async ({ page }) => {
+  await page.goto('/#development')
+  const card = page.locator('.indicator-card').filter({ hasText: 'Liberdade econômica · Fraser' })
+  await expect(card.locator('.indicator-reading strong')).toHaveText('6,64')
+  await expect(card).toContainText('2024')
+  await card.click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Liberdade econômica · Fraser' })).toBeVisible()
+  await expect(page.locator('.series-panel')).toContainText('série histórica completa permanece na fonte original')
+  await expect(page.locator('.series-panel a[href="https://www.efotw.org/countries/brazil/"]').first()).toBeVisible()
+})
+
 test('shows CPPI by Brazilian port without a national score', async ({ page }) => {
   await page.goto('/#infrastructure')
   const portCard = page.locator('.indicator-card').filter({ hasText: 'Eficiência portuária · CPPI' })
