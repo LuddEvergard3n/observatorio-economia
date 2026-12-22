@@ -8,7 +8,7 @@ namespace Observatory;
 public sealed class Providers(HttpStore http, Catalog catalog, DateOnly asOf, string output, string catalogPath)
 {
     private const string UndpUrl = "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv";
-    private const string FederalDebtUrl = "https://www.tesourotransparente.gov.br/ckan/dataset/0998f610-bc25-4ce3-b32c-a873447500c2/resource/b6280ed3-ef7e-4569-954a-bded97c2c8a1/download/estoquedpf.csv";
+    private const string FederalDebtUrl = "https://www.tesourotransparente.gov.br/ckan/dataset/0998f610-bc25-4ce3-b32c-a873447500c2/resource/1be815eb-cde3-4e35-a985-cd8042856b5f/download/estoquedpf.csv";
     private const string IcsdUrl = "https://infrastructuregovern.imf.org/content/dam/PIMA/Knowledge-Hub/dataset/IMFInvestmentandCapitalStockDataset2021.xlsx";
     private const string RailAnnexBase = "https://www.gov.br/antt/pt-br/assuntos/ferrovias/anuario-do-setor-ferroviario/arquivos-tabelas-excel/";
     private readonly HashSet<string> countries = catalog.Countries.Select(c => c.Id).ToHashSet();

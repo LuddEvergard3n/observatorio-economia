@@ -16,6 +16,8 @@ Esta fila registra a decisão editorial de dezembro de 2026. A prioridade é cri
 
 Abertura/fechamento de empresas industriais continua pendente no módulo de produtividade. A intensidade de combustível ferroviário de cargas foi integrada com a unidade original da ANTT; não cobre passageiros nem todas as trações. Rodovias pavimentadas entram apenas como recorte histórico do WDI arquivado, sem valor brasileiro após 2000. O cartão de eficiência portuária abre os 15 portos brasileiros do CPPI 2020–2025; o escore nacional permanece pendente e não é exibido. Os relatórios SINISA 2025–2026 acrescentam água, esgoto, coleta e disposição inadequada de resíduos, drenagem e impacto hidrológico ao módulo de qualidade. O antigo cartão de resíduos gerenciados de forma controlada foi retirado do catálogo, pois o IRS3002 não fornece esse conceito. Fraser agora tem a referência brasileira de 2024 (EFW 2026); a série completa continua na fonte original por causa das condições de compartilhamento.
 
+Na auditoria de dezembro de 2026, a atualização de DEC e FEC da ANEEL ficou bloqueada: o recurso mudou de API de linhas para arquivo ZIP e a consulta anterior retorna 404. Os dados já publicados permanecem visíveis com o erro de atualização registrado. O recurso da dívida pública federal também mudou de ID; o conector foi ajustado e validado até outubro de 2026.
+
 ## Critério editorial
 
 O comparador deve declarar diferenças de tamanho, população, renda inicial, estrutura produtiva, geografia e instituições. Um caso de sucesso pode inspirar uma pergunta histórica, mas não prova sozinho que a mesma política produziria o mesmo resultado no Brasil.

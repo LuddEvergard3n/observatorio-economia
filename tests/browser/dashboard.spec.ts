@@ -12,6 +12,29 @@ test('shows the sourced Fraser reference without claiming a historical series', 
   await expect(page.locator('.series-panel a[href="https://www.efotw.org/countries/brazil/"]').first()).toBeVisible()
 })
 
+test('omits line charts when published observations cannot form a line', async ({ page }) => {
+  await page.goto('/#development')
+  await expect(page.locator('.indicator-card[href="#indicator/gdp-ppp-world"]')).toHaveCount(0)
+  for (const id of ['waste-collection', 'sewage-network-treatment', 'slums', 'rail-network', 'logistics']) {
+    await page.goto(`/#indicator/${id}`)
+    await expect(page.locator('.series-panel .chart-reading')).toBeVisible()
+    await expect(page.locator('.series-panel .chart-canvas')).toHaveCount(0)
+  }
+  await page.goto('/#indicator/sewage-network')
+  await expect(page.locator('.series-panel .chart-canvas')).toBeVisible()
+})
+
+test('omits state evolution when a metric has only one reference year', async ({ page }) => {
+  await page.goto('/#states')
+  await expect(page.locator('.state-trend-panel')).toBeVisible()
+  for (const id of ['gdp-growth', 'sanitation', 'ideb', 'federal-revenue', 'federal-transfers']) {
+    await page.locator('.state-control-panel select').first().selectOption(id)
+    await expect(page.locator('.state-trend-panel')).toHaveCount(0)
+  }
+  await page.locator('.state-control-panel select').first().selectOption('gdp-total')
+  await expect(page.locator('.state-trend-panel')).toBeVisible()
+})
+
 test('shows CPPI by Brazilian port without a national score', async ({ page }) => {
   await page.goto('/#infrastructure')
   const portCard = page.locator('.indicator-card').filter({ hasText: 'Eficiência portuária · CPPI' })

@@ -150,6 +150,8 @@ Leia [fontes e cobertura](docs/DATA-SOURCES.md), [glossário econômico](docs/GL
 
 O catálogo inclui integrações pendentes, identificadas no painel. Isso não equivale a cobertura completa de todas as métricas desde 1988. O resultado primário internacional usa o Fiscal Monitor do FMI e distingue a projeção do ano corrente. A intensidade de combustível ferroviário de cargas usa os anexos do Anuário Ferroviário 2025 da ANTT: L por mil TKU ponderados pelo TKU das concessionárias ativas, nos anos válidos de 2009–2019 e 2021–2025, sem passageiros ou outras trações. Rodovias pavimentadas usam a edição WDI arquivada de dezembro de 2012; para o Brasil, a cobertura termina em 2000. Os demais componentes de infraestrutura ainda precisam de integração ou validação adicional. O Fraser EFW 2026 tem apenas a pontuação factual do Brasil para 2024 no painel; a planilha e a série completa permanecem na fonte original.
 
+Gráficos de linha exigem ao menos dois pontos adjacentes no período e nos países selecionados. Indicadores com observações isoladas continuam disponíveis no valor mais recente, na tabela e nas exportações, sem um gráfico vazio ou uma linha que ocultaria lacunas.
+
 Banco Mundial e FMI podem harmonizar estatísticas nacionais; não são automaticamente medições independentes do IBGE. O IGP-M da FGV é uma fonte distinta, mas mede outra cesta. Uma mudança documentada de método não demonstra, por si, manipulação política.
 
 O código desta versão não recebeu uma licença de redistribuição escolhida pelo autor. Componentes de terceiros mantêm suas licenças originais, identificadas no lockfile e nos pacotes. Dados possuem condições próprias, descritas na documentação das fontes. Não presumir que publicação no GitHub concede direitos sobre qualquer base.

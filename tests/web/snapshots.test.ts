@@ -9,8 +9,8 @@ it('restores generated data on every publication without replacing static packag
   expect(restore).toContain('public/data/manifest.json public/data/revisions.json public/data/series')
   expect(restore).not.toContain('origin/data public/data |')
   expect(workflow).toContain('dotnet run --project collector -- --manifest-only')
-  expect(workflow.indexOf('Rebuild reviewed SINISA local series')).toBeGreaterThan(workflow.indexOf('Restore latest published data'))
-  expect(workflow.indexOf('Rebuild reviewed SINISA local series')).toBeLessThan(workflow.indexOf('Reconcile restored data with current catalog'))
+  expect(workflow.indexOf('Rebuild reviewed local and debt series')).toBeGreaterThan(workflow.indexOf('Restore latest published data'))
+  expect(workflow.indexOf('Rebuild reviewed local and debt series')).toBeLessThan(workflow.indexOf('Reconcile restored data with current catalog'))
 })
 
 it('published snapshot summaries match valid, unique, traceable observations', () => {
