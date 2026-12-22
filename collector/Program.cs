@@ -20,6 +20,16 @@ var filter = Argument("--only", "").Split(',', StringSplitOptions.RemoveEmptyEnt
 Directory.CreateDirectory(output);
 Directory.CreateDirectory(Path.Combine(output, "series"));
 using var http = new HttpStore(Path.Combine(root, ".cache", "http"), Path.Combine(root, ".cache", "raw"));
+if (args.Contains("--ports-only"))
+{
+    var source = new FileInfo(Argument("--ports-annex", Path.Combine(root, ".cache", "cppi-2025-annex.xlsx")));
+    if (!source.Exists || source.Length is < 1 or > 16_000_000) throw new InvalidDataException("CPPI annex is absent or oversized.");
+    var bytes = await File.ReadAllBytesAsync(source.FullName);
+    var snapshot = PortEfficiencyReader.Read(bytes, Convert.ToHexStringLower(SHA256.HashData(bytes)));
+    await WriteAtomic(Path.Combine(output, "port-efficiency.json"), snapshot);
+    Console.WriteLine($"CPPI: {snapshot.Ports.Length} Brazilian ports; {snapshot.Ports.Count(port => port.Scores[5].HasValue)} with a 2025 score.");
+    return;
+}
 if (args.Contains("--historical-early-only"))
 {
     var file = new FileInfo(Argument("--maddison-workbook", Path.Combine(root, ".cache", "maddison2023_web.xlsx")));

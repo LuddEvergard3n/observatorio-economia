@@ -1,5 +1,19 @@
 import { test, expect } from '@playwright/test'
 
+test('shows CPPI by Brazilian port without a national score', async ({ page }) => {
+  await page.goto('/#ports')
+  await expect(page.getByRole('heading', { name: 'Eficiência portuária no Brasil' })).toBeVisible()
+  await expect(page.locator('.ports-panel tbody tr')).toHaveCount(15)
+  await expect(page.locator('.ports-panel tbody')).toContainText('Santos')
+  await expect(page.locator('.ports-panel tbody')).toContainText('Vitoria')
+  await page.setViewportSize({ width: 390, height: 844 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await page.getByRole('combobox', { name: 'Idioma' }).selectOption('en')
+  await expect(page.getByRole('heading', { name: 'Port efficiency in Brazil' })).toBeVisible()
+  await page.goto('/#indicator/port-efficiency')
+  await expect(page.locator('.ports-panel tbody tr')).toHaveCount(15)
+})
+
 test('keeps IDMI out of the interface and blocks the direct route', async ({ page }) => {
   await page.goto('/#overview')
   await expect(page.locator('.sidebar a[href="#idmi"]')).toHaveCount(0)
